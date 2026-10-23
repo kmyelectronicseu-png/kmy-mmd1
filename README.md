@@ -10,6 +10,8 @@ KMY MMD-100, elektronik kartları enerjisiz incelemek için akım-gerilim eğris
 
 Windows bilgisayar bağlantısı USB veya Wi-Fi, Android telefon ve tablet bağlantısı Wi-Fi üzerinden yapılır. Cihaz yazılımı güncellemesi için bilgisayar ve USB bağlantısı gerekir.
 
+▶️ **Tanıtım videosu:** [KMY MMD-100 Tanıtım Videosu](https://www.youtube.com/watch?v=Gn2cgryOfos)
+
 ### Kurulum ve indirme
 
 | Platform | İşletim Sistemi | Kurulum / Uygulama Linki |
@@ -37,6 +39,8 @@ Kurulum, ölçüm, kart testi ve sorun çözme adımları için aşağıdaki kı
 Teknik destek taleplerinizde cihaz numarasını, uygulama sürümünü ve sorunun açıklamasını paylaşın.
 
 * **GitHub ürün sayfası:** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
+* **YouTube kanalı:** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
+* **Tanıtım videosu:** [KMY MMD-100 Tanıtım Videosu](https://www.youtube.com/watch?v=Gn2cgryOfos)
 * **Destek e-postası:** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
 
 ---
@@ -46,6 +50,8 @@ Teknik destek taleplerinizde cihaz numarasını, uygulama sürümünü ve sorunu
 KMY MMD-100 is a measurement instrument for inspecting unpowered electronic boards through current-voltage curve analysis and reference-based comparison. A low-level test signal shows electrical behavior between two terminals on a graph. The results help assess components and identify test points that require further examination.
 
 Windows computers connect via USB or Wi-Fi; Android phones and tablets connect via Wi-Fi. Device firmware updates require a computer and USB connection.
+
+▶️ **Product video:** [KMY MMD-100 Introduction Video](https://www.youtube.com/watch?v=Gn2cgryOfos)
 
 ### Installation and downloads
 
@@ -74,6 +80,8 @@ Use the guide below for installation, measurement, board testing and troubleshoo
 For technical support, include the device serial, application version and a description of the issue.
 
 * **GitHub product page:** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
+* **YouTube channel:** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
+* **Product video:** [KMY MMD-100 Introduction Video](https://www.youtube.com/watch?v=Gn2cgryOfos)
 * **Support email:** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
 
 ---
@@ -83,6 +91,8 @@ For technical support, include the device serial, application version and a desc
 KMY MMD-100 untersucht stromlose elektronische Platinen durch Strom-Spannungs-Kennlinien und den Vergleich mit Referenzmessungen. Ein schwaches Prüfsignal stellt das elektrische Verhalten zwischen zwei Anschlüssen grafisch dar. Die Ergebnisse helfen, Bauteile zu beurteilen und Prüfpunkte für eine weitere Untersuchung zu erkennen.
 
 Windows-Computer verbinden sich über USB oder Wi-Fi, Android-Smartphones und -Tablets über Wi-Fi. Firmware-Updates erfordern einen Computer und eine USB-Verbindung.
+
+▶️ **Produktvideo:** [KMY MMD-100 Vorstellungsvideo](https://www.youtube.com/watch?v=Gn2cgryOfos)
 
 ### Installation und Downloads
 
@@ -111,6 +121,8 @@ Das folgende Handbuch erläutert Installation, Messung, Platinentest und Fehlerb
 Geben Sie bei Supportanfragen Seriennummer, Anwendungsversion und eine Beschreibung des Problems an.
 
 * **GitHub-Produktseite:** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
+* **YouTube-Kanal:** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
+* **Produktvideo:** [KMY MMD-100 Vorstellungsvideo](https://www.youtube.com/watch?v=Gn2cgryOfos)
 * **Support-E-Mail:** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
 
 ---
@@ -120,6 +132,8 @@ Geben Sie bei Supportanfragen Seriennummer, Anwendungsversion und eine Beschreib
 KMY MMD-100 examina placas electrónicas sin alimentación mediante curvas de corriente y tensión y comparación con referencias. Una señal de prueba de bajo nivel representa el comportamiento entre dos terminales. Los resultados ayudan a evaluar los componentes y a identificar puntos de prueba que requieren un análisis más detallado.
 
 Los ordenadores Windows se conectan por USB o Wi-Fi; los teléfonos y tabletas Android, por Wi-Fi. El firmware requiere ordenador y conexión USB para actualizarse.
+
+▶️ **Vídeo de presentación:** [Vídeo de presentación KMY MMD-100](https://www.youtube.com/watch?v=Gn2cgryOfos)
 
 ### Instalación y descargas
 
@@ -148,6 +162,8 @@ Consulte esta guía para instalación, medición, prueba de placas y resolución
 Incluya el número del equipo, la versión y la descripción del problema en su solicitud de asistencia.
 
 * **Página del producto en GitHub:** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
+* **Canal de YouTube:** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
+* **Vídeo de presentación:** [Vídeo de presentación KMY MMD-100](https://www.youtube.com/watch?v=Gn2cgryOfos)
 * **Correo de soporte:** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
 
 ---
@@ -157,6 +173,8 @@ Incluya el número del equipo, la versión y la descripción del problema en su 
 KMY MMD-100 examine les cartes électroniques hors tension par analyse des courbes courant-tension et comparaison avec des références. Un signal de faible niveau représente le comportement entre deux bornes. Les résultats aident à évaluer les composants et à identifier les points de test nécessitant un examen approfondi.
 
 Les ordinateurs Windows se connectent par USB ou Wi-Fi ; les téléphones et tablettes Android par Wi-Fi. La mise à jour du micrologiciel nécessite un ordinateur et une connexion USB.
+
+▶️ **Vidéo de présentation :** [Vidéo de présentation KMY MMD-100](https://www.youtube.com/watch?v=Gn2cgryOfos)
 
 ### Installation et téléchargements
 
@@ -184,5 +202,7 @@ Consultez ce guide pour l’installation, la mesure, le test de carte et la rés
 
 Indiquez le numéro de l’appareil, la version et la description du problème dans votre demande de support.
 
-* **Page du produit sur GitHub:** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* **E-mail du support:** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* **Page du produit sur GitHub :** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
+* **Chaîne YouTube :** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
+* **Vidéo de présentation :** [Vidéo de présentation KMY MMD-100](https://www.youtube.com/watch?v=Gn2cgryOfos)
+* **E-mail du support :** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
