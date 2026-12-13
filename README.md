@@ -6,203 +6,190 @@
 
 ## Türkçe
 
-KMY MMD-100, elektronik kartları enerjisiz incelemek için akım-gerilim eğrisi analizi ve referans ölçümlerle karşılaştırma sağlayan bir ölçüm cihazıdır. Bileşene uygulanan düşük seviyeli test sinyali, iki uç arasındaki elektriksel davranışı grafik üzerinde gösterir. Sonuçlar, bileşenleri değerlendirmeye ve ayrıntılı inceleme gerektiren test noktalarını belirlemeye yardımcı olur.
+KMY MMD-100, elektronik kartlarda arıza bulmak için kullanılan bir test cihazıdır. Elektronik karta enerji vermeden uygulanan test sinyalleriyle, sinyalin uygulandığı noktanın karakteristik eğrisini çizer.
 
-Windows bilgisayar bağlantısı USB veya Wi-Fi, Android telefon ve tablet bağlantısı Wi-Fi üzerinden yapılır. Cihaz yazılımı güncellemesi için bilgisayar ve USB bağlantısı gerekir.
+Kart kaydı özelliği sayesinde sağlam bir kartın karakteristik eğrilerini kaydedebilir, daha sonra arızalı kartı kaydettiğiniz bu eğrilerle karşılaştırarak tamir işinize hız katabilirsiniz. Aynı karşılaştırmayı iki probla canlı olarak da yapabilirsiniz: sağlam kartı ve arızalı kartı yan yana koyup probları iki kartta aynı test noktalarına temas ettirerek arıza tespiti yapabilirsiniz. Bu özelliklere ek olarak cihazda 2 kanallı osiloskop ve multimetre de bulunur.
 
-▶️ **Tanıtım videosu:** [KMY MMD-100 Tanıtım Videosu](https://www.youtube.com/watch?v=Gn2cgryOfos)
+Windows'ta USB ya da Wi-Fi ile, Android telefon ve tablette Wi-Fi ile çalışır. Cihaz 12 V adaptörle beslenir. Bilgisayar ve mobil uygulama güncellemeleri internetten kendiliğinden gelir; cihazın kendi yazılımı USB bağlantısıyla güncellenir.
 
-### Kurulum ve indirme
+<a href="docs/pdf/kmy-mmd100-datasheet-tr.pdf"><img src="docs/images/datasheet-tr.png" width="360" alt="KMY MMD-100 datasheet"></a>
 
-| Platform | İşletim Sistemi | Kurulum / Uygulama Linki |
-| :--- | :--- | :--- |
-| **PC** | Windows 10 / 11 (64-bit) | [Yazılımı İndir (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
-| **Mobil / Tablet** | Android 7.0 ve üzeri | [Mobil Uygulamayı İndir (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
+### İndir
 
-### Kullanım kılavuzu
+| | |
+| :--- | :--- |
+| Windows 10 / 11 (64 bit) | [Kurulum dosyası (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
+| Android 7.0 ve üzeri | [Mobil uygulama (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
 
-Kurulum, ölçüm, kart testi ve sorun çözme adımları için aşağıdaki kılavuzu kullanın.
+### Belgeler
 
-| Dil | PDF | Web |
-| :--- | :--- | :--- |
-| 🇹🇷 **Türkçe** | [İndir (PDF)](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-tr.pdf) | [Görüntüle](docs/user-guide-tr.md) |
+* Kullanım kılavuzu: [PDF](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-tr.pdf) · [web'de oku](docs/user-guide-tr.md)
+* Datasheet: [PDF](docs/pdf/kmy-mmd100-datasheet-tr.pdf)
+* [Tanıtım videosu](https://www.youtube.com/watch?v=Gn2cgryOfos)
 
-### Temel işlevler
+### Kısaca teknik özellikler
 
-* **Eğri Testi (V-I Analizi):** Direnç, kondansatör, bobin, diyot ve zener gibi bileşenlerin elektriksel davranışını inceleme.
-* **Kart Kaydı ve Kart Testi:** Sağlam kart referanslarını kaydetme, nokta bazında karşılaştırma ve Excel raporu oluşturma.
-* **Osiloskop:** İki kanallı alçak frekans sinyal inceleme; 5,5 kS/s örnekleme hızı.
-* **Multimetre:** Otomatik AC/DC algılamalı, iki bağımsız kanaldan gerilim ölçümü.
+| | |
+| :--- | :--- |
+| Eğri testi | ±15 V, ±15 mA, 1 Hz – 1 kHz |
+| Osiloskop | 2 kanal, 50 kHz, tek kanalda 857 kS/s, ±50 V giriş gerilimi aralığı |
+| Multimetre | 2 kanal, AC/DC kendiliğinden |
+| Bağlantı | USB-C, Wi-Fi |
+| Besleme | 12 V adaptör |
 
-### Destek ve iletişim
+### Destek
 
-Teknik destek taleplerinizde cihaz numarasını, uygulama sürümünü ve sorunun açıklamasını paylaşın.
-
-* **GitHub ürün sayfası:** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* **YouTube kanalı:** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
-* **Tanıtım videosu:** [KMY MMD-100 Tanıtım Videosu](https://www.youtube.com/watch?v=Gn2cgryOfos)
-* **Destek e-postası:** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* E-posta: [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* YouTube: [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
 
 ---
 
 ## English
 
-KMY MMD-100 is a measurement instrument for inspecting unpowered electronic boards through current-voltage curve analysis and reference-based comparison. A low-level test signal shows electrical behavior between two terminals on a graph. The results help assess components and identify test points that require further examination.
+KMY MMD-100 is a test instrument for finding faults on electronic boards. Using test signals applied while the board is unpowered, it draws the characteristic curve of the point where the signal is applied.
 
-Windows computers connect via USB or Wi-Fi; Android phones and tablets connect via Wi-Fi. Device firmware updates require a computer and USB connection.
+With the Board Record feature you can save the characteristic curves of a known-good board and later compare a faulty board against them, which speeds up your repair work. You can also make the same comparison live with two probes: place the good board and the faulty board side by side and touch the probes to the same test points on both boards. In addition, the device has a 2-channel oscilloscope and a multimeter.
 
-▶️ **Product video:** [KMY MMD-100 Introduction Video](https://www.youtube.com/watch?v=Gn2cgryOfos)
+It works over USB or Wi-Fi on Windows, and over Wi-Fi on Android phones and tablets. The device is powered by a 12 V adapter. Updates for the computer and mobile apps arrive automatically over the internet; the device's own firmware is updated over USB.
 
-### Installation and downloads
+### Download
 
-| Platform | Operating System | Installation / App Link |
-| :--- | :--- | :--- |
-| **PC** | Windows 10 / 11 (64-bit) | [Download Installer (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
-| **Mobile / Tablet** | Android 7.0 and above | [Download Mobile App (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
+| | |
+| :--- | :--- |
+| Windows 10 / 11 (64-bit) | [Installer (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
+| Android 7.0 and later | [Mobile app (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
 
-### User guide
+### Documents
 
-Use the guide below for installation, measurement, board testing and troubleshooting.
+* User guide: [PDF](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-en.pdf) · [read online](docs/user-guide-en.md)
+* Datasheet (in Turkish): [PDF](docs/pdf/kmy-mmd100-datasheet-tr.pdf)
+* [Product video](https://www.youtube.com/watch?v=Gn2cgryOfos)
 
-| Language | PDF | Web |
-| :--- | :--- | :--- |
-| 🇬🇧 **English** | [Download (PDF)](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-en.pdf) | [View](docs/user-guide-en.md) |
+### Key specifications
 
-### Core functions
+| | |
+| :--- | :--- |
+| Curve test | ±15 V, ±15 mA, 1 Hz – 1 kHz |
+| Oscilloscope | 2 channels, 50 kHz, 857 kS/s on one channel, ±50 V input voltage range |
+| Multimeter | 2 channels, automatic AC/DC |
+| Connection | USB-C, Wi-Fi |
+| Power | 12 V adapter |
 
-* **Curve Test (V-I Analysis):** Examine the electrical behavior of resistors, capacitors, inductors, diodes and zeners.
-* **Board Record and Board Test:** Save known-good references, compare points and generate Excel reports.
-* **Oscilloscope:** Two-channel low-frequency signal inspection at 5.5 kS/s.
-* **Multimeter:** Voltage measurement on two independent channels with automatic AC/DC detection.
+### Support
 
-### Support and contact
-
-For technical support, include the device serial, application version and a description of the issue.
-
-* **GitHub product page:** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* **YouTube channel:** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
-* **Product video:** [KMY MMD-100 Introduction Video](https://www.youtube.com/watch?v=Gn2cgryOfos)
-* **Support email:** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* Email: [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* YouTube: [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
 
 ---
 
 ## Deutsch
 
-KMY MMD-100 untersucht stromlose elektronische Platinen durch Strom-Spannungs-Kennlinien und den Vergleich mit Referenzmessungen. Ein schwaches Prüfsignal stellt das elektrische Verhalten zwischen zwei Anschlüssen grafisch dar. Die Ergebnisse helfen, Bauteile zu beurteilen und Prüfpunkte für eine weitere Untersuchung zu erkennen.
+KMY MMD-100 ist ein Prüfgerät für die Fehlersuche auf elektronischen Platinen. Mit Prüfsignalen, die an der stromlosen Platine angelegt werden, zeichnet es die Kennlinie des Punktes, an dem das Signal anliegt.
 
-Windows-Computer verbinden sich über USB oder Wi-Fi, Android-Smartphones und -Tablets über Wi-Fi. Firmware-Updates erfordern einen Computer und eine USB-Verbindung.
+Mit der Leiterplatten-Aufzeichnung speichern Sie die Kennlinien einer funktionierenden Platine und vergleichen später eine defekte Platine damit. So kommen Sie bei der Reparatur schneller voran. Denselben Vergleich können Sie auch live mit zwei Sonden durchführen: Legen Sie die funktionierende und die defekte Platine nebeneinander und tasten Sie auf beiden Platinen dieselben Prüfpunkte an. Zusätzlich hat das Gerät ein 2-Kanal-Oszilloskop und ein Multimeter.
 
-▶️ **Produktvideo:** [KMY MMD-100 Vorstellungsvideo](https://www.youtube.com/watch?v=Gn2cgryOfos)
+Unter Windows arbeitet es über USB oder WLAN, auf Android-Smartphones und -Tablets über WLAN. Das Gerät wird über ein 12-V-Netzteil versorgt. Updates der PC- und Mobil-App kommen automatisch über das Internet; die Firmware des Geräts wird über USB aktualisiert.
 
-### Installation und Downloads
+### Download
 
-| Plattform | Betriebssystem | Installations- / App-Link |
-| :--- | :--- | :--- |
-| **PC** | Windows 10 / 11 (64-Bit) | [Installationsprogramm herunterladen (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
-| **Mobil / Tablet** | Android 7.0 und höher | [Mobile App herunterladen (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
+| | |
+| :--- | :--- |
+| Windows 10 / 11 (64 Bit) | [Installationsprogramm (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
+| Android 7.0 und neuer | [Mobile App (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
 
-### Benutzerhandbuch
+### Dokumente
 
-Das folgende Handbuch erläutert Installation, Messung, Platinentest und Fehlerbehebung.
+* Benutzerhandbuch: [PDF](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-de.pdf) · [online lesen](docs/user-guide-de.md)
+* Datenblatt (auf Türkisch): [PDF](docs/pdf/kmy-mmd100-datasheet-tr.pdf)
+* [Produktvideo](https://www.youtube.com/watch?v=Gn2cgryOfos)
 
-| Sprache | PDF | Web |
-| :--- | :--- | :--- |
-| 🇩🇪 **Deutsch** | [Herunterladen (PDF)](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-de.pdf) | [Ansehen](docs/user-guide-de.md) |
+### Technische Daten im Überblick
 
-### Grundfunktionen
+| | |
+| :--- | :--- |
+| Kennlinientest | ±15 V, ±15 mA, 1 Hz – 1 kHz |
+| Oszilloskop | 2 Kanäle, 50 kHz, 857 kS/s auf einem Kanal, Eingangsspannungsbereich ±50 V |
+| Multimeter | 2 Kanäle, AC/DC automatisch |
+| Verbindung | USB-C, WLAN |
+| Versorgung | 12-V-Netzteil |
 
-* **Kennlinientest (V-I-Analyse):** Untersuchung von Widerständen, Kondensatoren, Spulen, Dioden und Z-Dioden.
-* **Platinenaufzeichnung und Platinentest:** Referenzen funktionsfähiger Platinen speichern, Prüfpunkte vergleichen und Excel-Berichte erstellen.
-* **Oszilloskop:** Zweikanal-Untersuchung von Niederfrequenzsignalen bei 5,5 kS/s.
-* **Multimeter:** Spannungsmessung über zwei unabhängige Kanäle mit automatischer AC/DC-Erkennung.
+### Support
 
-### Support und Kontakt
-
-Geben Sie bei Supportanfragen Seriennummer, Anwendungsversion und eine Beschreibung des Problems an.
-
-* **GitHub-Produktseite:** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* **YouTube-Kanal:** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
-* **Produktvideo:** [KMY MMD-100 Vorstellungsvideo](https://www.youtube.com/watch?v=Gn2cgryOfos)
-* **Support-E-Mail:** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* E-Mail: [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* YouTube: [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
 
 ---
 
 ## Español
 
-KMY MMD-100 examina placas electrónicas sin alimentación mediante curvas de corriente y tensión y comparación con referencias. Una señal de prueba de bajo nivel representa el comportamiento entre dos terminales. Los resultados ayudan a evaluar los componentes y a identificar puntos de prueba que requieren un análisis más detallado.
+KMY MMD-100 es un equipo de prueba para localizar averías en placas electrónicas. Con señales de prueba aplicadas sin alimentar la placa, dibuja la curva característica del punto donde se aplica la señal.
 
-Los ordenadores Windows se conectan por USB o Wi-Fi; los teléfonos y tabletas Android, por Wi-Fi. El firmware requiere ordenador y conexión USB para actualizarse.
+Con la función Registro de Placas puede guardar las curvas características de una placa en buen estado y compararlas después con una placa averiada, lo que agiliza la reparación. También puede hacer la misma comparación en vivo con dos sondas: coloque la placa buena y la averiada una junto a la otra y toque con las sondas los mismos puntos de prueba en ambas. Además, el equipo incluye un osciloscopio de 2 canales y un multímetro.
 
-▶️ **Vídeo de presentación:** [Vídeo de presentación KMY MMD-100](https://www.youtube.com/watch?v=Gn2cgryOfos)
+Funciona por USB o Wi-Fi en Windows y por Wi-Fi en teléfonos y tabletas Android. El equipo se alimenta con un adaptador de 12 V. Las actualizaciones de las aplicaciones para PC y móvil llegan automáticamente por internet; el firmware del equipo se actualiza por USB.
 
-### Instalación y descargas
+### Descargas
 
-| Plataforma | Sistema Operativo | Enlace de Instalación / App |
-| :--- | :--- | :--- |
-| **PC** | Windows 10 / 11 (64 bits) | [Descargar Instalador (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
-| **Móvil / Tablet** | Android 7.0 y superior | [Descargar Aplicación Móvil (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
+| | |
+| :--- | :--- |
+| Windows 10 / 11 (64 bits) | [Instalador (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
+| Android 7.0 o posterior | [Aplicación móvil (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
 
-### Guía de usuario
+### Documentos
 
-Consulte esta guía para instalación, medición, prueba de placas y resolución de problemas.
+* Guía de usuario: [PDF](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-es.pdf) · [leer en línea](docs/user-guide-es.md)
+* Hoja de datos (en turco): [PDF](docs/pdf/kmy-mmd100-datasheet-tr.pdf)
+* [Vídeo de presentación](https://www.youtube.com/watch?v=Gn2cgryOfos)
 
-| Idioma | PDF | Web |
-| :--- | :--- | :--- |
-| 🇪🇸 **Español** | [Descargar (PDF)](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-es.pdf) | [Ver](docs/user-guide-es.md) |
+### Especificaciones principales
 
-### Funciones principales
+| | |
+| :--- | :--- |
+| Prueba de curva | ±15 V, ±15 mA, 1 Hz – 1 kHz |
+| Osciloscopio | 2 canales, 50 kHz, 857 kS/s en un canal, rango de tensión de entrada ±50 V |
+| Multímetro | 2 canales, CA/CC automático |
+| Conexión | USB-C, Wi-Fi |
+| Alimentación | Adaptador de 12 V |
 
-* **Prueba de Curva (análisis V-I):** Examine el comportamiento de resistencias, condensadores, bobinas, diodos y zéner.
-* **Registro y Prueba de Tarjeta:** Guarde referencias de placas en buen estado, compare puntos y genere informes Excel.
-* **Osciloscopio:** Examine señales de baja frecuencia en dos canales a 5,5 kS/s.
-* **Multímetro:** Mida tensión en dos canales independientes con detección automática CA/CC.
+### Soporte
 
-### Soporte y contacto
-
-Incluya el número del equipo, la versión y la descripción del problema en su solicitud de asistencia.
-
-* **Página del producto en GitHub:** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* **Canal de YouTube:** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
-* **Vídeo de presentación:** [Vídeo de presentación KMY MMD-100](https://www.youtube.com/watch?v=Gn2cgryOfos)
-* **Correo de soporte:** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* Correo: [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* YouTube: [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
 
 ---
 
 ## Français
 
-KMY MMD-100 examine les cartes électroniques hors tension par analyse des courbes courant-tension et comparaison avec des références. Un signal de faible niveau représente le comportement entre deux bornes. Les résultats aident à évaluer les composants et à identifier les points de test nécessitant un examen approfondi.
+KMY MMD-100 est un appareil de test pour localiser les pannes sur les cartes électroniques. À l'aide de signaux de test appliqués sans alimenter la carte, il trace la courbe caractéristique du point où le signal est appliqué.
 
-Les ordinateurs Windows se connectent par USB ou Wi-Fi ; les téléphones et tablettes Android par Wi-Fi. La mise à jour du micrologiciel nécessite un ordinateur et une connexion USB.
+La fonction Enregistrement de Cartes permet d'enregistrer les courbes caractéristiques d'une carte en bon état, puis de les comparer à une carte en panne pour accélérer la réparation. La même comparaison peut se faire en direct avec deux sondes : placez la carte saine et la carte en panne côte à côte et touchez avec les sondes les mêmes points de test sur les deux cartes. L'appareil comprend en outre un oscilloscope 2 voies et un multimètre.
 
-▶️ **Vidéo de présentation :** [Vidéo de présentation KMY MMD-100](https://www.youtube.com/watch?v=Gn2cgryOfos)
+Il fonctionne par USB ou Wi-Fi sous Windows, et par Wi-Fi sur les téléphones et tablettes Android. L'appareil est alimenté par un adaptateur 12 V. Les mises à jour des applications PC et mobile arrivent automatiquement par internet ; le micrologiciel de l'appareil se met à jour par USB.
 
-### Installation et téléchargements
+### Téléchargement
 
-| Plateforme | Système d'Exploitation | Lien d'Installation / Application |
-| :--- | :--- | :--- |
-| **PC** | Windows 10 / 11 (64-bit) | [Télécharger l'Installateur (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
-| **Mobile / Tablette** | Android 7.0 et supérieur | [Télécharger l'Application Mobile (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
+| | |
+| :--- | :--- |
+| Windows 10 / 11 (64 bits) | [Programme d'installation (.exe)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Kurulum.exe) |
+| Android 7.0 ou version ultérieure | [Application mobile (.apk)](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest/download/KMY-MMD-100-Mobil.apk) |
 
-### Guide utilisateur
+### Documents
 
-Consultez ce guide pour l’installation, la mesure, le test de carte et la résolution des problèmes.
+* Guide utilisateur : [PDF](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-fr.pdf) · [lire en ligne](docs/user-guide-fr.md)
+* Fiche technique (en turc) : [PDF](docs/pdf/kmy-mmd100-datasheet-tr.pdf)
+* [Vidéo de présentation](https://www.youtube.com/watch?v=Gn2cgryOfos)
 
-| Langue | PDF | Web |
-| :--- | :--- | :--- |
-| 🇫🇷 **Français** | [Télécharger (PDF)](https://github.com/kmyelectronicseu-png/kmy-mmd1/raw/main/docs/pdf/kmy-mmd100-user-guide-fr.pdf) | [Consulter](docs/user-guide-fr.md) |
+### Caractéristiques principales
 
-### Fonctions principales
+| | |
+| :--- | :--- |
+| Test de courbe | ±15 V, ±15 mA, 1 Hz – 1 kHz |
+| Oscilloscope | 2 voies, 50 kHz, 857 kS/s sur une voie, plage de tension d'entrée ±50 V |
+| Multimètre | 2 voies, CA/CC automatique |
+| Connexion | USB-C, Wi-Fi |
+| Alimentation | Adaptateur 12 V |
 
-* **Test de Courbe (analyse V-I) :** Examinez résistances, condensateurs, bobines, diodes et diodes Zener.
-* **Enregistrement de Carte et Test de Carte :** Enregistrez des références fonctionnelles, comparez les points et générez des rapports Excel.
-* **Oscilloscope :** Examinez les signaux basse fréquence sur deux voies à 5,5 kS/s.
-* **Multimètre :** Mesurez la tension sur deux voies indépendantes avec détection automatique CA/CC.
+### Assistance
 
-### Support et contact
-
-Indiquez le numéro de l’appareil, la version et la description du problème dans votre demande de support.
-
-* **Page du produit sur GitHub :** [KMY MMD-100](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* **Chaîne YouTube :** [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
-* **Vidéo de présentation :** [Vidéo de présentation KMY MMD-100](https://www.youtube.com/watch?v=Gn2cgryOfos)
-* **E-mail du support :** [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* E-mail : [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
+* YouTube : [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)

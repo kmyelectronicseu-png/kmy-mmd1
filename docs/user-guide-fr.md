@@ -1,376 +1,454 @@
-# KMY MMD-100, analyseur de circuits et testeur de pannes — Guide de l'utilisateur
+# Guide d'utilisation du KMY MMD-100
 
-KMY MMD-100 permet d’examiner les cartes électroniques hors tension par analyse des courbes courant-tension et comparaison avec des mesures de référence. Son oscilloscope basse fréquence à deux voies et sa fonction de mesure de tension réunissent l’examen des signaux et les mesures de tension dans un même appareil.
+Ce guide décrit la version **1.3.0** de l'application KMY MMD-100 (décembre 2026).
 
-Ce guide présente l’installation sous Windows et Android, les réglages de mesure, l’enregistrement et le test de carte, les connexions et la résolution des problèmes.
+Le KMY MMD-100 est un appareil de test qui sert à trouver les pannes sur les cartes électroniques. Sans mettre la carte sous tension, il applique un petit signal de test au point que vous touchez avec la sonde et trace la courbe courant-tension de ce point. Vous pouvez enregistrer les courbes d'une carte en bon état et les comparer à celles d'une carte en panne, ou mesurer deux cartes en même temps avec les deux sondes. L'appareil comporte aussi un oscilloscope à deux canaux et un multimètre.
 
-## Partie A — Présentation
+## Partie A : Présentation
 
-### 1. Utilisation et fonctions
+### 1. À quoi sert l'appareil
 
-KMY MMD-100 examine le comportement électrique des composants et aide à localiser les points suspects sans alimenter la carte. Le test de courbe, la comparaison avec une référence et la mesure de tension utilisent des modes distincts.
+Vous pouvez utiliser l'appareil pour trois usages différents.
 
-* **Test de courbe (analyse V-I) :** Un signal de faible niveau permet de tracer le courant en fonction de la tension et d’évaluer résistances, condensateurs, bobines, diodes et diodes Zener.
-* **Enregistrement et test de carte :** Compare les mesures de cartes du même modèle aux points de référence d’une carte fonctionnelle. Ces fonctions conviennent à la maintenance, à la réparation et aux contrôles de production.
-* **Oscilloscope et multimètre :** Permettent l’examen des signaux et la mesure de tension sur des circuits alimentés, dans les limites d’entrée. Le test de courbe exige une carte hors tension.
+**En test de courbe**, un signal de test que vous réglez avec précision est appliqué à un point d'une carte hors tension, et la courbe courant-tension (V-I) caractéristique de ce point est tracée. Les résistances, les condensateurs, les bobines et les diodes donnent chacun une courbe qui leur est propre. Il devient ainsi plus facile de distinguer la courbe d'un composant en bon état de celle d'un composant défectueux.
 
-### 2. Appareil et connexions
+**En enregistrement et test de carte**, vous chargez dans l'application la photo d'une carte en bon état, puis vous mesurez et enregistrez ses points un par un. Quand vous testez une autre carte, en panne, l'application compare chaque point, dans l'ordre, à la carte de référence enregistrée et montre sur la photo de la carte les points dont la courbe est différente. Vous pouvez aussi obtenir les résultats sous forme de rapport Excel et vous en servir pour examiner dans leur ensemble le composant ou la zone en panne sur la carte.
+
+**L'oscilloscope et le multimètre** servent, eux, à suivre des signaux et à mesurer des tensions sur des circuits en fonctionnement, c'est-à-dire sous tension. Dans ces deux modes, l'appareil n'envoie aucun signal : il se contente de mesurer.
+
+> **Attention :** avant de commencer un test de courbe, coupez l'alimentation de la carte et assurez-vous que ses condensateurs sont déchargés. Un test de courbe sur une carte sous tension peut endommager le KMY MMD-100. En modes oscilloscope et multimètre, n'appliquez pas plus de ±50 V aux sondes. Les tensions qui dépassent cette limite endommagent aussi l'appareil. Pour les informations techniques détaillées, consultez la [fiche technique](https://github.com/kmyelectronicseu-png/kmy-mmd1/blob/main/docs/pdf/kmy-mmd100-datasheet-tr.pdf) (en turc).
+
+### 2. L'appareil et ses connexions
 
 ![Vue d'ensemble de l'appareil](images/fr/device-overview.svg)
 
-La face avant comporte quatre prises bananes de 4 mm. Les prises extérieures sont les connexions actives **Sonde 1** et **Sonde 2** ; les prises intérieures correspondent à la **masse (GND)**. Reliez une borne du composant à une sonde active et l’autre à la prise GND voisine.
+La face avant comporte quatre douilles banane de 4 mm, compatibles avec les cordons de multimètre standard. Les deux douilles extérieures sont **Sonde 1** et **Sonde 2**, les deux du milieu sont la masse (**GND**). Vous devez relier une borne de la carte ou du composant à mesurer à la ligne de signal et l'autre à la ligne GND, sinon vous ne pourrez pas mesurer sa caractéristique courant-tension. Pour un test ou un enregistrement de carte, nous vous conseillons de relier en permanence la sonde GND de l'appareil à la masse de la carte et de déplacer la sonde de signal d'un point de mesure à l'autre. Cela vous facilite beaucoup le travail.
 
-Le port **USB-C** arrière droit assure la connexion à l’ordinateur, le transfert des données et l’alimentation. L’**entrée d’alimentation externe** à gauche est réservée à une alimentation séparée.
+La face arrière comporte l'entrée de l'adaptateur 12 V et un port USB-C. Le port USB-C sert à la fois à la communication et à la mise à jour du micrologiciel de l'appareil. L'appareil est alimenté uniquement par l'adaptateur 12 V. Le côté USB-C dispose d'une isolation galvanique.
 
-Le boîtier ne comporte ni bouton ni voyant. Consultez l’alimentation, l’état de connexion et le mode dans l’application pour ordinateur ou mobile.
+### 3. Ce qu'il vous faut
 
-### 3. Configuration requise et préparation
+Pour faire fonctionner l'appareil, l'adaptateur 12 V que nous livrons avec lui suffit. Pour l'utiliser sur ordinateur, il vous faut Windows 10 ou Windows 11 en 64 bits et un câble USB.
 
-L’utilisation sur ordinateur nécessite un câble USB et Windows 10 ou Windows 11 en version 64 bits. L’utilisation mobile nécessite Android 7.0 ou ultérieur et un téléphone ou une tablette à processeur ARM 64 bits. L’installation Windows ne nécessite pas de droits administrateur.
+Sur ordinateur, l'application peut se connecter à l'appareil par câble USB ou par Wi-Fi. Quand l'application n'est pas connectée à l'appareil par USB, le Wi-Fi de l'appareil s'active de lui-même. À la sortie du carton, l'appareil diffuse un réseau sans mot de passe nommé **KMY MMD-100**. Vous pouvez connecter votre téléphone ou votre ordinateur à ce réseau, puis vous connecter à l'appareil depuis l'application. Pour modifier les réglages Wi-Fi, voir la section 17.
 
-> **Débranchez l’alimentation de la carte et déchargez ses condensateurs avant le test de courbe.** L’appareil applique son propre signal dans ce mode. Un circuit alimenté peut fausser les mesures et endommager définitivement la carte ou l’appareil.
+Pour l'utiliser avec un téléphone ou une tablette, il faut Android 7.0 ou une version plus récente et un processeur ARM 64 bits. L'application mobile se connecte à l'appareil uniquement par Wi-Fi.
 
-## Partie B — Installation et première connexion
+## Partie B : Installation et première connexion
 
-### 4. Installation du logiciel
+### 4. Installer l'application
 
-#### Installation sous Windows
+#### Windows
 
 1. Ouvrez la [page de la dernière version](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest).
-2. Téléchargez et exécutez **KMY-MMD-100-Kurulum.exe**.
-3. Sélectionnez la langue d’installation. Elle concerne uniquement l’assistant ; la langue de l’application se règle dans **Paramètres**.
-4. Terminez les étapes. L’application est installée dans `%LocalAppData%\Programs\KMY MMD-100`.
+2. Téléchargez le fichier **KMY-MMD-100-Kurulum.exe** et lancez-le.
+3. Choisissez la langue d'installation. Ce choix concerne uniquement les écrans d'installation ; vous pourrez changer la langue de l'application plus tard dans **Paramètres**.
+4. Suivez les étapes jusqu'au bout. L'application est installée dans le dossier `%LocalAppData%\Programs\KMY MMD-100`.
 
-Les autres fichiers de la page des versions servent à la mise à jour automatique de l’application ; il est inutile de les télécharger. La désinstallation conserve les projets et rapports exportés dans **Documents** ; les préférences, notamment la langue, sont réinitialisées.
+#### Android
 
-#### Installation sous Android
+1. Depuis la même page, téléchargez le fichier **KMY-MMD-100-Mobil.apk** et ouvrez-le.
+2. Si le téléphone demande une autorisation, activez l'option « Autoriser cette source », puis lancez l'installation.
 
-1. Téléchargez et ouvrez **KMY-MMD-100-Mobil.apk** depuis la même page.
-2. Autorisez l’installation depuis cette source lorsque Android le demande, puis terminez l’installation.
-3. Utilisez Android 7.0 ou ultérieur avec un processeur ARM 64 bits.
-
-L’application mobile se connecte uniquement par Wi-Fi. Les fonctions de mesure, d’analyse et de test correspondent à celles de la version pour ordinateur. Le micrologiciel nécessite un ordinateur et une connexion USB pour être mis à jour ; cette opération n’est pas possible depuis un téléphone.
+L'application mobile se connecte à l'appareil uniquement par Wi-Fi. Les fonctions de mesure, de comparaison et de test de carte sont les mêmes que sur ordinateur. Vous ne pouvez pas mettre à jour le micrologiciel de l'appareil depuis le téléphone : il faut pour cela un ordinateur et un câble USB.
 
 ### 5. Première connexion à l'appareil
 
-Branchez le câble USB et ouvrez **KMY MMD-100**. Sélectionnez l’appareil dans la liste supérieure et cliquez sur **Connecter**.
+Branchez l'adaptateur 12 V sur l'appareil. Reliez l'appareil à l'ordinateur avec le câble USB et ouvrez l'application **KMY MMD-100**. Dans la liste du haut, choisissez le port COM de l'appareil, puis cliquez sur **Connecter**.
 
-La préparation au démarrage dure environ **13-15 secondes**. La sortie de test et la sélection du mode restent indisponibles pendant cette période. L’indicateur de connexion vert signale que l’appareil est prêt.
+Après la mise sous tension, l'appareil se prépare pendant environ 13 à 15 secondes. Pendant ce temps, la sortie de test et le choix du mode ne sont pas disponibles. Tenez compte de ce délai quand vous vous connectez à l'appareil.
 
-Si la connexion échoue immédiatement après le branchement, attendez quelques secondes et réessayez. Si le problème persiste, éteignez puis rallumez l’appareil et contactez le support KMY Electronics.
+Si vous obtenez une erreur de connexion juste après avoir branché le câble, attendez quelques secondes et réessayez. Si cela ne suffit pas, débranchez l'adaptateur et rebranchez-le. Si le problème persiste, écrivez-nous à [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com). Toutes nos coordonnées sont dans la section 22.
 
 ### 6. Première mesure
 
-Pour la première mesure, utilisez une résistance de valeur connue **entre 100 Ω et 10 kΩ**.
+Pour un premier essai, prenez une résistance de valeur connue, entre 100 Ω et 10 kΩ.
 
-1. Reliez une borne à **Sonde 1** et l’autre à la prise **GND** voisine.
-2. Sélectionnez **Tension : Basse** et **Calibre de Courant : Moyenne**.
-3. Passez **Sortie** de **Inactif** à **Actif**.
-4. Examinez la droite inclinée et la résistance calculée dans la fiche sous le graphique.
-5. Cliquez de nouveau sur **Sortie** ou retirez la résistance pour terminer.
+1. Reliez une patte de la résistance à **Sonde 1** et l'autre à la douille **GND** voisine.
+2. Réglez **Tension** sur **Basse** et **Calibre de Courant** sur **Moyenne**.
+3. Appuyez sur le bouton **Sortie** pour activer la sortie.
+4. Une droite inclinée passant par le centre apparaît sur le graphique. La fiche de résultat, en dessous, affiche l'impédance de la résistance, avec un angle proche de 0°.
+5. Pour terminer la mesure, appuyez de nouveau sur **Sortie**.
 
-Les autres courbes sont décrites dans la galerie des signatures.
+Vous trouverez les courbes caractéristiques des autres composants électroniques dans la section 9.
 
-## Partie C — Test de courbe et analyse V-I
+## Partie C : Test de courbe
 
-### 7. Comment fonctionne le test de courbe
+### 7. Fonctionnement du test de courbe
 
 ![Fenêtre principale](images/fr/main-window.png)
 
-Les réglages sont à gauche, le graphique au centre et **Comparaison**, **Enregistrement de Carte** et **Test de Carte** à droite.
+La fenêtre principale présente les réglages de mesure à gauche, le graphique au centre et, à droite, les onglets **Comparaison**, **Enregistrement de Carte** et **Test de Carte**.
 
-Lors d’un test sinusoïdal, l’appareil applique une tension alternative et mesure simultanément le courant. Leur représentation produit la courbe V-I. Une résistance donne une droite inclinée, un condensateur une ellipse et une diode une transition marquée vers la conduction.
+L'appareil applique une tension sinusoïdale entre les deux bornes auxquelles la sonde est reliée et mesure en même temps le courant qui passe. Le graphique trace le courant en fonction de la tension. Une résistance forme une droite inclinée, un condensateur ou une bobine une ellipse, et une diode une ligne qui se coude en un point.
 
-La courbe décrit le comportement entre les deux bornes mesurées. Les sondes indépendantes s’utilisent individuellement ou en mode **Synchro**.
+La courbe tracée montre le comportement caractéristique de l'ensemble des composants présents entre les deux bornes. Vous pouvez mesurer avec **Sonde 1** ou **Sonde 2** seule, ou utiliser les deux sondes en même temps en mode **Synchro**.
 
-### 8. Réglages de mesure de base
+### 8. Réglages de base
 
-La vue **Simple** permet de choisir tension, fréquence et calibre de courant. Tension et fréquence proposent **Basse, Moyenne-1, Moyenne-2, Élevée**.
+La vue **Simple** propose trois réglages : la tension, la fréquence et le calibre de courant. La tension et la fréquence ont chacune quatre options.
 
-| Niveau | Tension (crête) | Fréquence |
+| Option | Tension (crête) | Fréquence |
 | :--- | :---: | :---: |
 | **Basse** | 2,5 V | 10 Hz |
 | **Moyenne-1** | 5 V | 50 Hz |
 | **Moyenne-2** | 10 V | 100 Hz |
 | **Élevée** | 15 V | 1000 Hz |
 
-* **Tension :** Définit la valeur de crête du signal de test. Commencez au niveau le plus bas pour un composant inconnu. Augmentez progressivement si le seuil de conduction d’une jonction n’est pas atteint.
-* **Fréquence :** Aide à évaluer les composants réactifs. La pente d’une résistance idéale ne dépend pas de la fréquence. Un condensateur de 100 nF présente une courbe étroite à 10 Hz et une ellipse plus marquée à 1000 Hz.
-* **Calibre de Courant :** Définit la sensibilité de mesure du courant.
+La tension est la valeur de crête du signal de test. Pour un composant inconnu, il est conseillé de commencer la mesure avec la tension la plus basse. Les composants comme les diodes ne conduisent pas avant d'atteindre une certaine tension ; si vous ne voyez pas de coude sur la courbe, augmentez la tension d'un niveau.
+
+La fréquence modifie la forme de la courbe pour les composants comme les condensateurs et les bobines. La courbe d'une résistance, elle, ne change pas avec la fréquence. Par exemple, un condensateur de 100 nF ressemble presque à une ligne fine à 10 Hz et devient une ellipse bien visible à 1000 Hz.
+
+Le calibre de courant détermine la sensibilité avec laquelle l'appareil mesure le courant.
 
 | Calibre | Quand l'utiliser |
 | :--- | :--- |
-| **Sensible** | Condensateurs, résistances de valeur élevée et composants délicats qui ne tirent qu'un courant infime. |
-| **Moyenne** | Point de départ sûr sur une pièce inconnue. |
-| **Élevée** | Résistances de faible valeur, diodes en conduction et pièces robustes qui tirent beaucoup de courant. |
+| **Sensible** | Pour mesurer des condensateurs, des résistances de forte valeur et des composants qui consomment très peu de courant |
+| **Moyenne** | Vous pouvez l'utiliser comme calibre de départ standard pour un composant inconnu |
+| **Élevée** | Vous pouvez l'utiliser pour tester des résistances de faible valeur, des diodes en conduction et des composants qui consomment beaucoup de courant |
 
-Si la courbe est écrêtée ou si **Signal écrêté** apparaît, réduisez la tension ou choisissez un calibre moins sensible. Les composants à faible courant peuvent produire une droite horizontale en **Élevée** ; recommencez avec **Sensible**. Une droite horizontale ne suffit pas à confirmer une panne.
+Si le haut de la courbe est coupé, ou si un avertissement indique que le signal est à sa limite, baissez la tension ou changez de calibre de courant. Sur un composant qui consomme peu de courant, le calibre réglé sur **Élevée** peut afficher une droite plate et horizontale. Dans ce cas, passez à **Sensible** et mesurez de nouveau. Une droite horizontale ne suffit pas, à elle seule, à prouver que le composant est défectueux.
 
-### 9. Galerie des signatures de composants
+### 9. Fiche de résultat et exemples de courbes
 
-La fiche indique le type de composant déduit, la valeur calculée et la **Confiance** de l’identification. Les 12 exemples suivants facilitent l’interprétation.
+La fiche de résultat, sous le graphique, affiche l'impédance du point mesuré, par exemple **Impédance 1.00 kΩ ∠0°**. Le premier nombre est le module de l'impédance, le nombre après le signe ∠ est l'angle de phase. L'angle vous donne une idée du composant : il est proche de 0° pour une résistance, de -90° pour un condensateur et de +90° pour une bobine. Un angle intermédiaire indique une résistance associée à un condensateur ou à une bobine.
 
-**Dérive attendue** indique l’écart prévu par rapport à un multimètre de référence dans les conditions actuelles, par exemple **Dérive attendue +2,19 %…+3,01 %**. Elle dépend du calibre et de la valeur du composant. Hors du domaine pris en charge, avec un signal autre que sinusoïdal/CA, des charges très différentes ou un appareil non prêt, une explication remplace le nombre. « Sous les limites de référence » signifie que l’écart est inférieur à la limite de tolérance de la mesure de référence.
+S'il n'y a aucune liaison entre les bornes, la fiche affiche **CIRCUIT OUVERT** ; si les bornes sont en court-circuit, elle affiche **COURT-CIRCUIT**. Pour les composants qui ne conduisent qu'au-delà d'une certaine tension, comme les diodes, le seuil de conduction apparaît aussi en bas de la fiche, par exemple **Seuil de conduction 0.62 V @ 1 mA**.
 
-KMY MMD-100 mesure entre deux bornes. Il ne classe pas automatiquement un composant à trois bornes comme transistor ou MOSFET. L’utilisateur doit identifier les bornes mesurées ; le résultat décrit leur comportement électrique.
+Pour voir le circuit équivalent qui correspond au signal de test appliqué, activez **Circuit Équivalent**, encore en phase BETA, dans l'onglet **Visibilité** (section 10).
+
+Le KMY MMD-100 mesure toujours entre deux bornes. Sur un composant à trois pattes comme un transistor ou un MOSFET, c'est vous qui savez quelles pattes vous mesurez ; l'appareil ne peut pas le savoir. Le résultat montre uniquement la courbe caractéristique entre ces deux pattes. C'est pourquoi il revient à l'utilisateur d'avoir les compétences techniques nécessaires pour interpréter ce qu'il déduit des mesures.
+
+Les exemples ci-dessous montrent les formes de courbe que vous rencontrerez en examinant des composants électroniques courants.
 
 #### Résistance
-Droite inclinée passant par le centre. La pente augmente lorsque la résistance diminue et diminue lorsque la résistance augmente. Pour une résistance idéale, elle ne dépend pas de la fréquence.
+
+Elle donne une droite inclinée qui passe par le centre. Plus la résistance est faible, plus la droite est raide ; plus elle est forte, plus la droite se couche. Changer la fréquence ne modifie pas la droite.
 
 ![Courbe d'une résistance](images/fr/curve-resistor.png)
 
 #### Condensateur
-Courbe elliptique qui s’élargit lorsque la fréquence augmente et se resserre lorsqu’elle diminue.
+
+Il trace une ellipse. Quand la fréquence augmente, l'ellipse s'élargit ; quand elle diminue, l'ellipse s'amincit.
 
 ![Courbe d'un condensateur](images/fr/curve-capacitor.png)
 
 #### Bobine
-Courbe elliptique qui se resserre lorsque la fréquence augmente et s’élargit lorsqu’elle diminue, à l’inverse du condensateur.
+
+Une bobine trace elle aussi une ellipse, mais à l'inverse du condensateur : quand la fréquence augmente, l'ellipse s'amincit ; quand elle diminue, l'ellipse s'élargit. Aux fréquences de test, l'impédance des bobines de faible valeur est très basse. Il est donc normal de voir, pour la plupart des bobines, une droite raide, proche d'un court-circuit. Le KMY MMD-100 n'est pas un LCR-mètre. Vous reconnaissez tout de suite une bobine coupée à sa courbe, mais pour vérifier la valeur d'une bobine, vous devez utiliser un LCR-mètre.
 
 ![Courbe d'une bobine](images/fr/curve-inductor.png)
 
 #### Condensateur et ESR
-La résistance série incline l’ellipse. La fiche affiche séparément capacité et résistances parallèle et série.
 
-![Courbe d'un condensateur avec ESR](images/fr/curve-capacitor-esr.png)
+La résistance interne du condensateur (ESR) fait pencher l'ellipse sur le côté. L'angle affiché sur la fiche de résultat s'éloigne alors de -90° pour se rapprocher de 0°. Cette information vous aide à rechercher les condensateurs défectueux. Sur les condensateurs électrolytiques asséchés ou vieillis, l'ESR augmente et l'ellipse paraît plus couchée que celle d'un condensateur en bon état. Comparez le condensateur suspect à un condensateur en bon état de même valeur, ou à la carte de référence.
+
+![Courbe d'un condensateur + ESR](images/fr/curve-capacitor-esr.png)
 
 #### Diode
-Zone de blocage rectiligne et transition nette vers la conduction. Le seuil typique d’une diode au silicium est de 0,6 V - 0,7 V. Il peut être plus faible pour une Schottky et plus élevé pour une LED.
+
+Dans le sens inverse, vous voyez une droite plate et horizontale ; dans le sens direct, un coude : au-delà d'une certaine tension, la courbe monte rapidement. Pour une diode au silicium, ce seuil se situe vers 0,6-0,7 V. Il est plus bas pour les diodes Schottky et plus haut pour les LED.
 
 ![Courbe d'une diode](images/fr/curve-diode.png)
 
 #### Diode Zener
-Présente une conduction directe et un claquage inverse. La tension maximale de test de 15 V ne permet pas d’observer un claquage au-delà de cette limite.
+
+Dans le sens direct, elle conduit comme une diode normale ; dans le sens inverse, elle forme un coude quand la tension atteint la tension Zener. Comme la tension de test est de 15 V au maximum, le coude inverse n'apparaît pas si la tension Zener est supérieure à cette valeur.
 
 ![Courbe d'une Zener](images/fr/curve-zener.png)
 
 #### Diode TVS
-Une TVS unidirectionnelle se comporte comme une Zener et peut être affichée **ZENER**. Une TVS bidirectionnelle peut donner **|Z|** ou **Non identifié**, car son claquage symétrique ne dispose pas d’une classe TVS dédiée.
+
+Une TVS unidirectionnelle donne une courbe semblable à celle d'une diode Zener. Avec une TVS bidirectionnelle, vous voyez une courbe symétrique, qui forme un coude à la même tension dans les deux sens.
 
 ![Courbe d'une TVS bidirectionnelle](images/fr/curve-tvs-bidirectional.png)
 
 #### MOSFET grille-source
-L’isolation de grille produit un courant très faible. Quelques picofarads sur un MOSFET de faible signal peuvent rester sous le seuil de mesure et donner **CIRCUIT OUVERT**. Quelques nanofarads sur un MOSFET de puissance peuvent former une ellipse étroite. Un résultat ouvert ne constitue pas à lui seul une panne.
+
+Comme la grille d'un MOSFET est isolée, il y passe très peu de courant. Sur les petits MOSFET, la capacité de grille est de quelques pF, trop faible pour être mesurée, et la fiche peut afficher **CIRCUIT OUVERT**. Sur les MOSFET de puissance, en revanche, une capacité de quelques nF trace une ellipse fine. Ici, un circuit ouvert ne signifie pas à lui seul une panne.
 
 ![Courbe MOSFET grille-source](images/fr/curve-mosfet-gs.png)
 
 #### MOSFET drain-source
-Avec la grille reliée à la source ou laissée ouverte, le comportement de la diode intrinsèque peut apparaître avec **DIODE**. La tension directe peut être légèrement supérieure à celle d’une diode de signal.
+
+Quand la grille est laissée en l'air ou court-circuitée à la source, vous voyez entre drain et source la diode intrinsèque du MOSFET. Son seuil peut être un peu plus élevé que celui d'une diode de signal ordinaire.
 
 ![Courbe MOSFET drain-source](images/fr/curve-mosfet-ds.png)
 
 #### Transistor base-émetteur
-Se comporte comme une jonction de diode et affiche **DIODE**. La tension directe typique est de 0,65 V - 0,70 V.
+
+La jonction se comporte comme une diode. Le seuil se situe généralement entre 0,65 et 0,70 V.
 
 ![Courbe transistor base-émetteur](images/fr/curve-transistor-be.png)
 
 #### Transistor base-collecteur
-Se comporte comme une jonction de diode. Le seuil peut être légèrement inférieur à celui de base-émetteur ; l’affichage reste **DIODE**.
+
+Cette jonction se comporte elle aussi comme une diode. Son seuil peut être un peu plus bas que celui de la jonction base-émetteur.
 
 ![Courbe transistor base-collecteur](images/fr/curve-transistor-bc.png)
 
 #### Transistor collecteur-émetteur
-Avec la base ouverte, **CIRCUIT OUVERT** peut apparaître. Sans commande de base, ce résultat ne suffit pas à indiquer une panne.
+
+Quand la base est laissée en l'air, aucun courant ne passe entre collecteur et émetteur, et la fiche peut afficher **CIRCUIT OUVERT**. C'est normal, puisque la base n'est pas commandée : cela ne signifie pas une panne.
 
 ![Courbe transistor collecteur-émetteur](images/fr/curve-transistor-ce.png)
 
-Les mesures en circuit incluent l’effet des chemins parallèles. En cas de doute, déconnectez une borne du composant de la carte et recommencez la mesure.
+Quand vous mesurez sur la carte, les autres chemins branchés en parallèle sur le composant influencent aussi le résultat. Si vous avez un doute sur le résultat, il peut être nécessaire de déconnecter une patte du composant de la carte et de refaire la mesure.
 
-### 10. Réglages de mesure avancés
+### 10. Réglages avancés
 
 ![Panneau avancé](images/fr/advanced-panel.png)
 
-La vue **Avancé** permet de régler la tension entre 0,1 - 15 V et la fréquence entre 1 - 1000 Hz.
+Dans la vue **Avancé**, vous pouvez régler la tension à la valeur de votre choix entre 0,1 V et 15 V, et la fréquence entre 1 Hz et 1000 Hz. Le fonctionnement à 1 Hz est une possibilité que la plupart des appareils similaires n'offrent pas.
 
-* **Forme d'Onde :** Sinusoïdale, Triangulaire, Carrée, Dents de Scie ou CC. L’analyse utilise la sinusoïde ; CC applique une tension constante.
-* **Bias manuel :** Décale le centre du signal par rapport à zéro. Maintenez un bouton de direction et choisissez un pas de 0.010 V, 0.100 V ou 1.000 V. **Réinitialiser** remet le centre à zéro. La fonction est désactivée par défaut ; ne l’activez que pour un test particulier.
-* **Calibre de Courant :** Indépendant pour Sonde 1 et Sonde 2. Utilisez le même calibre pour comparer ; des calibres différents modifient la superposition.
+Pour **Forme d'Onde**, vous avez le choix entre sinusoïdale, triangulaire, carrée, dents de scie et CC.
 
-Les changements sont envoyés au relâchement du contrôle. **Appliquer** transmet immédiatement les réglages.
+**Bias manuel** décale le centre du signal de test au-dessus ou au-dessous de zéro. La valeur change tant que vous maintenez une flèche enfoncée. Vous pouvez choisir la taille de chaque pas : 10 mV, 100 mV ou 1 V. **Réinitialiser** ramène le centre à zéro. Ce réglage est désactivé au départ ; laissez-le désactivé si vous ne faites pas un test particulier.
 
-* **Auto-détection :** Choisit tension, fréquence et calibre selon l’identification. Au moins trois résultats identiques consécutifs sont nécessaires avant modification.
-* **AUTO-OPTIMISATION :** Recherche une fois des réglages adaptés. Elle les applique si la recherche aboutit ; sinon, conserve les valeurs actuelles.
-* **Mode balayage :** Fait varier tension, fréquence ou calibre dans l’intervalle choisi, en maintenant les deux autres fixes. Les courbes dépendantes de la fréquence aident à évaluer un comportement réactif ; les courbes stables, un comportement principalement résistif.
+Dans cette vue, le **Calibre de Courant** se choisit séparément pour chaque sonde. Pour une comparaison, utilisez le même calibre sur les deux sondes ; sinon, les courbes ne concordent pas et la comparaison peut être faussée.
 
-Dans **Visibilité**, **Référence** montre la courbe enregistrée avec la mesure en direct. **Circuit Équivalent** dessine le circuit simple déduit. **Figer** maintient la courbe à l’écran.
+Si **Auto-détection** est activée, l'application choisit elle-même la tension, la fréquence et le calibre de courant selon le composant que vous touchez.
 
-### 11. Les deux sondes et le mode Synchro
+**AUTO-OPTIMISATION** cherche une fois le réglage adapté à votre point de test et règle l'appareil en conséquence pour la mesure de ce point.
 
-**Sonde 1** et **Sonde 2** appliquent le signal à une seule sonde sélectionnée. **Synchro** alimente simultanément les deux sondes depuis une source commune.
+En mode **Balayage**, l'un des trois réglages (tension, fréquence ou calibre de courant) varie pas à pas, les deux autres restent fixes, et les résultats sont tracés les uns sur les autres. Par exemple, si la courbe change pendant un balayage en fréquence, le composant a un effet de condensateur ou de bobine. Si elle ne change pas, le composant se comporte comme une résistance.
 
-Une différence importante de charge déclenche un avertissement jaune dans la barre d’état ou le panneau mobile. Si une sonde est ouverte, l’autre lecture peut présenter environ **1 %** d’écart. L’avertissement n’invalide pas automatiquement le résultat ; il signale l’influence de l’équilibre des charges.
+L'onglet **Visibilité** propose trois options. **Référence** affiche la courbe enregistrée en même temps que la mesure en direct. **Circuit Équivalent** dessine un schéma de circuit simple, déduit de la mesure. Vous voyez ainsi à quel circuit ce point équivaut avec les réglages choisis. Ce schéma peut changer quand vous modifiez la tension, la fréquence ou le calibre de courant. La fonction est encore en phase d'essai : elle est donc marquée **BETA** et désactivée au premier lancement. **Figer**, enfin, maintient à l'écran la courbe du point mesuré. Une fois la courbe figée, elle reste affichée même si vous retirez la sonde du point.
 
-Pour une comparaison précise, terminez en mode individuel **Sonde 1** ou **Sonde 2**.
+### 11. Mesure avec deux sondes et mode Synchro
 
-## Partie D — Comparaison et test de carte
+Quand **Sonde 1** ou **Sonde 2** est sélectionnée seule, le signal de test est appliqué uniquement à cette sonde. En mode **Synchro**, les deux sondes reçoivent le même signal en même temps. Vous devez utiliser ce mode pour comparer deux composants côte à côte, en direct.
 
-### 12. Fonctions de comparaison
+Si les charges sur les deux sondes sont très différentes, un avertissement jaune apparaît à l'écran ; sur téléphone, il s'affiche dans le bandeau d'état du haut. Par exemple, quand l'une des sondes est en l'air, la lecture de l'autre peut s'écarter d'environ 1 %. L'avertissement n'invalide pas la mesure : il vous signale simplement d'être attentif. Pour un résultat plus précis, passez en mode **Sonde 1** ou **Sonde 2** et mesurez avec une seule sonde.
+
+## Partie D : Comparaison et test de carte
+
+### 12. Comparaison
 
 ![Panneau de comparaison](images/fr/compare-panel.png)
 
-**Comparaison** propose trois options :
+Le panneau **Comparaison** propose trois options.
 
-* **Inactif :** Désactive la comparaison.
-* **Direct ↔ Référence :** Compare la courbe actuelle avec une référence. **Capturer Référence** prend la courbe actuelle ; elle peut être enregistrée et rechargée.
-* **Sonde 1 ↔ Sonde 2 :** Compare un composant fonctionnel à un composant suspect. La mesure simultanée réduit l’effet des variations temporelles et ambiantes.
+Quand **Inactif** est sélectionné, aucune comparaison n'est faite.
 
-La similitude est comparée au seuil choisi. Au-dessus apparaît **CORRESPONDANCE** ; au-dessous, **NON-CORRESPONDANCE**. Le seuil par défaut est **90 %**. **Sensibilité de coude** propose Inactif, Normal et Élevée pour examiner les différences autour des transitions.
+**Direct ↔ Référence** compare la courbe actuelle à une courbe que vous avez enregistrée auparavant. Quand vous appuyez sur **Capturer Référence**, la courbe affichée devient la référence. Vous pouvez enregistrer la référence dans un fichier et la recharger plus tard.
 
-Sans courant mesurable, **PAS DE MESURE** apparaît. Vérifiez contact et calibre. **Alerte sonore** signale le changement entre correspondance et écart.
+**Sonde 1 ↔ Sonde 2** compare en direct les courbes des deux sondes. Vous placez la carte en bon état et la carte en panne côte à côte, et vous posez les sondes sur le même point des deux cartes. Comme les deux mesures sont faites en même temps, les écarts dus au temps ou à l'environnement n'influencent pas le résultat.
 
-Un écart indique une différence par rapport à la référence. Évaluez une éventuelle panne en tenant compte du circuit et d’autres mesures.
+L'application calcule en pourcentage la ressemblance entre les deux courbes et la compare au seuil choisi. Si la ressemblance est au-dessus du seuil, elle affiche **CORRESPONDANCE** ; en dessous, **NON-CORRESPONDANCE**. Le seuil est de 90 % au départ. **Sensibilité de coude** (Inactif, Normal, Élevé) donne plus de poids aux différences aux endroits où la courbe se coude, ce qui permet une comparaison plus fine sur les composants comme les diodes.
+
+S'il n'y a pas de courant mesurable, **PAS DE MESURE** s'affiche à la place du résultat. Vérifiez alors le contact des sondes et le calibre de courant.
+
+Un résultat NON-CORRESPONDANCE indique que le point diffère de la référence ; il ne prouve pas que le composant est défectueux. Pour décider, vous devez aussi tenir compte de la structure du circuit et des autres mesures.
 
 ### 13. Enregistrement et test de carte
 
-L’enregistrement crée un plan de test de référence pour réparer et contrôler des cartes du même modèle.
+L'enregistrement de carte accélère votre travail quand vous avez affaire à beaucoup de cartes du même modèle. Une fois les points d'une carte en bon état enregistrés, vous pouvez tester chaque carte par rapport à cet enregistrement.
 
-#### Enregistrer une référence
+#### Enregistrer une carte en bon état
 
-![Interface d'enregistrement de carte](images/fr/board-record-interface.png)
+![Enregistrement de carte](images/fr/board-record-interface.png)
 
-1. **Créez un dossier de projet.** Photo et points sont enregistrés ensemble. Copiez le dossier pour ouvrir le projet sur un autre ordinateur.
-2. **Ajoutez l’image de la carte.** Utilisez une photo nette, sans ombre, prise de dessus.
-3. **Définissez les points.** Posez la sonde sur le point, sélectionnez sa position dans la photo et attribuez un nom tel que R14, C7 ou U3-1. Cliquez sur **ENREGISTRER LE POINT**.
-4. **Ordonnez la séquence.** Faites glisser les points dans l’ordre requis.
+1. Choisissez un dossier de projet. La photo de la carte et les points de test sont conservés dans ce dossier. Vous pouvez copier le dossier sur un autre ordinateur et l'y ouvrir.
+2. Ajoutez la photo de la carte. Une photo nette et sans ombre, prise juste au-dessus de la carte, facilitera votre travail.
+3. Avec la sortie activée, posez la sonde sur le point de la carte, marquez ce point sur la photo et donnez-lui un nom comme R14, C7 ou U3-1. Appuyez ensuite sur **ENREGISTRER LE POINT**.
+4. Pour changer l'ordre de test, faites glisser les points à la place voulue.
 
-**Signature multi-étapes** enregistre chaque point à 3 ou 4 niveaux de tension et de fréquence. L’opération dure plus longtemps et couvre plusieurs conditions de test.
+Si **Signature multi-étapes** est activée, chaque point est enregistré à 3 ou 4 tensions et fréquences différentes. L'enregistrement prend plus de temps, mais pendant le test, le point est aussi comparé dans ces différentes conditions.
 
-#### Tester une carte enregistrée
+#### Tester une carte
 
-Cliquez sur **Démarrer Test** et contactez les points dans l’ordre. Chaque mesure est comparée et marquée **Correspond** ou **Écart**. Les écarts apparaissent comme **marqueurs rouges** sur la photo.
+![Test de carte](images/fr/board-test-interface.png)
 
-![Interface de test de carte](images/fr/board-test-interface.png)
+Appuyez sur **Démarrer Test** et posez la sonde sur les points, dans l'ordre. Chaque mesure est automatiquement comparée à la mesure enregistrée pour ce point, et le point est marqué comme réussi ou échoué. Les points non conformes apparaissent sur la photo avec une marque rouge. À la fin du test, vous pouvez les mesurer de nouveau en les touchant dans la liste ou sur la photo.
 
-Vous pouvez suspendre le test ou ignorer des points. **Tester les restants** complète les mesures manquantes. **Avancement Automatique** passe au point suivant après une correspondance.
+Vous pouvez mettre le test en pause ou, si vous le souhaitez, ignorer un point. **Tester les restants** complète les points qui n'ont pas encore été mesurés. Après un point conforme, l'application passe d'elle-même à la mesure du point suivant.
 
-**Exporter Rapport Excel** produit trois feuilles : mesures par point, tableau récapitulatif et carte des correspondances et écarts.
+Avec **Exporter Rapport Excel**, vous pouvez exporter les résultats dans un fichier Excel. Le rapport contient trois feuilles : les résultats point par point, un résumé et un plan de la carte qui indique les points réussis et échoués.
 
-## Partie E — Oscilloscope et multimètre
+## Partie E : Oscilloscope et multimètre
 
-### 14. Mode oscilloscope
+### 14. Oscilloscope
 
 ![Mode oscilloscope](images/fr/oscilloscope-mode.png)
 
-En mode oscilloscope, le générateur de test est arrêté et les sondes mesurent les signaux externes. La limite d’entrée est de **50 V**. La voie 1 est **jaune**, la voie 2 **cyan**. En test de courbe, Sonde 1 est cyan et Sonde 2 jaune.
+En mode oscilloscope, l'appareil n'envoie aucun signal : les sondes mesurent uniquement le signal qui vient de l'extérieur. Les entrées acceptent des tensions jusqu'à ±50 V. Le Canal 1 est tracé en cyan, le Canal 2 en jaune. Ce sont les mêmes couleurs que Sonde 1 et Sonde 2 en test de courbe.
 
-La fréquence d’échantillonnage est choisie automatiquement selon la base de temps et affichée dans l’indicateur à l’écran. **Aux bases de temps courtes (10 µs/div – 5 ms/div)**, l’appareil capture le signal en un bloc rapide : jusqu’à **857 kS/s** avec une sonde, ou **428 kS/s** par voie avec deux ; le déclenchement se fait dans l’appareil. **À partir de 10 ms/div**, il passe à un flux continu et moyenne plusieurs échantillons pour réduire le bruit. Aux bases de temps les plus courtes, la lecture du niveau continu est moins précise ; pour des mesures de tension continue précises, utilisez le mode **multimètre**.
+La base de temps se règle de 1 µs/div à 2 s/div. L'application règle elle-même la fréquence d'échantillonnage selon la base de temps et l'affiche à l'écran. À 5 ms/div et aux bases de temps plus rapides, l'appareil capture le signal à grande vitesse, par blocs. La vitesse monte jusqu'à 857 kS/s avec un seul canal actif, et jusqu'à 428 kS/s par canal avec deux canaux actifs. À 10 ms/div et aux bases de temps plus lentes, le signal arrive en continu, et la moyenne de plusieurs échantillons est calculée pour réduire le bruit. Aux bases de temps les plus rapides, le niveau continu est lu avec moins de précision ; pour mesurer une tension continue avec précision, utilisez le mode multimètre.
 
-* **AUTO (réglage automatique) :** Règle base de temps, échelle de tension et seuil de déclenchement. Sans signal exploitable, conserve les réglages.
-* **Auto :** Rafraîchit sans déclenchement requis.
-* **Normal :** Rafraîchit seulement lorsque la condition de déclenchement est remplie.
-* **Single :** Capture une fois et maintient l’affichage.
+#### Déclenchement et affichage
 
-Déplacez les indicateurs de ligne de base et de déclenchement à la souris. **REVOIR** suspend le flux et permet d’examiner les **20 dernières secondes**, enregistrées en continu en arrière-plan.
+Le bouton **AUTO** règle de lui-même la base de temps, l'échelle verticale, la position et le niveau de déclenchement en fonction du signal. S'il ne trouve pas de signal exploitable, il laisse l'échelle sur une valeur large et sûre.
 
-La barre inférieure affiche **Vpp**, **Moyenne**, **Vrms** et **Fréquence**. Choisissez les valeurs visibles parmi **11 paramètres de mesure**. Les tensions sont affichées en volts avec trois décimales.
+Parmi les modes de déclenchement, **Auto** rafraîchit l'écran même sans déclenchement. **Normal** ne le rafraîchit que lorsqu'un déclenchement se produit. **Unique** capture une seule image au prochain déclenchement, puis s'arrête. Le bouton **50 %** place le niveau de déclenchement exactement au milieu du signal. Vous pouvez déplacer la ligne de base et le repère de déclenchement en les faisant glisser avec la souris.
 
-### 15. Mode multimètre
+**Moyennage** affiche, pour un signal répétitif, la moyenne des 4, 16, 64 ou 256 dernières acquisitions et réduit le bruit. Seules les acquisitions déclenchées entrent dans la moyenne. Un indicateur à l'écran, comme « Moy. 12/64 », indique combien d'acquisitions ont été réunies. La fonction est désactivée au départ.
+
+**Interpolation** détermine comment l'espace entre les échantillons est tracé aux bases de temps les plus rapides. **Linéaire** relie les échantillons par des droites. **sin(x)/x** donne un tracé plus lisse et plus fidèle au signal. Au départ, Linéaire est sélectionné.
+
+#### Outils complémentaires
+
+Quand **CH1−CH2** est activé, la tension de différence entre le Canal 1 et le Canal 2 est affichée comme une trace séparée.
+
+Quand **Persistance** est activée, les dernières acquisitions restent à l'écran sous forme de traces pâles. Il devient plus facile de voir les perturbations occasionnelles et la gigue.
+
+Avec **Forme d'onde de référence**, vous pouvez conserver la forme d'onde affichée et la montrer par-dessus le signal en direct. Conservez la forme d'onde d'un point de la carte en bon état avec **Enregistrer l'actuelle**, puis regardez le même point sur la carte en panne. La forme d'onde enregistrée apparaît à l'écran sous le nom **REF**. **Afficher** la montre ou la masque, et **Supprimer la référence** l'efface.
+
+Quand **Statistiques** est activé, la plus petite et la plus grande valeur vues jusque-là s'affichent aussi à côté de chaque valeur de la barre de mesures.
+
+#### Mesures, enregistrement et export
+
+La barre de mesures affiche **Vpp**, **Moyenne**, **Vrms** et **Fréquence**. Vous choisissez celles qui s'affichent parmi 11 mesures au total. Les tensions sont écrites en volts, avec jusqu'à trois chiffres après le point décimal.
+
+**REVOIR** arrête le flux en direct. Comme l'application enregistre en continu les 20 dernières secondes en arrière-plan, vous pouvez remonter dans cet enregistrement et agrandir le moment qui vous intéresse. La molette de la souris agrandit la zone sous le curseur, et faire glisser une zone vide déplace l'enregistrement dans le temps. Les boutons **Déclenchement précédent** et **Déclenchement suivant** vous font passer d'un point de déclenchement à l'autre dans l'enregistrement. L'enregistrement de 20 secondes est conservé à 10 ms/div et aux bases de temps plus lentes ; aux bases de temps plus rapides, vous pouvez examiner le dernier bloc capturé.
+
+Sur ordinateur, certaines actions se font aussi au clavier :
+
+| Touche | Fonction |
+| :--- | :--- |
+| Espace | Arrête ou relance le flux |
+| S | Acquisition unique |
+| ← / → | Recule ou avance dans l'enregistrement |
+| Début / Fin | Va au début ou à la fin de l'enregistrement |
+| + / − | Agrandit ou réduit |
+
+Vous pouvez enregistrer l'image de l'écran au format PNG et les données affichées dans un fichier CSV. Les données du fichier CSV peuvent être examinées dans un tableur ou avec des outils d'intelligence artificielle.
+
+### 15. Multimètre
 
 ![Mode multimètre](images/fr/multimeter-mode.png)
 
-Les deux sondes mesurent indépendamment et simultanément la tension. KMY MMD-100 sélectionne automatiquement CA/CC et calibre. Les valeurs sont exprimées en volts (V) avec trois décimales, par exemple **0.068 V**. L’interrupteur en haut à droite de chaque fiche active ou désactive la voie.
+Les deux sondes mesurent la tension en même temps, indépendamment l'une de l'autre. L'appareil détermine lui-même si la tension est alternative ou continue et choisit la plage de mesure. Les valeurs s'affichent en volts avec trois décimales, par exemple **0.068 V**. L'interrupteur en haut à droite de la fiche de chaque sonde active ou désactive ce canal.
 
-* **REL (mesure relative) :** Prend la valeur initiale comme zéro et affiche les différences suivantes.
-* **MIN/MAX :** Suit les valeurs minimale et maximale.
-* **HOLD :** Maintient la valeur affichée.
+**REL** prend comme zéro la valeur au moment où vous appuyez, puis n'affiche plus que l'écart. **MIN/MAX** garde la valeur la plus basse et la valeur la plus haute vues pendant la mesure. **HOLD** fige la valeur affichée.
 
-La sortie de test est inactive. Activez la voie nécessaire. Une sonde déconnectée peut afficher du bruit électromagnétique capté dans l’environnement.
+Dans ce mode non plus, l'appareil n'envoie aucun signal. Vérifiez que le canal que vous voulez mesurer est activé. Une sonde laissée en l'air peut capter des parasites et afficher une valeur différente de zéro : c'est normal.
 
-## Partie F — Paramètres et connexion
+## Partie F : Paramètres et connexion
 
-### 16. Paramètres système
+### 16. Paramètres
 
 ![Paramètres](images/fr/settings-device.png)
 
-Ouvrez **Paramètres** avec l’engrenage de la barre supérieure. Les langues proposées sont turc, anglais, allemand, espagnol et français.
+Vous ouvrez **Paramètres** avec l'icône en forme d'engrenage de la barre du haut. C'est là que vous choisissez la langue de l'application : turc, anglais, allemand, espagnol ou français.
 
-Le panneau affiche la version du micrologiciel et le numéro de série de l’appareil, les outils Wi-Fi et un lien vers ce guide. La version de l’application est indiquée sous **À Propos**. **Mettre à jour** vérifie les versions de l’application et du micrologiciel. Le micrologiciel nécessite une connexion USB pour être mis à jour.
+Les paramètres indiquent aussi la version du micrologiciel et le numéro de série de l'appareil, et donnent accès à la configuration Wi-Fi et au lien vers ce guide. La version de l'application figure dans la partie **À Propos**. Les informations sur les mises à jour sont dans la section 19.
 
-### 17. Utilisation sans fil et configuration Wi-Fi
+### 17. Utilisation en Wi-Fi
 
 ![Configuration Wi-Fi](images/fr/wifi-setup.png)
 
-Le Wi-Fi propose deux connexions :
+Vous pouvez vous connecter à l'appareil en Wi-Fi de deux façons.
 
-1. **Mode station :** L’appareil rejoint un réseau existant ; ordinateur ou mobile se connectent par ce même réseau.
-2. **Mode point d’accès :** L’appareil crée son propre réseau pour une connexion directe.
+Avec **Se connecter à un réseau**, l'appareil rejoint le réseau Wi-Fi de votre domicile ou de votre lieu de travail. Si votre ordinateur ou votre téléphone est sur le même réseau, il voit l'appareil et vous pouvez vous y connecter en Wi-Fi depuis l'application.
 
-#### Configuration depuis l’application
+Avec **Diffuser son propre réseau**, l'appareil crée son propre réseau Wi-Fi et vous vous connectez directement à ce réseau. Pour que l'application voie l'appareil, votre téléphone ou votre ordinateur doit être connecté à ce réseau. Ce réseau n'a pas d'accès à Internet : tant que vous y restez connecté, votre téléphone ou votre ordinateur ne peut pas aller sur Internet par le Wi-Fi.
 
-Avec USB connecté, ouvrez **Paramètres → Configuration Wi-Fi**. Sélectionnez le mode, entrez SSID et mot de passe puis envoyez les réglages.
+#### Configuration depuis l'application
+
+1. Connectez l'appareil en USB et ouvrez **Paramètres → Configuration Wi-Fi**.
+2. Choisissez le mode de connexion, puis saisissez le nom du réseau et son mot de passe. Avec **Diffuser son propre réseau**, le mot de passe doit comporter au moins 8 caractères ; si vous le laissez vide, le réseau sera sans mot de passe.
+3. Si vous avez choisi **Se connecter à un réseau**, vous pouvez régler **Adresse IP** sur **Automatique** ou **Statique**. Pour une configuration simple, laissez **Automatique**. Si vous voulez que l'appareil ait toujours la même adresse, choisissez **Statique** et saisissez l'adresse IP, la passerelle et le masque de sous-réseau. Pour éviter un conflit d'adresses IP, aucun autre appareil de votre réseau ne doit utiliser cette adresse.
+4. Appuyez sur **Envoyer à l'Appareil**, puis débranchez le câble USB.
+
+Après ces étapes, l'application attend que l'appareil rejoigne le réseau, ce qui peut prendre jusqu'à 15 secondes. Quand l'appareil apparaît dans la liste Wi-Fi, appuyez sur **Connecter** : l'application se connecte à l'appareil par le réseau.
+
+Si l'appareil n'est pas trouvé sur le réseau, l'application vous prévient. Dans ce cas, vérifiez que l'appareil est sous tension, que le câble USB est débranché et que l'ordinateur est sur le même réseau que l'appareil.
 
 #### Configuration depuis le navigateur
 
-Le point d’accès par défaut diffuse le réseau **KMY MMD-100**. Connectez le téléphone ou l’ordinateur. Si la page ne s’ouvre pas automatiquement, saisissez **192.168.4.1** dans le navigateur. Les paramètres avancés, comme une IP fixe, sont disponibles uniquement dans cette interface. L’appareil doit rester alimenté pendant l’utilisation sans fil.
+Un appareil dont le Wi-Fi n'a pas été configuré, ou a été réinitialisé, diffuse un réseau sans mot de passe nommé **KMY MMD-100**. Câble USB débranché, connectez-vous à ce réseau avec votre téléphone ou votre ordinateur. La page de configuration s'ouvre d'elle-même ; sinon, tapez **192.168.4.1** dans le navigateur.
 
-#### Appareil absent de la liste réseau
+#### Si l'appareil n'apparaît pas dans la liste
 
-Saisissez son adresse avec **IP Manuel**. Certains routeurs empêchent les appareils du réseau de se détecter entre eux. Retrouvez l’adresse dans la liste du routeur ou l’interface web de l’appareil. Sous Android, la saisie manuelle est sous l’écran de connexion.
+Certains modems empêchent les appareils du réseau de se voir entre eux. Dans ce cas, vous pouvez saisir l'adresse IP de l'appareil à la main. Sur ordinateur, utilisez l'icône **IP Manuel** ; sous Android, ce champ se trouve en bas de l'écran de connexion. Vous trouverez l'adresse dans la liste des appareils connectés de votre modem. Si vous avez donné une adresse IP statique, saisissez cette adresse.
 
-Une seule connexion est acceptée à la fois ; **OCCUPÉ** indique un autre client connecté. **Réinitialiser les Paramètres** restaure les réglages sans fil par défaut.
+L'appareil n'accepte qu'une seule connexion à la fois. Si un autre ordinateur ou téléphone y est connecté, l'appareil apparaît dans la liste comme **OCCUPÉ**.
 
-### 18. Utilisation sur mobile (téléphone/tablette)
+**Réinitialiser les Paramètres** efface les réglages Wi-Fi enregistrés dans l'appareil. L'appareil recommence alors à diffuser le réseau **KMY MMD-100**.
 
-L’application Android fournit les fonctions Windows de mesure, d’analyse et de test dans une disposition mobile.
+### 18. Utilisation sur téléphone et tablette
 
-* **Bandeau d’état supérieur :** S’ouvre au toucher ou par glissement vers le bas. Affiche connexion, avertissements et motifs de blocage. Contient **Outils**, **Paramètres** et **Connecter/Déconnecter** ; s’ouvre automatiquement pour les avertissements critiques.
-* **Bandeau de commande inférieur :** S’ouvre au toucher ou par glissement vers le haut et reste à la hauteur choisie. Contient réglages, Test de Courbe, Oscilloscope, Multimètre et raccourcis Tension, Fréquence et Calibre de Courant.
+L'application Android offre toutes les fonctions de mesure, de comparaison et de test de carte de la version pour ordinateur.
+
+Le bandeau d'état, en haut de l'écran, s'ouvre quand vous le touchez ou le tirez vers le bas. Vous y voyez l'état de la connexion, les avertissements et, si un réglage est verrouillé, la raison. Les raccourcis **Outils**, **Paramètres** et **Connecter / Déconnecter** s'y trouvent aussi. Le bandeau s'ouvre de lui-même en cas d'avertissement important.
+
+Le bandeau de commande, en bas, s'ouvre quand vous le touchez ou le tirez vers le haut, et reste à la hauteur où vous le lâchez. Il contient les réglages de mesure, le choix entre Test de Courbe, Oscilloscope et Multimètre, et les raccourcis de tension, de fréquence et de calibre de courant.
 
 ![Interface mobile](images/fr/mobile-interface.png)
 
-**Comparaison**, **Enregistrement de Carte** et **Test de Carte** sont dans **Outils** ; les options générales dans **Paramètres**. Le panneau de connexion propose recherche réseau, connexion directe au réseau de l’appareil et IP manuelle.
+**Comparaison**, **Enregistrement de Carte** et **Test de Carte** sont dans le menu **Outils**. Les réglages généraux sont dans **Paramètres**. Depuis le panneau de connexion, vous pouvez rechercher l'appareil sur le réseau, vous connecter au réseau propre de l'appareil ou saisir l'adresse IP à la main.
 
-Le micrologiciel ne peut pas être mis à jour sur mobile. **Mettre à jour** télécharge la nouvelle version de l’application et ouvre l’installation Android.
+Sur le téléphone, les projets de carte, les rapports Excel et les enregistrements d'oscilloscope sont conservés dans le dossier propre à l'application (`Android/data/com.kmy.mmd100/files`). Vous choisissez la photo de la carte dans la galerie. Quand un rapport Excel ou un enregistrement d'oscilloscope est créé, une notification apparaît en bas de l'écran : son bouton **Partager** vous permet d'envoyer le fichier par e-mail, par une messagerie ou vers Drive. Vous pouvez aussi accéder à ces fichiers en reliant le téléphone à un ordinateur avec un câble USB.
 
-### 19. Mises à jour logicielles
+Le micrologiciel de l'appareil ne peut pas être mis à jour depuis le téléphone, mais l'application mobile elle-même peut l'être. Quand une nouvelle version sort, le bouton de mise à jour dans **Paramètres** la télécharge, et vous confirmez dans l'écran d'installation ouvert par le téléphone.
 
-**Paramètres → Mises à jour** vérifie les versions de l’application et du micrologiciel KMY MMD-100. La mise à jour démarre l’installation ; la fermeture puis la réouverture avec la nouvelle version sont normales.
+### 19. Mises à jour
 
-* L’application peut être mise à jour sans connexion à l’appareil.
-* Le micrologiciel nécessite un ordinateur et un **câble USB** branché. La mise à jour est impossible par Wi-Fi ou application mobile.
-* La vérification nécessite internet. Sans connexion, l’application informe l’utilisateur et conserve l’installation existante.
+La partie mise à jour de **Paramètres** vérifie s'il existe une nouvelle version de l'application et du micrologiciel de l'appareil. Pendant la mise à jour, l'application se ferme puis se rouvre avec la nouvelle version : c'est normal.
 
-## Partie G — Informations de référence
+Il n'est pas nécessaire que l'appareil soit connecté pour mettre à jour l'application. Le micrologiciel de l'appareil, lui, se met à jour uniquement depuis un ordinateur, câble USB branché ; il ne peut pas être mis à jour par Wi-Fi ni depuis un téléphone.
 
-### 20. Limites et paramètres techniques
+La recherche de mises à jour nécessite une connexion à Internet. Sans Internet, l'application vous prévient et la mise à jour ne peut pas se faire.
 
-| Paramètre | Valeur |
+## Partie G : Informations techniques et dépannage
+
+### 20. Caractéristiques techniques
+
+| Caractéristique | Valeur |
 | :--- | :--- |
-| **Tension de test** | $\pm 15\text{ V}$ crête (peak) |
-| **Fréquence de test** | $1\text{ Hz} - 1000\text{ Hz}$ |
-| **Limite d'entrée oscilloscope / voltmètre** | $50\text{ V}$ au maximum |
-| **Fréquence d'échantillonnage de l'oscilloscope** | Jusqu'à $857\text{ kS/s}$ ($428\text{ kS/s}$ par voie avec deux sondes), automatique selon la base de temps |
-| **Base de temps de l'oscilloscope** | 10 µs/div – 2 s/div |
-| **Profondeur d'enregistrement de l'oscilloscope** | Les $20$ dernières secondes, sans interruption (à partir de 10 ms/div) ; aux bases de temps courtes, le dernier bloc capturé |
-| **Alimentation** | Par le port USB |
+| Tension de test | ±15 V au maximum (crête) |
+| Courant de test | ±15 mA au maximum |
+| Fréquence de test | 1 Hz à 1 kHz |
+| Entrées de sonde | 2 actives + 2 masses |
+| Canaux oscilloscope et multimètre | 2 |
+| Plage de tension d'entrée | ±50 V |
+| Bande passante de l'oscilloscope | 50 kHz |
+| Fréquence d'échantillonnage | 857 kS/s sur un canal, 428 kS/s par canal sur deux canaux |
+| Base de temps | 1 µs/div à 2 s/div |
+| Enregistrement continu | Les 20 dernières secondes (à 10 ms/div et aux bases de temps plus lentes) |
+| Connexion | USB-C, Wi-Fi |
+| Alimentation | Adaptateur 12 V |
 
-**Règles de sécurité et d’utilisation**
+#### Sécurité
 
-* Coupez l’alimentation et déchargez les condensateurs de forte capacité avant le test de courbe.
-* Le signal n’est généré qu’en **Test de Courbe**. Le générateur est arrêté en Oscilloscope et Multimètre.
-* Le bouton rouge **ARRÊT** coupe immédiatement la tension de test lorsque la connexion est active.
-* La sortie reste indisponible jusqu’à la fin de la préparation au démarrage.
-* L’appareil n’est pas conçu pour le **secteur 220 V CA**. Ne reliez pas les sondes à des prises ou lignes haute tension.
+* Avant un test de courbe, coupez l'alimentation de la carte et attendez que les gros condensateurs soient déchargés.
+* Le signal de test n'est appliqué qu'en test de courbe. En modes oscilloscope et multimètre, l'appareil n'envoie aucun signal.
+* En modes oscilloscope et multimètre, n'appliquez pas plus de ±50 V aux sondes.
+* Le bouton rond et rouge d'arrêt d'urgence, à côté du bouton de sortie, coupe immédiatement la sortie de test.
+* La sortie de test ne s'active pas tant que l'appareil n'a pas terminé sa préparation au démarrage. Vous pouvez activer la sortie environ 15 secondes après la mise sous tension de l'appareil.
+* L'appareil n'est pas conçu pour mesurer la tension du secteur. Ne branchez pas les sondes sur une prise de courant ni sur des lignes haute tension.
 
-### 21. Problèmes courants et solutions
+### 21. Dépannage
 
-* **Appareil non listé :** Vérifiez câble USB et port. En Wi-Fi, confirmez le réseau commun et saisissez l’IP si nécessaire.
-* **Commandes bloquées après connexion :** Attendez 13-15 secondes pour la préparation.
-* **Sortie indisponible :** Attendez la préparation, puis éteignez et rallumez. Si le problème persiste, contactez KMY Electronics.
-* **Courbe horizontale :** Vérifiez contact, tension et calibre. Si nécessaire, augmentez la tension d’un niveau ou choisissez un calibre plus sensible.
-* **Avertissement jaune en Synchro :** Charges différentes ou sonde ouverte possibles. Utilisez une seule sonde pour les mesures précises.
-* **PAS DE MESURE :** Vérifiez le contact. Essayez **Sensible** pour une forte impédance.
-* **OCCUPÉ :** Un autre client est connecté. Fermez cette connexion.
-* **Décalage des mesures :** Éteignez et rallumez. Si l’écart ou les avertissements persistent, contactez KMY Electronics.
-* **Onde déformée :** Choisissez une base de temps adaptée au signal ou appuyez sur **AUTO**. Aux bases de temps très lentes, les signaux qui varient rapidement sont moyennés et paraissent aplatis.
-* **Appareil non trouvé sur mobile :** Confirmez le réseau commun. En mode point d’accès, connectez le téléphone à **KMY MMD-100**.
-* **La mise à jour Android ne s’installe pas (« Application non installée ») :** Désinstallez la version précédente, puis installez la nouvelle depuis la page des versions. La désinstallation supprime les projets de cartes et les rapports enregistrés sur le téléphone.
+**L'appareil n'apparaît pas dans la liste.** Vérifiez que l'adaptateur 12 V est branché, puis contrôlez le câble USB et le port USB de l'ordinateur. Si vous utilisez le Wi-Fi, assurez-vous que l'ordinateur et l'appareil sont sur le même réseau ; si nécessaire, saisissez l'adresse IP à la main.
 
-### 22. Support technique et contact
+**Je suis connecté, mais les réglages sont verrouillés.** Au démarrage, l'appareil se prépare pendant 13 à 15 secondes. Le verrou se lève à la fin de ce délai.
 
-Pour vos questions techniques, contactez KMY Electronics :
+**La sortie de test ne s'active pas.** Attendez la fin de la préparation au démarrage. Si elle ne s'active toujours pas, débranchez l'adaptateur et rebranchez-le. Si le problème persiste, écrivez-nous.
 
+**L'avertissement « L'appareil a coupé la sortie de lui-même » s'affiche.** Quand la connexion est interrompue quelques secondes, l'appareil coupe la sortie de test par sécurité. Rallumez la sortie et reprenez là où vous en étiez.
+
+**L'avertissement « La connexion avec l'appareil a été perdue » s'affiche.** Cela signifie que la connexion a été coupée plus longtemps. Appuyez sur **Connecter** pour vous reconnecter.
+
+**La courbe est une droite plate et horizontale.** Vérifiez le contact de la sonde, la tension de test et le calibre de courant. Augmentez la tension d'un niveau ou passez au calibre **Sensible**.
+
+**PAS DE MESURE s'affiche.** Assurez-vous que la sonde fait vraiment contact. Pour les composants qui consomment très peu de courant, essayez le calibre **Sensible**.
+
+**OCCUPÉ s'affiche.** Un autre ordinateur ou téléphone est connecté à l'appareil. Fermez la connexion sur celui-ci.
+
+**Les mesures dérivent.** Débranchez l'adaptateur et rebranchez-le. Si la dérive persiste, contactez-nous par e-mail pour obtenir une assistance technique.
+
+**La forme d'onde paraît déformée à l'oscilloscope.** Choisissez une base de temps adaptée au signal ou appuyez sur **AUTO**. Aux bases de temps très lentes, les signaux qui varient vite sont moyennés et paraissent aplatis.
+
+**Le téléphone ne trouve pas l'appareil.** Assurez-vous que le téléphone et l'appareil sont sur le même réseau. Si l'appareil diffuse son propre réseau, le téléphone doit être connecté à ce réseau.
+
+**La mise à jour Android ne s'installe pas (« Application non installée »).** Désinstallez l'ancienne version, puis installez la nouvelle depuis la page des versions. La désinstallation supprime aussi les projets de carte et les rapports présents sur le téléphone ; si vous avez des fichiers importants, sauvegardez-les d'abord.
+
+### 22. Contact
+
+Pour vos questions et vos demandes d'assistance, vous pouvez nous contacter :
+
+* E-mail : [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
 * [Page du produit sur GitHub](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
-
-Indiquez le numéro de l’appareil, la version et la description du problème. Le numéro figure dans **Paramètres**, sur la ligne **Série de l'appareil**.
+* YouTube : [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)

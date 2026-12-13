@@ -1,376 +1,454 @@
-# KMY MMD-100 Circuit Analyzer and Fault Finder — User Guide
+# KMY MMD-100 User Guide
 
-KMY MMD-100 provides current-voltage curve analysis and comparison with reference measurements for inspecting unpowered electronic boards. Its two-channel low-frequency oscilloscope and voltage measurement functions combine signal inspection and voltage measurements in a single instrument.
+This guide describes version **1.3.0** of the KMY MMD-100 app (December 2026).
 
-This guide covers Windows and Android installation, measurement settings, board recording and testing, connectivity, and troubleshooting.
+KMY MMD-100 is a test instrument for finding faults on electronic boards. With the board unpowered, it applies a small test signal to the point you touch with the probe and draws the current-voltage curve of that point. You can save the curves of a good board and compare them with a faulty board, or measure two boards at the same time with two probes. The device also has a two-channel oscilloscope and a multimeter.
 
-## Part A — Overview
+## Part A: Overview
 
-### 1. Purpose and functions
+### 1. What the device does
 
-KMY MMD-100 examines component behavior and helps locate suspect test points without applying supply power to a board. Curve testing, reference comparison and voltage measurement use separate operating modes.
+You can use the device for three different purposes.
 
-* **Curve test (V-I analysis):** Uses a low-level test signal to plot current against voltage and supports evaluation of resistors, capacitors, inductors, diodes and zeners.
-* **Board record and board test:** Compares measurements from boards of the same model with stored reference points from a known-good board. Suitable for maintenance, repair and production checks.
-* **Oscilloscope and multimeter:** Inspect signals and measure voltage on powered circuits within the input limits. Curve testing, by contrast, requires an unpowered board.
+**In the curve test**, a test signal that you set precisely is applied to a point on an unpowered board, and the characteristic current-voltage (V-I) curve of that point is drawn. Parts such as resistors, capacitors, inductors and diodes each give a curve of their own. This makes it easier to tell the curve of a good part from that of a faulty one.
+
+**In board record and board test**, you load a photo of a good board into the app and measure and save the points on the board one by one. When you test another board that is faulty, the app compares each point in turn with the reference board in the record and shows the points whose curves differ on the photo of the board. You can also get the results as an Excel report and use it to review the faulty components or areas of the board all in one place.
+
+**The oscilloscope and multimeter** are for watching signals and measuring voltages on working, that is powered, circuits. In these two modes the device does not output a signal; it only measures.
+
+> **Warning:** Before you start a curve test, switch off the power to the board and make sure the capacitors on the board are discharged. A curve test on a powered board can damage the KMY MMD-100. In oscilloscope and multimeter modes, apply no more than ±50 V to the probes. Voltages above this limit also damage the device. For detailed technical information, see the [datasheet](https://github.com/kmyelectronicseu-png/kmy-mmd1/blob/main/docs/pdf/kmy-mmd100-datasheet-tr.pdf) (in Turkish).
 
 ### 2. Device and connections
 
 ![Device overview](images/en/device-overview.svg)
 
-The front panel has four 4 mm banana sockets. The outer sockets are the active **Probe 1** and **Probe 2** connections; the inner sockets are **chassis ground (GND)**. Connect one component terminal to an active probe and the other to its adjacent GND socket.
+The front panel has four banana sockets that fit standard 4 mm multimeter probes. The two outer sockets are **Probe 1** and **Probe 2**, and the two middle sockets are ground (**GND**). Touch one end of the board or component you are measuring to the signal line and the other end to the GND line; otherwise you cannot measure the current-voltage characteristic. When you test or record a board, we recommend connecting the device's GND probe to the board's GND and leaving it there, and moving the signal probe from one measurement point to the next. This makes your work much easier.
 
-The rear **USB-C** port on the right provides computer connectivity, data transfer and device power. The **external power input** on the left is reserved for a separate supply requirement.
+The rear panel has a 12 V adapter input and a USB-C port. The USB-C port is used both for communication and for updating the device software. The device is powered only from the 12 V adapter. The USB-C side has galvanic isolation.
 
-The case has no buttons or LEDs. Monitor power, connection status and operating mode in the computer or mobile application.
+### 3. What you need
 
-### 3. System requirements and preparation
+The 12 V adapter we ship with the device is all you need to run it. To use it with a computer, you need 64-bit Windows 10 or Windows 11 and a USB cable.
 
-Computer use requires a USB cable and 64-bit Windows 10 or Windows 11. Mobile use requires Android 7.0 or later and a phone or tablet with a 64-bit ARM processor. Windows installation does not require administrator rights.
+The computer app can connect to the device both with a USB cable and over Wi-Fi. When the app is not connected to the device by USB, the device's Wi-Fi turns on by itself. Out of the box, the device broadcasts a network named **KMY MMD-100** with no password. Connect your phone or computer to this network, then connect to the device from the app. To change the Wi-Fi settings, see section 17.
 
-> **Disconnect board power and discharge its capacitors before curve testing.** The device applies its own test signal in this mode. A powered circuit can distort measurements and permanently damage the board or instrument.
+To use it with a phone or tablet, you need Android 7.0 or later and a 64-bit ARM processor. The mobile app connects to the device only over Wi-Fi.
 
-## Part B — Installation and First Connection
+## Part B: Installation and first connection
 
-### 4. Installing the software
+### 4. Installing the app
 
-#### Windows installation
+#### Windows
 
 1. Open the [latest release page](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest).
 2. Download and run **KMY-MMD-100-Kurulum.exe**.
-3. Select the installer language. This applies only to installation screens; change the application language under **Settings**.
-4. Complete the installer steps. The application is installed in `%LocalAppData%\Programs\KMY MMD-100`.
+3. Choose the setup language. This only sets the language of the setup screens; you can change the app language later in **Settings**.
+4. Complete the steps. The app is installed in the `%LocalAppData%\Programs\KMY MMD-100` folder.
 
-The other files on the release page are used by the application's automatic update; you do not need to download them. Uninstalling preserves board projects and exported reports in **Documents**; preferences such as language selection are reset.
+#### Android
 
-#### Android installation
+1. Download **KMY-MMD-100-Mobil.apk** from the same page and open it.
+2. If the phone asks for permission, turn on "Allow from this source" and complete the installation.
 
-1. Download and open **KMY-MMD-100-Mobil.apk** from the same release page.
-2. Enable “Allow from this source” when Android requests installation permission, then complete installation.
-3. Run the application on Android 7.0 or later with a 64-bit ARM processor.
-
-The mobile application connects only over Wi-Fi. Measurement, analysis and test functions are equivalent to the desktop version. Device firmware updates require a computer and USB connection; they cannot be performed from a phone.
+The mobile app connects to the device only over Wi-Fi. The measurement, comparison and board test functions are the same as on the computer. You cannot update the device's own software from a phone; for that you need a computer and a USB cable.
 
 ### 5. Connecting to the device for the first time
 
-Connect the USB cable and open **KMY MMD-100**. Select the instrument from the device list at the top of the window and press **Connect**.
+Plug the 12 V adapter into the device. Connect the device to the computer with the USB cable and open the **KMY MMD-100** app. Select the device's COM port from the list at the top and press **Connect**.
 
-Startup preparation takes approximately **13-15 seconds**. Test output and operating mode controls remain unavailable during this period. A green connection indicator shows that the device is ready.
+After power is applied, the device takes about 13-15 seconds to get ready. During this time you cannot use the test output or select a mode. Keep this time in mind when you connect to the device.
 
-If connection fails immediately after plugging in the cable, wait a few seconds and retry. If the problem persists, power the device off and on and contact KMY Electronics support.
+If you get a connection error right after plugging in the cable, wait a few seconds and try again. If that does not help, unplug the adapter and plug it back in. If the problem continues, write to us at [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com). All our contact details are in section 22.
 
 ### 6. First measurement
 
-For the first measurement, use a resistor with a known value **between 100 Ω and 10 kΩ**.
+For a first try, take a resistor of known value between 100 Ω and 10 kΩ.
 
-1. Connect one terminal to **Probe 1** and the other to the adjacent **GND** socket.
-2. Select **Voltage: Low** and **Current Range: Medium**.
-3. Press **Output: Off** to change it to **Output: On**.
-4. Inspect the sloping straight line and the calculated resistance on the result card below the graph.
-5. Press **Output** again or remove the resistor to end the measurement.
+1. Connect one end of the resistor to **Probe 1** and the other end to the **GND** socket next to it.
+2. Set **Voltage** to **Low** and **Current Range** to **Medium**.
+3. Press the **Output** button to turn the output on.
+4. The graph shows a sloping line through the center. The result card below it shows the impedance of the resistor, with an angle close to 0°.
+5. To end the measurement, press **Output** again.
 
-Other characteristic curves are described in the component signature section.
+You can find the characteristic curves of other electronic components in section 9.
 
-## Part C — Curve Testing and V-I Analysis
+## Part C: Curve test
 
 ### 7. How the curve test works
 
 ![Main window](images/en/main-window.png)
 
-Measurement settings are on the left, the graph is in the center, and **Compare**, **Board Record** and **Board Test** are on the right.
+The main window has the measurement settings on the left, the graph in the middle, and the **Compare**, **Board Record** and **Board Test** tabs on the right.
 
-During a sine test, AC voltage is applied to the component while current is measured at the same time. Plotting current against voltage produces the V-I curve. A resistor produces a sloping line, a capacitor an ellipse, and a diode a distinct transition into conduction.
+The device applies a sine-shaped voltage between the two ends the probe is connected to and, at the same time, measures the current that flows. The graph plots current against voltage. A resistor gives a sloping line, a capacitor or an inductor gives an ellipse, and a diode gives a line that bends at one point.
 
-The curve represents behavior between the two measured terminals. The independent probes can be used individually or in **Synced** mode.
+The curve shows the combined characteristic behavior of all the components between the two ends. You can measure with **Probe 1** or **Probe 2** alone, or use both probes at the same time in **Synced** mode.
 
-### 8. Basic measurement settings
+### 8. Basic settings
 
-The **Simple** view provides voltage, frequency and current range controls. Voltage and frequency offer **Low, Mid-1, Mid-2, High** settings.
+The **Simple** view has three settings: voltage, frequency and current range. Voltage and frequency each have four options.
 
-| Step name | Voltage (peak) | Frequency |
+| Option | Voltage (peak) | Frequency |
 | :--- | :---: | :---: |
 | **Low** | 2.5 V | 10 Hz |
 | **Mid-1** | 5 V | 50 Hz |
 | **Mid-2** | 10 V | 100 Hz |
 | **High** | 15 V | 1000 Hz |
 
-* **Voltage:** Sets the peak test voltage. Start at the lowest setting for an unknown component. Increase it gradually if the threshold needed for a semiconductor junction to conduct is not reached.
-* **Frequency:** Helps assess reactive behavior. An ideal resistor's slope is independent of frequency. For example, a 100 nF capacitor gives a narrow curve at 10 Hz and a more pronounced ellipse at 1000 Hz.
-* **Current Range:** Sets current measurement sensitivity.
+The voltage is the peak value of the test signal. On a part you do not know, it is best to start measuring at the lowest voltage. Parts such as diodes do not start to conduct until they reach a certain voltage; if you cannot see a bend in the curve, raise the voltage by one step.
 
-| Range | Where to use it |
+Frequency changes the shape of the curve for parts such as capacitors and inductors. A resistor's curve does not change with frequency. For example, a 100 nF capacitor looks almost like a thin line at 10 Hz and turns into a clear ellipse at 1000 Hz.
+
+The current range sets how finely the device measures current.
+
+| Range | When |
 | :--- | :--- |
-| **Fine** | Capacitors, high-value resistors and sensitive parts that draw very little current. |
-| **Medium** | A safe starting point on a part you do not know. |
-| **Coarse** | Low-value resistors, conducting diodes and rugged parts that draw a lot of current. |
+| **Fine** | Use it when you measure capacitors, high-value resistors and parts that draw very little current |
+| **Medium** | You can use it as a standard starting range on parts you do not know |
+| **Coarse** | You can use it when you test low-value resistors, conducting diodes and parts that draw a lot of current |
 
-If the curve is clipped or a clipping warning appears, lower the test voltage or select a coarser current range. Low-current components may produce a horizontal trace on **Coarse**; repeat the measurement on **Fine**. A horizontal trace alone does not establish a fault.
+If the top of the curve is cut off, or a warning on the screen says the signal is at its limit, lower the voltage or change the current range. On a part that draws little current, the **Coarse** range may show a flat, horizontal line. If this happens, switch to **Fine** and measure again. A horizontal line alone does not mean that the part is faulty.
 
-### 9. Reading the curve: a gallery of component signatures
+### 9. Result card and example curves
 
-The result card displays the component type inferred from the measurement, its calculated value and the confidence level. The following 12 examples support curve interpretation.
+The result card below the graph shows the impedance of the point you measure, for example **Impedance 1.00 kΩ ∠0°**. The first number is the size (magnitude) of the impedance, and the number after the ∠ sign is the phase angle. The angle gives you an idea of what the part is: it is close to 0° for a resistor, -90° for a capacitor and +90° for an inductor. Angles in between show that a resistor is combined with a capacitor or an inductor.
 
-**Expected drift** indicates the expected difference from a reference multimeter under the current measurement conditions, for example **Expected drift +2.19%…+3.01%**. It depends on the current range and component value. An explanation replaces the number when conditions fall outside the supported scope, the drive is not sine/AC, probe loads differ substantially, or the device is not ready. “Under the reference limits” indicates a difference smaller than the reference measurement's tolerance limit.
+If there is no connection between the two ends, the card shows **OPEN CIRCUIT**; if the ends are shorted together, it shows **SHORT CIRCUIT**. For parts that start to conduct above a certain voltage, such as diodes, the forward threshold also appears below the card, for example **Forward threshold 0.62 V @ 1 mA**.
 
-KMY MMD-100 measures between two terminals. It does not independently classify three-terminal devices as transistors or MOSFETs; the user must identify the terminals being measured. Results describe behavior between those selected terminals.
+If you want to see an equivalent circuit for the test signal you apply, turn on **Equivalent Circuit**, which is still in BETA, in the **Visibility** tab (section 10).
+
+The KMY MMD-100 always measures between two ends. On a part with three legs, such as a transistor or a MOSFET, you know which two legs you are measuring, but the device cannot know. The result shows only the characteristic curve between those two legs. For this reason, the user is responsible for having the technical knowledge to interpret what the measurements show.
+
+The examples below show the curve shapes you will see when you examine common electronic components.
 
 #### Resistor
-A sloping line through the center. Lower resistance increases the slope; higher resistance reduces it. For an ideal resistor, the slope is independent of frequency.
+
+Gives a sloping line through the center. The smaller the resistance, the steeper the line; the larger the resistance, the flatter the line. Changing the frequency does not change the line.
 
 ![Resistor curve](images/en/curve-resistor.png)
 
 #### Capacitor
-An elliptical curve that widens as frequency increases and narrows as it decreases.
+
+Draws an ellipse. As the frequency goes up, the ellipse gets wider; as it goes down, the ellipse gets thinner.
 
 ![Capacitor curve](images/en/curve-capacitor.png)
 
 #### Inductor
-An elliptical curve that narrows as frequency increases and widens as it decreases, opposite to a capacitor.
+
+An inductor also draws an ellipse, but unlike a capacitor, the ellipse gets thinner as the frequency goes up and wider as it goes down. Low-value inductors have a very low impedance at the test frequencies. So for most inductors it is normal to see a steep line, close to a short circuit. The KMY MMD-100 is not an LCR meter. You can spot an open inductor from its curve right away, but to check the value of an inductor you need an LCR meter.
 
 ![Inductor curve](images/en/curve-inductor.png)
 
 #### Capacitor and ESR
-Series resistance tilts the capacitor ellipse. The result card displays capacitance and parallel/series resistance separately.
+
+The internal resistance of a capacitor (ESR) tilts the ellipse. The angle on the result card also moves from -90° toward 0°. You can use this when you look for capacitor faults. In electrolytic capacitors that have dried out or aged, the ESR goes up and the ellipse looks more tilted than for a good capacitor. Compare the capacitor you suspect with a good capacitor of the same value or with the reference board.
 
 ![Capacitor + ESR curve](images/en/curve-capacitor-esr.png)
 
 #### Diode
-A straight cutoff region and a distinct conduction transition. Silicon diodes typically conduct around 0.6 V - 0.7 V. Schottky diodes may have a lower threshold and LEDs a higher one.
+
+In the reverse direction you see a flat horizontal line, and in the forward direction a bend where the curve rises quickly after a certain voltage. For a silicon diode this threshold is around 0.6-0.7 V. It is lower for Schottky diodes and higher for LEDs.
 
 ![Diode curve](images/en/curve-diode.png)
 
 #### Zener diode
-Shows forward conduction and reverse breakdown. With a maximum test voltage of 15 V, breakdown voltages above this limit cannot be observed.
+
+In the forward direction it conducts like a normal diode; in the reverse direction it breaks down when it reaches the zener voltage. The test voltage is at most 15 V, so if the zener voltage is above that, you do not see the breakdown in the reverse direction.
 
 ![Zener curve](images/en/curve-zener.png)
 
 #### TVS diode
-A unidirectional TVS behaves similarly to a zener and may be displayed as **ZENER**. A bidirectional TVS may produce **|Z|** or **Unidentified** because its symmetrical breakdown does not have a separate TVS classification.
+
+A unidirectional TVS gives a curve similar to a zener diode. With a bidirectional TVS you see a symmetrical curve that breaks down at the same voltage in both directions.
 
 ![Bidirectional TVS curve](images/en/curve-tvs-bidirectional.png)
 
 #### MOSFET gate-source
-Gate insulation results in very low current. A few picofarads in a small-signal MOSFET may be below the measurement floor, producing **OPEN CIRCUIT**. A few nanofarads in a power MOSFET may produce a thin capacitor curve. An open-circuit result alone does not indicate a fault.
+
+In a MOSFET the gate is insulated, so very little current flows. In small MOSFETs the gate capacitance is a few pF, too small to measure, and the card may show **OPEN CIRCUIT**. In power MOSFETs, a capacitance of a few nF draws a thin ellipse. Here, seeing an open circuit does not by itself mean a fault.
 
 ![MOSFET gate-source curve](images/en/curve-mosfet-gs.png)
 
 #### MOSFET drain-source
-With gate tied to source or left open, the body diode behavior may be observed and displayed as **DIODE**. Forward voltage may be slightly higher than that of a signal diode.
+
+When the gate is left open or shorted to the source, you see the body diode inside the MOSFET between drain and source. Its threshold may be a little higher than that of an ordinary signal diode.
 
 ![MOSFET drain-source curve](images/en/curve-mosfet-ds.png)
 
 #### Transistor base-emitter
-Behaves as a diode junction and is displayed as **DIODE**. Typical forward voltage is 0.65 V - 0.70 V.
+
+Behaves like a diode. The threshold is usually 0.65-0.70 V.
 
 ![Transistor base-emitter curve](images/en/curve-transistor-be.png)
 
 #### Transistor base-collector
-Behaves as a diode junction. Its conduction threshold may be slightly lower than the base-emitter junction; the result remains **DIODE**.
+
+This is also like a diode. Its threshold may be a little lower than that of the base-emitter.
 
 ![Transistor base-collector curve](images/en/curve-transistor-bc.png)
 
 #### Transistor collector-emitter
-With the base open, **OPEN CIRCUIT** may be displayed. Without base drive, this result alone does not indicate a fault.
+
+With the base left open, no current flows between collector and emitter, and the card may show **OPEN CIRCUIT**. The base is not driven, so this is normal and does not mean a fault.
 
 ![Transistor collector-emitter curve](images/en/curve-transistor-ce.png)
 
-In-circuit measurements include the combined effect of parallel paths. If the result is inconclusive, disconnect one component terminal from the board and repeat the measurement.
+When you measure on a board, other paths connected in parallel with the part also affect the result. If you are not sure about the result, you may need to lift one leg of the part from the board and measure again.
 
-### 10. Advanced measurement settings
+### 10. Advanced settings
 
 ![Advanced panel](images/en/advanced-panel.png)
 
-The **Advanced** view allows voltage adjustment from 0.1 - 15 V and frequency adjustment from 1 - 1000 Hz.
+In the **Advanced** view you can set the voltage to any value from 0.1 V to 15 V and the frequency to any value from 1 Hz to 1000 Hz. Working at 1 Hz is a feature that most similar devices do not have.
 
-* **Waveform:** Select Sine, Triangle, Square, Sawtooth or DC. Curve analysis uses sine; DC applies a constant voltage.
-* **Manual bias:** Moves the signal center above or below zero. Hold a direction button to change the value and select increments of 0.010 V, 0.100 V or 1.000 V. **Reset** returns the center to zero. This function is disabled by default; keep it disabled unless a specific test requires it.
-* **Current Range:** Set independently for Probe 1 and Probe 2. Use the same range for comparison; different ranges affect curve alignment.
+For **Waveform** you can choose sine, triangle, square, sawtooth or DC.
 
-Changes are sent when a control is released. **Apply** sends settings immediately.
+**Manual bias** moves the center of the test signal above or below zero. The value keeps changing as long as you hold down the arrow buttons. You can set the size of each step to 10 mV, 100 mV or 1 V. **Reset** brings the center back to zero. This setting is off at the start; leave it off unless you are doing a special test.
 
-* **Auto Detect:** Selects voltage, frequency and current range according to component identification. At least three consecutive identical results are required before settings change.
-* **AUTO-OPTIMIZE:** Searches once for suitable settings. It applies a suitable result if found; otherwise existing settings remain.
-* **Sweep:** Varies voltage, frequency or current range within the selected interval while holding the other two constant. Frequency-dependent curves support evaluation of reactive behavior; unchanged curves support evaluation of predominantly resistive behavior.
+In this view, **Current Range** is selected separately for each probe. When you compare, use the same range on both probes; otherwise the curves do not line up and the comparison may be wrong.
 
-In the **Visibility** tab, **Reference** displays a stored curve with the live measurement. **Equivalent Circuit** draws the simple circuit inferred from the measurement. **Freeze** holds the curve on screen.
+When **Auto Detect** is on, the app chooses the voltage, frequency and current range itself, based on the part you touch.
 
-### 11. Using both probes and Synced mode
+**AUTO-OPTIMIZE** searches once for a suitable setting for your test point and sets the device to suitable settings for measuring that point.
 
-**Probe 1** and **Probe 2** modes apply the test signal to one selected probe. **Synced** drives both probes simultaneously from a common test source.
+In **Sweep** mode, one of voltage, frequency or current range is changed step by step while the other two stay fixed, and the results are drawn on top of each other. For example, if the curve changes during a frequency sweep, the part has a capacitor or inductor effect. If it does not change, the part behaves like a resistor.
 
-A substantial load difference produces a yellow warning in the status bar or mobile notification panel. With one probe open, the other reading may show approximately **1%** drift. The warning does not automatically invalidate the result; it indicates that load balance must be considered.
+The **Visibility** tab has three options. **Reference** shows the saved curve together with the live measurement. **Equivalent Circuit** draws a simple circuit diagram worked out from the measurement. This way you can see what kind of circuit the point behaves like at the settings you chose. When you change the voltage, frequency or current range, this diagram may change too. Because the feature is still experimental, it is marked **BETA** and is off when you first open the app. **Freeze** holds the curve of the point you measured on the screen. After you freeze it, the curve stays on the screen even if you take the probe off that point.
 
-For precise comparisons, complete the measurement in single-probe **Probe 1** or **Probe 2** mode.
+### 11. Measuring with two probes and synced mode
 
-## Part D — Comparison and Board Testing
+When **Probe 1** or **Probe 2** is selected on its own, the test signal goes only to that probe. In **Synced** mode both probes are driven with the same signal at the same time. To compare two parts side by side, live, you need to use this mode.
 
-### 12. Comparison modes
+If the loads on the two probes are very different, a yellow warning appears on the screen; on a phone, this warning appears in the status strip at the top. For example, when one of the probes is not connected to anything, the reading of the other may be off by about 1%. The warning does not make the measurement invalid; it only tells you to pay attention. If you want a more precise result, switch to **Probe 1** or **Probe 2** mode and measure with one probe.
+
+## Part D: Comparison and board test
+
+### 12. Comparison
 
 ![Compare panel](images/en/compare-panel.png)
 
-The **Compare** panel offers three options:
+The **Compare** panel has three options.
 
-* **Off:** Disables comparison.
-* **Live ↔ Reference:** Compares the live curve with a stored reference. **Capture Reference** captures the current curve; save it to a file and reload it as needed.
-* **Probe 1 ↔ Probe 2:** Directly compares a known-good component with a suspect component. Simultaneous measurement reduces the effect of changes in timing and ambient conditions.
+When **Off** is selected, no comparison is made.
 
-The similarity score is compared with the selected threshold. Results above it show **MATCH**; results below it show **NO MATCH**. The default threshold is **90%**. **Critical-region sensitivity** offers Off, Normal and High settings for assessing differences around curve transitions.
+**Live ↔ Reference** compares the current curve with a curve you saved earlier. When you press **Capture Reference**, the curve on the screen becomes the reference. You can save the reference to a file and load it again later.
 
-When no measurable current is present, **NO READING** is displayed. Check contact and current range. **Audible alert** sounds when the result changes between match and mismatch.
+**Probe 1 ↔ Probe 2** compares the curves of the two probes live. You put the good board and the faulty board side by side and touch the probes to the same point on both boards. Because the two measurements are made at the same time, differences that come from time or the environment do not affect the result.
 
-A mismatch identifies a deviation from the reference. Assess faults using circuit context and other measurements as well.
+The app works out how similar the two curves are as a percentage and compares this with the threshold you choose. If the similarity is above the threshold, it shows **MATCH**; if it is below, it shows **NO MATCH**. The threshold is 90% at the start. **Critical-region sensitivity** (Off, Normal, High) gives more weight to differences where the curve bends, which lets you compare parts such as diodes more precisely.
 
-### 13. Board recording and board testing
+If there is no measurable current, **NO READING** is shown instead of a result. In this case, check the probe contact and the current range.
 
-Board recording creates a reference test plan for repair and production checks on boards of the same model.
+A NO MATCH result tells you that the point differs from the reference; it does not say for certain that the part is faulty. When you decide, you also need to take into account how the circuit is built and your other measurements.
 
-#### Recording a board reference
+### 13. Board record and board test
 
-![Board record interface](images/en/board-record-interface.png)
+Board recording speeds up your work when you deal with many boards of the same model. Once you have recorded the points of a good board, you can test every board against this record.
 
-1. **Create a project folder.** The board image and test points are stored together. Copy the folder to open the project on another computer.
-2. **Add a board image.** Use a clear, shadow-free photograph taken from above.
-3. **Define the points.** Contact the test point with the probe, select its location in the photograph and assign a name such as R14, C7 or U3-1. Press **RECORD POINT**.
-4. **Set the sequence.** Drag the points into the required test order.
+#### Recording a good board
 
-**Multi-stage signature** records each point at 3 or 4 voltage and frequency levels. Recording takes longer and comparison covers multiple test conditions.
+![Board record](images/en/board-record-interface.png)
 
-#### Testing a recorded board
+1. Select a project folder. The board photo and the test points are kept in the folder you select. You can copy the folder to another computer and open it there too.
+2. Add a photo of the board. A sharp photo without shadows, taken straight from above, will make your work easier.
+3. With the output on, touch the probe to a point on the board, mark that point on the photo and give it a name such as R14, C7 or U3-1. Then press **RECORD POINT**.
+4. To change the test order, drag and drop the points.
 
-Press **Start Test** and contact each point in sequence. Measurements are compared with the reference and marked **Match** or **Mismatch**. Mismatched points appear as **red markers** on the photograph.
+When **Multi-stage signature** is on, each point is recorded at 3 or 4 different voltages and frequencies. Recording takes longer, but during the test the point is also compared under different conditions.
 
-![Board test interface](images/en/board-test-interface.png)
+#### Testing a board
 
-Pause the test or skip points as needed. **Test Remaining** completes unmeasured points. **Auto Advance** moves to the next point after a match.
+![Board test](images/en/board-test-interface.png)
 
-The **Excel report** contains three worksheets: point-by-point measurements, a summary table and a match/mismatch map.
+Press **Start Test** and touch the probe to the points in order. Each measurement is compared automatically with the recorded measurement of that point, and the point is marked as passed or failed. Points that do not match are shown with a red mark on the photo. At the end of the test you can tap these points in the list or on the photo to measure them again.
 
-## Part E — Oscilloscope and Multimeter
+You can pause the test, or skip a point if you want. **Test Remaining** completes the points that have not been measured yet. After a point that matches, the app moves on to measuring the next point by itself.
 
-### 14. Oscilloscope mode
+With **Export Excel Report** you can export the results to an Excel file. The report has three sheets: the result of each point, a summary, and a pass/fail map of the board.
+
+## Part E: Oscilloscope and multimeter
+
+### 14. Oscilloscope
 
 ![Oscilloscope mode](images/en/oscilloscope-mode.png)
 
-In oscilloscope mode the test generator is off and the probes measure external signals. The input limit is **50 V**. Channel 1 is **yellow** and Channel 2 **cyan**. In curve testing Probe 1 is cyan and Probe 2 yellow.
+In oscilloscope mode the device does not output a signal; the probes only measure signals coming from outside. The inputs accept voltages up to ±50 V. Channel 1 is drawn in cyan and Channel 2 in yellow. These are the same colors as Probe 1 and Probe 2 in the curve test.
 
-The sample rate is chosen automatically from the timebase and shown in the on-screen badge. **At short timebases (10 µs/div – 5 ms/div)** the device captures the signal as a high-speed block: up to **857 kS/s** with one probe, or **428 kS/s** per channel with two; triggering takes place inside the device. **At 10 ms/div and slower** it switches to a continuous stream, averaging several samples to reduce noise. DC level readings are less precise at the shortest timebases; use **Multimeter** mode for precise DC measurements.
+You can choose a timebase from 1 µs/div to 2 s/div. The app sets the sample rate itself to suit the timebase and shows it on the screen. At 5 ms/div and faster timebases, the device captures the signal at high speed, one block at a time. With one channel on, the rate goes up to 857 kS/s; with two channels on, up to 428 kS/s per channel. At 10 ms/div and slower timebases, the signal flows without breaks, and several samples are averaged to reduce noise. At the fastest timebases the DC level is read less precisely; to measure a DC voltage precisely, use multimeter mode.
 
-* **AUTO (auto setup):** Sets timebase, voltage scale and trigger level from the signal. If no meaningful signal is found, it retains the existing settings.
-* **Auto:** Refreshes the display without requiring a trigger.
-* **Normal:** Refreshes only when the trigger condition occurs.
-* **Single:** Captures once and holds the display.
+#### Trigger and display
 
-Drag baseline and trigger indicators with the mouse. **REVIEW** pauses the stream and allows inspection of **the last 20 seconds**, recorded continuously in the background.
+The **AUTO** button sets the timebase, vertical scale, position and trigger level itself to suit the signal. If it cannot find a meaningful signal, it leaves the scale at a safe, wide setting.
 
-The lower bar shows **Vpp**, **Mean**, **Vrms** and **Frequency**. Choose displayed values from **11 measurement parameters**. Voltage is shown in volts with three decimal places.
+Of the trigger modes, **Auto** refreshes the screen even when no trigger comes. **Normal** refreshes only when a trigger comes. **Single** captures one image at the next trigger and stops. The **50%** button puts the trigger level exactly in the middle of the signal. You can move the baseline and the trigger marker by dragging them with the mouse.
 
-### 15. Multimeter mode
+**Averaging** shows the average of the last 4, 16, 64 or 256 captures of a repeating signal and reduces noise. Only triggered captures go into the average. An indicator on the screen such as "Avg 12/64" tells you how many captures have been collected. It is off at the start.
+
+**Interpolation** sets how the gaps between samples are drawn at the fastest timebases. **Linear** joins the samples with straight lines. **sin(x)/x** gives a smoother drawing that is closer to the signal. Linear is selected at the start.
+
+#### Extra tools
+
+When **CH1−CH2** is on, the difference voltage between Channel 1 and Channel 2 is drawn as a separate trace.
+
+When **Persistence** is on, the latest captures stay on the screen as faint traces. This makes it easier to see glitches that come now and then, and jitter.
+
+With **Reference waveform** you can store the waveform on the screen and show it over the live signal. Store the waveform of a point on a good board with **Save current**, then look at the same point on the faulty board. The stored waveform appears on the screen as **REF**. You turn it on and off with **Show**, and delete it with **Delete reference**.
+
+When **Statistics** is on, each value in the measurement strip also shows the smallest and largest value seen so far.
+
+#### Measurements, recording and export
+
+The measurement strip shows **Vpp**, **Mean**, **Vrms** and **Frequency**. You choose which of the 11 measurements in total are shown. Voltages are shown in volts, with up to three digits after the decimal point.
+
+**REVIEW** stops the live stream. The app keeps recording the last 20 seconds in the background, so you can go back in this recording and zoom in on any moment you want. The mouse wheel zooms in where the pointer is, and dragging an empty area moves the recording in time. With the **Previous trigger point** and **Next trigger point** buttons you move between the trigger points in the recording. The 20-second recording is kept at 10 ms/div and slower timebases; at faster timebases you can review the last captured block.
+
+On a computer you can also do some things from the keyboard:
+
+| Key | What it does |
+| :--- | :--- |
+| Space | Stops or resumes the stream |
+| S | Single capture |
+| ← / → | Moves back and forward in the recording |
+| Home / End | Goes to the start and end of the recording |
+| + / − | Zooms in, zooms out |
+
+You can save the screen as a PNG image, and the data shown on the screen as a CSV file. You can examine the data in the CSV file in spreadsheet programs or with AI tools.
+
+### 15. Multimeter
 
 ![Multimeter mode](images/en/multimeter-mode.png)
 
-Both probes measure voltage independently and simultaneously. KMY MMD-100 selects AC/DC and measurement range automatically. Readings use volts (V) with three decimal places, for example **0.068 V**. The switch at the top right of each probe card enables or disables that channel.
+The two probes measure voltage independently of each other, at the same time. The device itself decides whether the voltage is AC or DC and selects the measurement range. Values are shown in volts with three decimal places, for example **0.068 V**. The switch in the top right corner of each probe card turns that channel on or off.
 
-* **REL (relative reading):** Uses the reading at activation as zero and displays subsequent differences.
-* **MIN/MAX:** Tracks the lowest and highest readings.
-* **HOLD:** Holds the displayed value.
+**REL** takes the value at the moment you press it as zero, and then shows only the difference. **MIN/MAX** keeps the lowest and highest values seen during the measurement. **HOLD** freezes the value on the screen.
 
-Test output is disabled in this mode. Enable the required channel. A disconnected probe may display electromagnetic noise picked up from the environment.
+In this mode, too, the device does not output a signal. Make sure the channel you want to measure with is on. A probe that is not connected to anything can pick up interference from the air and show a value other than zero; this is normal.
 
-## Part F — Settings and Connectivity
+## Part F: Settings and connection
 
-### 16. System settings
+### 16. Settings
 
 ![Settings](images/en/settings-device.png)
 
-Open **Settings** using the gear icon in the top bar. Available languages are Turkish, English, German, Spanish and French.
+You open **Settings** from the gear icon in the top bar. This is where you choose the app language: Turkish, English, German, Spanish or French.
 
-The panel displays the device firmware version and serial number, Wi-Fi tools and a link to this guide. The application version is available under **About**. **Update** checks application and firmware versions. Firmware updates require USB connectivity.
+Settings also show the device's software version and serial number, the Wi-Fi setup and a link to this guide. You can see the app version in the **About** section. You can find information about updates in section 19.
 
-### 17. Wireless use and Wi-Fi setup
+### 17. Using Wi-Fi
 
 ![Wi-Fi setup](images/en/wifi-setup.png)
 
-Wi-Fi supports two connection options:
+You can connect to the device over Wi-Fi in two ways.
 
-1. **Station mode:** The device joins an existing network; the computer or mobile device connects through the same network.
-2. **Access point (AP) mode:** The device creates its own network for direct computer or mobile connection.
+When **Connect to a network** is selected, the device joins the Wi-Fi network at your home or workplace. If your computer or phone is on the same network, it sees the device, and you can connect to it from the app over Wi-Fi.
 
-#### Wi-Fi setup from the application
+When **Broadcast own network** is selected, the device opens its own Wi-Fi network and you connect directly to this network. For the app to see the device, your phone or computer must be connected to this network. This network has no internet; as long as you stay connected to it, your phone or computer cannot reach the internet over Wi-Fi.
 
-With USB connected, open **Settings → Wi-Fi Setup**. Select the mode, enter SSID and password, and send the settings to the device.
+#### Setup from the app
 
-#### Wi-Fi setup from a browser
+1. Connect the device by USB and open **Settings → Wi-Fi Setup**.
+2. Choose the connection method, then type the network name and password. With **Broadcast own network**, the password must be at least 8 characters; if you leave it empty, the network has no password.
+3. If you chose **Connect to a network**, you can set **IP address** to **Automatic** or **Static**. For an easy setup, leave it at **Automatic**. If you want the device to always be at the same address, choose **Static** and enter the IP address, gateway and subnet mask. To avoid an IP conflict, no other device on your network should use this address.
+4. Press **Send to Device**, then unplug the USB cable.
 
-The default access point broadcasts a network named **KMY MMD-100**. Connect to it from a phone or computer. If the setup page does not open automatically, enter **192.168.4.1** in the browser. Advanced network settings such as static IP are available only in this web interface. The device must remain powered during wireless use.
+After these steps the app waits for the device to join the network; this can take up to 15 seconds. When the device appears in the Wi-Fi list, press **Connect**, and the app connects to the device over the network.
 
-#### If the device is not listed
+If the device cannot be found on the network, the app warns you. In that case, check that the device is on, that the USB cable is unplugged, and that the computer is on the same network as the device.
 
-Use **Manual IP Address** to enter its IP. Some routers prevent devices on the network from finding each other. Find the address in the router's device list or the device web interface. Manual entry in Android is below the connection screen.
+#### Setup from a browser
 
-Only one client can connect at a time; **BUSY** indicates another connection. **Reset Settings** restores the default wireless configuration.
+A device whose Wi-Fi has not been set up, or has been reset, broadcasts a network named **KMY MMD-100** with no password. With the USB cable unplugged, connect to this network with your phone or computer. The setup page opens by itself; if it does not, type **192.168.4.1** in the browser.
 
-### 18. Using the app on a phone or tablet
+#### If the device is not in the list
 
-The Android application provides the Windows measurement, analysis and test functions in a mobile layout.
+Some routers do not let the devices on the network see each other. In this case you can type the device's IP address by hand. On a computer, use the **Manual IP Address** icon; on Android, this field is at the bottom of the connection screen. You can find the address in your router's list of connected devices. If you gave the device a static IP, type that address.
 
-* **Top status strip:** Tap or swipe down to show connection quality, warnings and reasons for locked controls. Includes **Tools**, **Settings** and **Connect/Disconnect**; opens automatically for critical warnings.
-* **Bottom control strip:** Tap or swipe up to open; it remains at the released height. Contains measurement settings, Curve Test, Oscilloscope and Multimeter buttons, plus Voltage, Frequency and Current Range shortcuts.
+The device accepts only one connection at a time. If another computer or phone is connected, the device shows as **BUSY** in the list.
+
+**Reset Settings** erases the Wi-Fi settings saved in the device. The device starts broadcasting the **KMY MMD-100** network again.
+
+### 18. Using a phone or tablet
+
+The Android app has all the measurement, comparison and board test functions of the computer app.
+
+The status strip at the top of the screen opens when you tap it or pull it down. Here you see the connection status, warnings and, if a setting is locked, the reason. The **Tools**, **Settings** and **Connect / Disconnect** shortcuts are also here. When an important warning comes in, the strip opens by itself.
+
+The control strip at the bottom opens when you tap it or pull it up, and it stays at the height where you leave it. This strip holds the measurement settings, the choice of Curve Test, Oscilloscope or Multimeter, and shortcuts for voltage, frequency and current range.
 
 ![Mobile interface](images/en/mobile-interface.png)
 
-**Compare**, **Board Record** and **Board Test** are under **Tools**. General options are under **Settings**. The connection panel provides network discovery, direct connection to the device network and manual IP entry.
+**Compare**, **Board Record** and **Board Test** are in the **Tools** menu. General settings are in **Settings**. From the connection panel you can scan the network, connect to the device's own network or type the IP address by hand.
 
-Mobile firmware updates are not supported. **Update** downloads the new version of the mobile application and opens the Android installer.
+On a phone, board projects, Excel reports and oscilloscope recordings are kept in the app's own folder (`Android/data/com.kmy.mmd100/files`). You pick the board photo from the gallery. When an Excel report or an oscilloscope recording is created, you can use the **Share** button in the notification at the bottom of the screen to send the file by e-mail, through a messaging app or to Drive. You can also get to these files by connecting the phone to a computer with a USB cable.
 
-### 19. Software updates
+The device software cannot be updated from a phone, but the mobile app itself can be updated. When a new version comes out, the update button in **Settings** downloads it, and you confirm on the installation screen that the phone opens.
 
-**Settings → Update** checks application and KMY MMD-100 firmware versions. Application updates launch installation; closing and reopening with the updated version is expected behavior.
+### 19. Updates
 
-* Application updates do not require a device connection.
-* Firmware updates require a computer and a physical **USB cable**. They cannot run over Wi-Fi or from the mobile application.
-* Update checks require internet access. If unavailable, the application informs the user and preserves the existing installation.
+The update section in **Settings** checks whether there is a new version of the app and of the device software. The app closes while it updates and opens again with the new version; this is normal.
 
-## Part G — Reference Information
+You do not need the device connected to update the app. The device software, however, is updated only from a computer, with the USB cable connected; it cannot be updated over Wi-Fi or from a phone.
 
-### 20. Specifications and limits
+Checking for updates needs an internet connection. If there is no internet, the app warns you and the update cannot be done.
 
-| Parameter | Value |
+## Part G: Technical information and troubleshooting
+
+### 20. Specifications
+
+| Feature | Value |
 | :--- | :--- |
-| **Test voltage** | $\pm 15\text{ V}$ peak |
-| **Test frequency** | $1\text{ Hz} - 1000\text{ Hz}$ |
-| **Oscilloscope / voltmeter input limit** | $50\text{ V}$ max |
-| **Oscilloscope sample rate** | Up to $857\text{ kS/s}$ ($428\text{ kS/s}$ per channel with two probes), automatic from the timebase |
-| **Oscilloscope timebase** | 10 µs/div – 2 s/div |
-| **Oscilloscope record depth** | Last $20\text{ seconds}$, continuous (10 ms/div and slower); last captured block at short timebases |
-| **Power** | From the USB port |
+| Test voltage | Up to ±15 V (peak) |
+| Test current | Up to ±15 mA |
+| Test frequency | 1 Hz – 1 kHz |
+| Probe inputs | 2 active + 2 ground |
+| Oscilloscope and multimeter channels | 2 |
+| Input voltage range | ±50 V |
+| Oscilloscope bandwidth | 50 kHz |
+| Sample rate | 857 kS/s with one channel, 428 kS/s per channel with two channels |
+| Timebase | 1 µs/div – 2 s/div |
+| Continuous recording | Last 20 seconds (at 10 ms/div and slower timebases) |
+| Connection | USB-C, Wi-Fi |
+| Power | 12 V adapter |
 
-**Safety and operating rules**
+#### Safety
 
-* Disconnect board power and discharge high-capacity capacitors before curve testing.
-* Test signals are generated only in **Curve Test** mode. The generator is off in Oscilloscope and Multimeter modes.
-* The red **STOP** button immediately cuts test output voltage while the connection is active.
-* Test output remains unavailable until startup preparation is complete.
-* The instrument is not designed for **220 V AC mains**. Do not connect probes to outlets or high-voltage lines.
+* Before a curve test, switch off the power to the board and wait for large capacitors to discharge.
+* The test signal is output only in the curve test. In oscilloscope and multimeter modes the device does not output a signal.
+* In oscilloscope and multimeter modes, apply no more than ±50 V to the probes.
+* The round red emergency stop button next to the output button cuts the test output at once.
+* The test output does not turn on until the device has finished getting ready at startup. You can turn the output on about 15 seconds after you power the device.
+* The device is not made to measure mains voltage. Do not connect the probes to a wall outlet or to high-voltage lines.
 
-### 21. Common problems and fixes
+### 21. Troubleshooting
 
-* **Device not listed:** Check the USB cable and computer port. For Wi-Fi, confirm the same network and enter the IP manually if needed.
-* **Controls locked after connection:** Allow 13-15 seconds for startup preparation.
-* **Test output unavailable:** Wait for startup preparation, then power the device off and on. Contact KMY Electronics support if the problem persists.
-* **Horizontal curve:** Check probe contact, test voltage and current range. If appropriate, raise voltage one level or select a finer range.
-* **Yellow warning in Synced mode:** Probe loads may differ or one probe may be open. Use single-probe mode for precise measurements.
-* **NO READING:** Check contact. Try **Fine** for high-impedance components.
-* **BUSY:** Another client is connected. Close that connection on the other computer or mobile device.
-* **Measurement drift:** Power the device off and on. If drift or warnings persist, contact KMY Electronics support.
-* **Distorted oscilloscope waveform:** Choose a timebase that suits the signal, or press **AUTO**. At very slow timebases, fast-changing signals are averaged and appear flattened.
-* **Device not found on mobile:** Confirm the same network. In AP mode, connect the phone to **KMY MMD-100**.
-* **Android update will not install (“App not installed”):** Uninstall the previous version, then install the new version from the release page. Uninstalling deletes board projects and reports stored on the phone.
+**The device does not appear in the list.** Check that the 12 V adapter is plugged in, and check the USB cable and the computer's USB port. If you use Wi-Fi, make sure the computer and the device are on the same network; if needed, enter the IP address by hand.
 
-### 22. Support and contact
+**I am connected, but the settings are locked.** At startup the device takes 13-15 seconds to get ready. When this time is over, the lock is removed.
 
-Contact KMY Electronics for technical questions and support:
+**The test output does not turn on.** Wait for the device to finish getting ready at startup. If it still does not turn on, unplug the adapter and plug it back in. If the problem continues, write to us.
 
+**The warning "The device switched the output off by itself" appears.** When the connection drops for a few seconds, the device turns off the test output for safety. Turn the output on again and carry on where you left off.
+
+**The warning "The connection to the device was lost" appears.** This means the connection was down for a longer time. Press **Connect** to connect again.
+
+**The curve is a flat, horizontal line.** Check the probe contact, the test voltage and the current range. Raise the voltage by one step or switch to the **Fine** range.
+
+**NO READING is shown.** Make sure the probe is really making contact. For parts that draw very little current, try the **Fine** range.
+
+**BUSY is shown.** Another computer or phone is connected to the device. Close the connection there.
+
+**The measurements drift.** Unplug the adapter and plug it back in. If the drift continues, contact us by e-mail for technical support.
+
+**The waveform on the oscilloscope looks distorted.** Choose a timebase that suits the signal, or press **AUTO**. At very slow timebases, fast-changing signals are averaged and look flattened.
+
+**The phone cannot find the device.** Make sure the phone and the device are on the same network. If the device is broadcasting its own network, the phone must be connected to that network.
+
+**The Android update does not install ("App not installed").** Uninstall the old version and install the new version from the release page. Uninstalling also deletes the board projects and reports on the phone, so if you have important files, back them up first.
+
+### 22. Contact
+
+You can contact us with your questions and support requests:
+
+* E-mail: [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
 * [GitHub product page](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
-
-Include the device serial, application version and a description of the issue. The serial is shown in **Settings**, on the **Device serial** line.
+* YouTube: [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)

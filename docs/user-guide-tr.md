@@ -1,376 +1,454 @@
-# KMY MMD-100 Devre Analiz ve Arıza Tespit Cihazı — Kullanım Kılavuzu
+# KMY MMD-100 Kullanım Kılavuzu
 
-KMY MMD-100, elektronik kartları enerjisiz incelemek için akım-gerilim eğrisi analizi ve referans ölçümlerle karşılaştırma sağlar. İki kanallı alçak frekans osiloskobu ve gerilim ölçümü işlevleri, sinyal inceleme ve gerilim ölçümlerini aynı cihazda bir araya getirir.
+Bu kılavuz KMY MMD-100 uygulamasının **1.3.0** sürümüne göre hazırlanmıştır (Aralık 2026).
 
-Bu kılavuz, Windows ve Android uygulamalarının kurulumunu, ölçüm ayarlarını, kart kaydı ve test işlemlerini, bağlantı seçeneklerini ve sorun çözme adımlarını açıklar.
+KMY MMD-100, elektronik kartlarda arıza bulmak için kullanılan bir test cihazıdır. Karta enerji vermeden, probla dokunduğunuz noktaya küçük bir test sinyali uygular ve o noktanın akım-gerilim eğrisini çizer. Sağlam bir kartın eğrilerini kaydedip arızalı kartla karşılaştırabilir, iki probla iki kartı aynı anda ölçebilirsiniz. Ayrıca cihazda iki kanallı bir osiloskop ve bir multimetre bulunur.
 
-## Bölüm A — Tanıtım
+## Bölüm A: Tanıtım
 
-### 1. Cihazın kullanım amacı
+### 1. Cihaz ne işe yarar
 
-KMY MMD-100, karta besleme gerilimi uygulamadan bileşenlerin elektriksel davranışını incelemek ve şüpheli test noktalarını belirlemek için kullanılır. Eğri testi, referans karşılaştırması ve gerilim ölçümü farklı çalışma modlarında yürütülür.
+Cihazı üç farklı amaç için kullanabilirsiniz.
 
-* **Eğri testi (V-I analizi):** Düşük seviyeli test sinyaliyle akım-gerilim eğrisi oluşturur; direnç, kondansatör, bobin, diyot ve zener gibi bileşenlerin türünü ve değerini değerlendirmeye yardımcı olur.
-* **Kart kaydı ve kart testi:** Sağlam karttan kaydedilen referansları, aynı modeldeki diğer kartların ölçümleriyle nokta bazında karşılaştırır. Bakım, onarım ve üretim doğrulamasında kullanılabilir.
-* **Osiloskop ve multimetre:** Enerjili devrelerde, cihazın giriş sınırları içinde sinyal inceleme ve gerilim ölçümü sağlar. Eğri testi bu ölçümlerden farklı olarak yalnız enerjisiz kartlarda yapılır.
+**Eğri testinde** enerjisi kesilmiş karttaki bir noktaya kullanıcının hassas bir şekilde ayarladığı test sinyali verilir ve o noktanın karakteristik akım-gerilim (V-I) eğrisi çizilir. Direnç, kondansatör, bobin ve diyot gibi parçaların her biri kendine özgü bir eğri verir. Bu sayede sağlam bir parçanın eğrisini bozuk olanınkinden ayırmak kolaylaşır.
+
+**Kart kaydı ve kart testinde** sağlam bir kartın fotoğrafını uygulamaya yükler, karttaki noktaları sırayla ölçüp kaydedersiniz. Arızalı başka bir kartı test ederken uygulama her noktayı sırasıyla kayıttaki referans kartla karşılaştırır ve eğrisi farklı çıkan noktaları kartın fotoğrafı üzerinde gösterir. Sonuçları bir Excel raporu olarak da alabilir, kart üzerindeki arızalı komponenti ya da bölgeyi bu raporla toplu olarak inceleyebilirsiniz.
+
+**Osiloskop ve multimetre** ise çalışan, yani enerjili devrelerde sinyal izlemek ve gerilim ölçmek içindir. Bu iki modda cihaz sinyal vermez, yalnızca ölçüm yapar.
+
+> **Uyarı:** Eğri testine başlamadan önce kartın enerjisini kesin ve karttaki kondansatörlerin boşaldığından emin olun. Enerjili bir karta eğri testi yapmak KMY MMD-100'e zarar verebilir. Osiloskop ve multimetre modlarında problara en fazla ±50 V uygulayın. Bu sınırı aşan gerilimler de cihaza zarar verir. Ayrıntılı teknik bilgi için [datasheet](https://github.com/kmyelectronicseu-png/kmy-mmd1/blob/main/docs/pdf/kmy-mmd100-datasheet-tr.pdf)'i inceleyin.
 
 ### 2. Cihaz ve bağlantılar
 
 ![Cihaza genel bakış](images/tr/device-overview.svg)
 
-Ön panelde dört adet 4 mm muz soket bulunur. Dıştaki iki soket **Prob 1** ve **Prob 2** aktif girişleridir; ortadaki iki soket **şasi (GND)** bağlantısıdır. Bileşenin bir ucunu aktif proba, diğer ucunu yanındaki GND soketine bağlayın.
+Ön yüzde dört adet 4 mm standart multimetre problarına uyumlu banana soket bulunmaktadır. Dıştaki iki soket **Prob 1** ve **Prob 2**, ortadaki iki soket şasidir (**GND**). Ölçüm yapacağınız kart veya komponentin bir ucunu sinyal hattına diğer ucunu GND hattına değdirmelisiniz, aksi takdirde akım-gerilim karakteristiğini ölçemezsiniz. Kart testi ya da kart kaydı yaparken cihazın GND probunu kartın GND'sine sabit olarak bağlayıp sinyal probunu ölçüm noktalarında gezdirmenizi öneririz. Bu, işinizi epey kolaylaştırır.
 
-Arka panelde sağdaki **USB-C** portu bilgisayar bağlantısı, veri aktarımı ve cihaz beslemesi için kullanılır. Soldaki **harici güç girişi**, ayrı besleme gereksinimi için ayrılmıştır.
+Cihazın arka yüzünde 12 V adaptör girişi ve USB-C girişi bulunur. USB-C girişi hem haberleşme hem de cihazın yazılım güncellemesi için kullanılır. Cihaz yalnızca 12 V adaptörden beslenir. USB-C tarafında galvanik izolasyon bulunmaktadır.
 
-Cihaz üzerinde düğme veya LED bulunmaz. Besleme, bağlantı ve çalışma modu bilgilerini bilgisayar veya mobil uygulama üzerinden izleyin.
+### 3. Neler gerekli
 
-### 3. Sistem gereksinimleri ve hazırlık
+Cihazı çalıştırmak için cihazla birlikte gönderdiğimiz 12 V adaptör yeterlidir. Bilgisayarda kullanacaksanız 64 bit Windows 10 ya da Windows 11 ve bir USB kablosu gerekir.
 
-Bilgisayarda kullanım için bir USB kablosu ve 64-bit Windows 10 veya Windows 11 gerekir. Kablosuz mobil kullanım için Android 7.0 veya üzeri sürüm ve 64-bit ARM işlemcili telefon ya da tablet gerekir. Windows kurulumu yönetici yetkisi gerektirmez.
+Bilgisayardaki uygulama cihaza hem USB kablosuyla hem de Wi-Fi ile bağlanabilir. Uygulama cihaza USB ile bağlı değilken cihazın Wi-Fi'ı kendiliğinden açılır. Cihaz kutudan çıktığı hâliyle **KMY MMD-100** adında şifresiz bir ağ yayınlar. Telefonunuzu ya da bilgisayarınızı bu ağa bağlayıp uygulamadan cihaza bağlanabilirsiniz. Wi-Fi ayarlarını değiştirmek için 17. bölüme bakın.
 
-> **Eğri testinden önce kartın enerjisini kesin ve kondansatörlerin boşaldığından emin olun.** Cihaz bu modda kendi test sinyalini uygular. Enerjili bir devre ölçümü bozabilir ve karta veya cihaza kalıcı zarar verebilir.
+Telefon ya da tabletle kullanacaksanız Android 7.0 veya daha yeni bir sürüm ve 64 bit ARM işlemci gerekir. Mobil uygulama cihaza sadece Wi-Fi ile bağlanır.
 
-## Bölüm B — Kurulum ve İlk Bağlantı
+## Bölüm B: Kurulum ve ilk bağlantı
 
-### 4. Yazılımın kurulumu
+### 4. Uygulamayı kurmak
 
-#### Windows kurulumu
+#### Windows
 
 1. [En güncel sürüm sayfasını](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest) açın.
-2. **KMY-MMD-100-Kurulum.exe** dosyasını indirin ve çalıştırın.
-3. Kurulum dilini seçin. Bu seçim yalnız kurulum ekranlarını etkiler; uygulama dilini **Ayarlar** bölümünden değiştirebilirsiniz.
-4. Kurulum adımlarını tamamlayın. Uygulama `%LocalAppData%\Programs\KMY MMD-100` kullanıcı klasörüne yüklenir.
+2. **KMY-MMD-100-Kurulum.exe** dosyasını indirip çalıştırın.
+3. Kurulum dilini seçin. Bu seçim yalnızca kurulum ekranlarının dilidir, uygulamanın dilini sonradan **Ayarlar**'dan değiştirebilirsiniz.
+4. Adımları tamamlayın. Uygulama `%LocalAppData%\Programs\KMY MMD-100` klasörüne kurulur.
 
-Sürüm sayfasındaki diğer dosyalar uygulamanın otomatik güncellemesi içindir; ayrıca indirmeniz gerekmez. Uygulama kaldırıldığında kart projeleri ve dışa aktarılan raporlar **Belgeler** klasöründe korunur; dil seçimi gibi tercihler sıfırlanır.
+#### Android
 
-#### Android kurulumu
+1. Aynı sayfadan **KMY-MMD-100-Mobil.apk** dosyasını indirip açın.
+2. Telefon izin isterse "Bu kaynağa izin ver" seçeneğini açın ve kurulumu gerçekleştirin.
 
-1. Aynı sürüm sayfasından **KMY-MMD-100-Mobil.apk** dosyasını indirin ve açın.
-2. Android izin ekranında “Bu kaynağa izin ver” seçeneğini etkinleştirin ve kurulumu tamamlayın.
-3. Uygulamayı Android 7.0 veya üzeri sürüme ve 64-bit ARM işlemciye sahip cihazda çalıştırın.
+Mobil uygulama cihaza yalnızca Wi-Fi ile bağlanır. Ölçüm, karşılaştırma ve kart testi işlevleri bilgisayardakiyle aynıdır. Cihazın kendi yazılımını telefondan güncelleyemezsiniz, bunun için bilgisayar ve USB kablosu gerekir.
 
-Mobil uygulama yalnız Wi-Fi üzerinden bağlanır. Ölçüm, analiz ve test işlevleri masaüstü sürümle aynıdır. Cihaz yazılımı telefondan güncellenemez; güncelleme için bilgisayar ve USB bağlantısı gerekir.
+### 5. Cihaza ilk kez bağlanmak
 
-### 5. Cihaza ilk bağlanma
+12 V adaptörü cihaza takın. Cihazı USB kablosuyla bilgisayara bağlayın ve **KMY MMD-100** uygulamasını açın. Üstteki listeden cihazın COM portunu seçip **Bağlan**'a basın.
 
-USB kablosunu bilgisayara bağlayın ve **KMY MMD-100** uygulamasını açın. Üst bölümdeki cihaz listesinden cihazı seçip **Bağlan** düğmesine basın.
+Cihaz, güç verildikten sonra 13-15 saniye kadar kendini hazırlar. Bu sürede test çıkışı ve mod seçimi kullanılamaz. Cihaza bağlanırken bu süreyi göz önünde bulundurun.
 
-Cihazın açılış hazırlığı yaklaşık **13-15 saniye** sürer. Bu sırada test çıkışı ve çalışma modu kontrolleri kullanılamaz. Bağlantı göstergesi yeşile döndüğünde cihaz ölçüme hazırdır.
-
-Kabloyu taktıktan hemen sonra bağlantı hatası oluşursa birkaç saniye bekleyip yeniden deneyin. Sorun sürerse cihazı kapatıp açın ve KMY Electronics destek ekibiyle iletişime geçin.
+Kabloyu taktıktan hemen sonra bağlantı hatası alırsanız birkaç saniye bekleyip tekrar deneyin. Düzelmezse adaptörü çıkarıp yeniden takın. Sorun devam ederse [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com) adresinden bize yazın. Bütün iletişim bilgilerimiz 22. bölümde.
 
 ### 6. İlk ölçüm
 
-İlk ölçüm için değerini bildiğiniz, **100 Ω ile 10 kΩ arasında** bir direnç kullanın.
+İlk deneme için değerini bildiğiniz, 100 Ω ile 10 kΩ arasında bir direnç alın.
 
-1. Direncin bir ucunu **Prob 1**, diğer ucunu yanındaki **GND** soketine bağlayın.
-2. **Gerilim: Düşük** ve **Akım Kademesi: Orta** seçin.
-3. **Çıkış: Kapalı** düğmesine basarak **Çıkış: Açık** durumuna geçin.
-4. Grafikteki eğik doğruyu ve altındaki sonuç kartında hesaplanan direnç değerini inceleyin.
-5. Ölçümü sonlandırmak için **Çıkış** düğmesine yeniden basın veya direnci çıkarın.
+1. Direncin bir ucunu **Prob 1**'e, öbür ucunu yanındaki **GND** soketine bağlayın.
+2. **Gerilim** ayarını **Düşük**, **Akım Kademesi** ayarını **Orta** yapın.
+3. **Çıkış** düğmesine basıp çıkışı açın.
+4. Grafikte merkezden geçen eğik bir çizgi görürsünüz. Altındaki sonuç kartında direncin empedansı yazar, açı 0°'ye yakın çıkar.
+5. Ölçümü bitirmek için **Çıkış**'a tekrar basın.
 
-Diğer bileşenlerin karakteristik eğrileri, bileşen imzaları bölümünde açıklanır.
+Diğer elektronik komponentlerin karakteristik eğrilerini 9. bölümde bulabilirsiniz.
 
-## Bölüm C — Eğri Testi ve V-I Analizi
+## Bölüm C: Eğri testi
 
-### 7. Eğri testinin çalışma mantığı
+### 7. Eğri testi nasıl çalışır
 
 ![Ana pencere](images/tr/main-window.png)
 
-Sol panel ölçüm ayarlarını, orta alan grafiği, sağ panel ise **Karşılaştırma**, **Kart Kaydı** ve **Kart Testi** sekmelerini içerir.
+Ana pencerenin solunda ölçüm ayarları, ortasında grafik, sağında **Karşılaştırma**, **Kart Kaydı** ve **Kart Testi** sekmeleri bulunur.
 
-Sinüs testinde cihaz bileşene AC gerilim uygular ve eş zamanlı ölçülen akımı gerilime karşı çizerek V-I eğrisini oluşturur. Direnç eğik bir doğru, kondansatör elips, diyot ise iletim bölgesinde belirgin bir kırılma oluşturur.
+Cihaz, probun bağlı olduğu iki uç arasına sinüs biçiminde bir gerilim uygular ve aynı anda geçen akımı ölçer. Grafik, akımı gerilime karşı çizer. Direnç eğik bir çizgi, kondansatör ve bobin bir elips, diyot ise bir noktada kırılan bir çizgi oluşturur.
 
-Eğri, ölçülen iki uç arasındaki elektriksel davranışı temsil eder. İki bağımsız prob, tek prob veya **Senkron** modda kullanılabilir.
+Çizilen eğri, iki uç arasında hangi komponentler varsa hepsinin birlikte oluşturduğu karakteristik davranışı gösterir. Ölçümü **Prob 1** ya da **Prob 2** ile tek başına yapabilir, iki probu **Senkron** modda aynı anda da kullanabilirsiniz.
 
-### 8. Temel ölçüm ayarları
+### 8. Temel ayarlar
 
-**Basit** görünümde gerilim, frekans ve akım kademesi seçilir. Gerilim ve frekans için **Düşük, Orta-1, Orta-2, Yüksek** seçenekleri bulunur.
+**Basit** görünümde üç ayar var: gerilim, frekans ve akım kademesi. Gerilim ve frekans için dört seçenek bulunur.
 
-| Kademe Adı | Gerilim (tepe değeri) | Frekans |
+| Seçenek | Gerilim (tepe) | Frekans |
 | :--- | :---: | :---: |
 | **Düşük** | 2,5 V | 10 Hz |
 | **Orta-1** | 5 V | 50 Hz |
 | **Orta-2** | 10 V | 100 Hz |
 | **Yüksek** | 15 V | 1000 Hz |
 
-* **Gerilim:** Test sinyalinin tepe değeridir. Özelliği bilinmeyen bileşenlerde en düşük kademeden başlayın. Yarı iletken eklemin iletime geçmesi için gerekli eşik sağlanmıyorsa gerilimi kademeli artırın.
-* **Frekans:** Reaktif bileşenlerin davranışını incelemeye yardımcı olur. İdeal bir direncin eğimi frekansla değişmez. Örneğin 100 nF kondansatörde 10 Hz'de dar görülen eğri, 1000 Hz'de daha belirgin bir elipse dönüşür.
-* **Akım Kademesi:** Akım ölçüm hassasiyetini belirler.
+Gerilim, test sinyalinin tepe değeridir. Ne olduğunu bilmediğiniz bir parçada en düşük gerilimle ölçüme başlamanız önerilmektedir. Diyot gibi parçalar belli bir gerilime ulaşmadan iletime geçmemektedir; eğride kırılma göremiyorsanız gerilimi bir kademe artırın.
 
-| Kademe | Nerede kullanılır |
+Frekans, kondansatör ve bobin gibi parçalarda eğrinin şeklini değiştirir. Direncin eğrisi ise frekansla değişmez. Örneğin 100 nF'lık bir kondansatör 10 Hz'de ince bir çizgiye yakın görünür, 1000 Hz'de belirgin bir elipse döner.
+
+Akım kademesi, cihazın akımı ne kadar hassas ölçeceğini belirler.
+
+| Kademe | Ne zaman |
 | :--- | :--- |
-| **Hassas** | Kondansatörler, yüksek değerli dirençler ve çok az akım çeken hassas bileşenler. |
-| **Orta** | Bilmediğiniz bir parçada güvenli başlangıç. |
-| **Yüksek** | Düşük değerli dirençler, iletimdeki diyotlar ve yüksek akım çeken dayanıklı parçalar. |
+| **Hassas** | Kondansatörleri, büyük değerli dirençleri ve çok az akım çeken parçaları ölçerken kullanın |
+| **Orta** | Ne olduğunu bilmediğiniz parçalarda standart bir başlangıç kademesi olarak kullanabilirsiniz |
+| **Yüksek** | Küçük değerli dirençleri, iletimdeki diyotları ve çok akım çeken parçaları test ederken kullanabilirsiniz |
 
-Eğri tepesi kesiliyorsa veya sinyal sınırı uyarısı görülüyorsa test gerilimini düşürün ya da daha yüksek akım kademesi seçin. Çok düşük akımlı bileşenlerde **Yüksek** kademesi yatay bir eğri oluşturabilir; **Hassas** kademesine geçerek ölçümü tekrarlayın. Tek başına yatay eğri, bileşenin arızalı olduğunu göstermez.
+Eğrinin tepesi kesiliyorsa ya da ekranda sinyalin sınırda olduğunu söyleyen bir uyarı çıkıyorsa gerilimi düşürün veya akım kademesini değiştirin. Az akım çeken bir parçada **Yüksek** kademe düz, yatay bir çizgi gösterebilir. Böyle olursa **Hassas**'a geçip tekrar ölçün. Yatay çizgi tek başına parçanın bozuk olduğunu göstermez.
 
-### 9. Eğriyi okumak: bileşen imzaları galerisi
+### 9. Sonuç kartı ve eğri örnekleri
 
-Sonuç kartı, ölçümden belirlenen bileşen türünü, hesaplanan değeri ve tespitin güven düzeyini gösterir. Aşağıdaki 12 örnek, eğrilerin yorumlanmasına yardımcı olur.
+Grafiğin altındaki sonuç kartı ölçtüğünüz noktanın empedansını gösterir, örneğin **Empedans 1.00 kΩ ∠0°**. Baştaki sayı empedansın büyüklüğü, ∠ işaretinden sonraki sayı faz açısıdır. Açıya bakarak parça hakkında fikir edinebilirsiniz: dirençte 0°'ye, kondansatörde -90°'ye, bobinde +90°'ye yakın çıkar. Arada kalan açılar, direncin bir kondansatör ya da bobinle birlikte olduğunu gösterir.
 
-**Beklenen sapma**, mevcut ölçüm koşulunda referans multimetreye göre beklenen farkı gösterir; örneğin **Beklenen sapma +%2,19…+%3,01**. Gösterim, akım kademesi ve bileşen değerine bağlıdır. Koşullar desteklenen kapsamın dışındaysa, sürüş sinüs/AC değilse, iki probun yükleri çok farklıysa veya cihaz ölçüme hazır değilse sayısal değer yerine açıklama gösterilir. “Referans sınırının altında” ifadesi, farkın referans ölçümün tolerans sınırından küçük olduğunu belirtir.
+Uçlar arasında bağlantı yoksa kartta **AÇIK DEVRE**, uçlar birbirine kısa devre ise **KISA DEVRE** yazar. Diyot gibi belli bir gerilimden sonra iletime geçen parçalarda kartın altında iletim eşiği de görünür, örneğin **İletim eşiği 0.62 V @ 1 mA**.
 
-KMY MMD-100 iki uç arasını ölçer. Transistör veya MOSFET gibi üç uçlu bileşenleri tek başına sınıflandırmaz; hangi uçların ölçüldüğünü kullanıcı belirlemelidir. Sonuç, seçilen iki uç arasındaki davranışı açıklar.
+Uyguladığınız test sinyaline göre eşdeğer devre görmek isterseniz **Görünürlük** sekmesinden henüz BETA aşamasında olan **Eşdeğer Devre**'yi açın (10. bölüm).
+
+KMY MMD-100 her zaman iki uç arasını ölçer. Transistör ya da MOSFET gibi üç bacaklı bir parçada hangi iki bacağı ölçtüğünüzü siz bilirsiniz, cihaz bilemez. Sonuç yalnızca o iki bacak arasındaki karakteristik eğriyi gösterir. Bu nedenle ölçümlerden elde edeceğiniz çıkarımları yorumlayabilecek teknik yeterlilik kullanıcının kendi sorumluluğundadır.
+
+Aşağıdaki örnekler, yaygın elektronik komponentleri incelerken karşılaşacağınız eğri şekillerini gösterir.
 
 #### Direnç
-Merkezden geçen eğik doğru oluşturur. Direnç azaldıkça eğim artar; arttıkça eğim azalır. İdeal dirençte eğim frekanstan bağımsızdır.
+
+Merkezden geçen eğik bir çizgi verir. Direnç küçüldükçe çizgi dikleşir, büyüdükçe yatar. Frekansı değiştirmek çizgiyi değiştirmez.
 
 ![Direnç eğrisi](images/tr/curve-resistor.png)
 
 #### Kondansatör
-Elips biçiminde eğri oluşturur. Frekans yükseldikçe elips genişler; düştükçe daralır.
+
+Elips çizer. Frekans arttıkça elips şişer, azaldıkça incelir.
 
 ![Kondansatör eğrisi](images/tr/curve-capacitor.png)
 
 #### Bobin
-Elips biçiminde eğri oluşturur. Kondansatörden farklı olarak frekans yükseldikçe elips daralır, düştükçe genişler.
+
+Bobin de elips çizer, ama kondansatörün tersine frekans arttıkça elips incelir, azaldıkça şişer. Küçük değerli bobinlerin test frekanslarındaki empedansı çok düşüktür. Bu yüzden çoğu bobinde kısa devreye yakın, dik bir çizgi görmeniz normaldir. KMY MMD-100 bir LCR metre değildir. Kopuk bir bobini eğriden hemen anlarsınız, ama bobinin değerini doğrulamak için bir LCR metre kullanmanız gerekir.
 
 ![Bobin eğrisi](images/tr/curve-inductor.png)
 
 #### Kondansatör ve ESR
-Seri direnç, kondansatörün elipsini eğimli hâle getirir. Sonuç kartı kapasite ile paralel ve seri direnç değerlerini ayrı gösterir.
+
+Kondansatörün iç direnci (ESR) elipsi yana yatırır. Sonuç kartındaki açı da -90°'den 0°'ye doğru yaklaşır. Kondansatör arızası ararken bu bilgiden yararlanabilirsiniz. Kuruyan ya da yaşlanan elektrolitik kondansatörlerde ESR yükselir ve elips, sağlam bir kondansatöre göre daha yatık görünür. Şüphelendiğiniz kondansatörü aynı değerde sağlam bir kondansatörle ya da referans kartla karşılaştırın.
 
 ![Kondansatör + ESR eğrisi](images/tr/curve-capacitor-esr.png)
 
 #### Diyot
-Kesim bölgesi düz çizgi, iletim bölgesi belirgin bir kırılma oluşturur. Silisyum diyotta iletim eşiği yaklaşık 0,6 V - 0,7 V'tur. Schottky diyotlarda daha düşük, LED'lerde daha yüksek olabilir.
+
+Ters yönde düz yatay bir çizgi, ileri yönde ise belli bir gerilimden sonra hızla yükselen bir kırılma görürsünüz. Silisyum diyotta bu eşik 0,6-0,7 V civarındadır. Schottky diyotlarda daha düşük, LED'lerde daha yüksektir.
 
 ![Diyot eğrisi](images/tr/curve-diode.png)
 
 #### Zener diyot
-İleri yönde iletim eşiği, ters yönde zener kırılma gerilimi görülür. Test gerilimi 15 V olduğundan bu sınırın üzerindeki kırılma gerilimleri gözlenemez.
+
+İleri yönde normal bir diyot gibi iletime geçer, ters yönde ise zener gerilimine gelince kırılır. Test gerilimi en fazla 15 V olduğu için zener gerilimi bunun üstündeyse ters yöndeki kırılma görünmez.
 
 ![Zener eğrisi](images/tr/curve-zener.png)
 
 #### TVS diyot
-Tek yönlü TVS'nin davranışı zener diyoda benzer ve sonuç kartında **ZENER** gösterilebilir. Çift yönlü TVS'nin simetrik kırılma davranışı için **|Z|** veya **Tanımsız** görülebilir; ayrı bir TVS sınıfı bulunmaz.
+
+Tek yönlü TVS, zener diyoda benzer bir eğri verir. Çift yönlü TVS'de iki yönde de aynı gerilimde kırılan, simetrik bir eğri görürsünüz.
 
 ![Çift yönlü TVS eğrisi](images/tr/curve-tvs-bidirectional.png)
 
-#### MOSFET gate-source uçları
-Gate yalıtımı nedeniyle çok düşük akım oluşur. Küçük sinyal MOSFET'lerinde birkaç pikofaradlık kapasite ölçüm sınırının altında kalabilir ve **AÇIK DEVRE** gösterilebilir. Güç MOSFET'lerinde birkaç nanofaradlık kapasite, ince bir kondansatör eğrisi oluşturabilir. Açık devre sonucu tek başına arıza değildir.
+#### MOSFET gate-source
+
+MOSFET'lerde gate yalıtılmış olduğu için çok az akım geçer. Küçük MOSFET'lerde gate kapasitesi birkaç pF'tır, ölçülemeyecek kadar küçük kalır ve kart **AÇIK DEVRE** gösterebilir. Güç MOSFET'lerinde ise birkaç nF'lık kapasite ince bir elips çizer. Açık devre görmek burada tek başına arıza demek değildir.
 
 ![MOSFET Gate-Source eğrisi](images/tr/curve-mosfet-gs.png)
 
-#### MOSFET drain-source uçları
-Gate-source kısa devre edildiğinde veya gate boşta bırakıldığında gövde diyodunun davranışı gözlenebilir; sonuç kartında **DİYOT** gösterilir. İleri yön gerilimi sinyal diyodundan biraz yüksek olabilir.
+#### MOSFET drain-source
+
+Gate boştayken ya da source'a kısa devre edildiğinde drain ile source arasında MOSFET'in içindeki gövde diyodunu görürsünüz. Eşiği sıradan bir sinyal diyodundan biraz yüksek olabilir.
 
 ![MOSFET Drain-Source eğrisi](images/tr/curve-mosfet-ds.png)
 
-#### Transistör baz-emiter eklemi
-Diyot davranışı gösterir ve **DİYOT** olarak tanımlanır. İleri yön gerilimi tipik olarak 0,65 V - 0,70 V aralığındadır.
+#### Transistör baz-emiter
+
+Diyot gibi davranır. Eşik genellikle 0,65-0,70 V arasındadır.
 
 ![Transistör Baz-Emiter eğrisi](images/tr/curve-transistor-be.png)
 
-#### Transistör baz-kolektör eklemi
-Diyot davranışı gösterir. İletim eşiği baz-emiter ekleminden biraz düşük olabilir; sonuç kartında **DİYOT** gösterilir.
+#### Transistör baz-kolektör
+
+Bu da diyot gibidir. Eşiği baz-emiterden biraz düşük olabilir.
 
 ![Transistör Baz-Kolektör eğrisi](images/tr/curve-transistor-bc.png)
 
-#### Transistör kolektör-emiter uçları
-Baz boşta olduğunda **AÇIK DEVRE** gösterilebilir. Baz sürüşü bulunmadığından bu sonuç tek başına arıza göstergesi değildir.
+#### Transistör kolektör-emiter
+
+Baz boştayken kolektör ile emiter arasından akım geçmez ve kart **AÇIK DEVRE** gösterebilir. Baz sürülmediği için bu normaldir, arıza anlamına gelmez.
 
 ![Transistör Kolektör-Emiter eğrisi](images/tr/curve-transistor-ce.png)
 
-Devre üzerinde yapılan ölçüm, bileşene paralel yolların ortak etkisini içerir. Sonuç belirsizse bileşenin bir ucunu devreden ayırıp ölçümü tekrarlayın.
+Kart üzerinde ölçtüğünüzde, parçaya paralel bağlı başka yollar da sonuca karışır. Sonuçtan emin olamıyorsanız parçanın bir bacağını karttan ayırıp tekrar ölçmeniz gerekebilir.
 
-### 10. Gelişmiş ölçüm ayarları
+### 10. Gelişmiş ayarlar
 
 ![Gelişmiş panel](images/tr/advanced-panel.png)
 
-**Gelişmiş** görünümde gerilim 0,1 - 15 V, frekans 1 - 1000 Hz aralığında ayarlanabilir.
+**Gelişmiş** görünümde gerilimi 0,1 V ile 15 V, frekansı 1 Hz ile 1000 Hz arasında istediğiniz değere getirebilirsiniz. 1 Hz'de çalışabilmek, benzer cihazların çoğunda bulunmayan bir özelliktir.
 
-* **Dalga Formu:** Sinüs, Üçgen, Kare, Testere Dişi ve DC seçenekleri bulunur. Eğri analizi sinüs sinyaliyle yapılır; DC, sabit gerilim uygular.
-* **Manuel Bias:** Test sinyalinin merkezini sıfırın üzerine veya altına kaydırır. Yön düğmesini basılı tutarak değeri değiştirebilir, adımı 0.010 V, 0.100 V veya 1.000 V seçebilirsiniz. **Sıfırla**, merkezi sıfıra döndürür. Bu işlev varsayılan olarak kapalıdır; özel bir test gerektirmedikçe kapalı tutun.
-* **Akım Kademesi:** Prob 1 ve Prob 2 için bağımsız ayarlanır. Karşılaştırmada aynı kademeyi kullanın; farklı kademeler eğrilerin örtüşmesini etkiler.
+**Dalga Formu** olarak sinüs, üçgen, kare, testere dişi ve DC seçilebilir.
 
-Değişiklikler kontrol bırakıldığında cihaza aktarılır. **Uygula**, ayarları beklemeden gönderir.
+**Manuel bias**, test sinyalinin merkezini sıfırın üstüne ya da altına kaydırır. Ok düğmelerini basılı tuttukça değer değişir. Her adımın büyüklüğünü 10 mV, 100 mV ya da 1 V olarak seçebilirsiniz. **Sıfırla** merkezi yeniden sıfıra getirir. Bu ayar başlangıçta kapalıdır; özel bir test yapmıyorsanız kapalı bırakın.
 
-* **Otomatik Tespit:** Bileşen tespitine göre gerilim, frekans ve akım kademesini otomatik seçer. Ayar değişikliği için en az üç ardışık aynı sonuç beklenir.
-* **Otomatik Optimize Et (Auto-Optimize):** Uygun ayarları bir kez arar. Uygun sonuç bulunursa uygular; bulunmazsa mevcut ayarları korur.
-* **Tarama Modu (Sweep):** Seçilen gerilim, frekans veya akım kademesini belirlenen aralıkta değiştirirken diğer ikisini sabit tutar. Frekansla değişen eğriler reaktif, değişmeyen eğriler direnç ağırlıklı davranışı değerlendirmeye yardımcı olur.
+Bu görünümde **Akım Kademesi** her prob için ayrı seçilir. Karşılaştırma yaparken iki probda aynı kademeyi kullanın, yoksa eğriler birbirini tutmaz ve karşılaştırma hatalı çıkabilir.
 
-**Görünürlük sekmesi** içindeki **Referans**, kayıtlı eğriyi canlı ölçümle birlikte gösterir. **Eşdeğer Devre**, ölçümden çıkarılan basit devreyi çizer. **Dondur**, eğriyi ekranda sabitler.
+**Otomatik Tespit** açıksa uygulama dokunduğunuz parçaya göre gerilimi, frekansı ve akım kademesini kendisi seçer.
 
-### 11. Çift prob kullanımı ve senkron mod
+**OTOMATİK OPTİMİZE ET** test noktanız için uygun ayarı bir kez arar ve cihazı o noktanın ölçümü için uygun ayarlara getirir.
 
-**Prob 1** ve **Prob 2** modlarında test sinyali seçilen tek proba uygulanır. **Senkron** modda iki prob aynı test kaynağından eş zamanlı beslenir.
+**Tarama** modunda gerilim, frekans ya da akım kademesinden biri sırayla değiştirilir, öteki ikisi sabit kalır ve sonuçlar üst üste çizilir. Örneğin frekans taramasında eğri değişiyorsa parçada kondansatör ya da bobin etkisi vardır. Değişmiyorsa parça direnç gibi davranıyordur.
 
-Prob yükleri belirgin biçimde farklıysa durum çubuğunda veya mobil bildirim panelinde sarı uyarı gösterilir. Bir prob boşta olduğunda diğer probun okumasında yaklaşık **%1** sapma oluşabileceği belirtilir. Uyarı, sonucu doğrudan geçersiz kılmaz; yük dengesinin değerlendirilmesi gerektiğini gösterir.
+**Görünürlük** sekmesinde üç seçenek var. **Referans**, kayıtlı eğriyi canlı ölçümle birlikte gösterir. **Eşdeğer Devre**, ölçümden çıkarılan basit bir devre şeması çizer. Böylece o noktanın, seçtiğiniz ayarlarda nasıl bir devre gibi davrandığını görebilirsiniz. Gerilimi, frekansı ya da akım kademesini değiştirdiğinizde bu şema da değişebilir. Özellik henüz deneme aşamasında olduğu için **BETA** olarak işaretlidir ve ilk açılışta kapalı gelir. **Dondur** ise ölçtüğünüz noktanın eğrisini ekranda sabit tutar. Dondurduktan sonra probu o noktadan çekseniz bile eğri ekranda kalır.
 
-Hassas karşılaştırmalarda **Prob 1** veya **Prob 2** tek prob moduna geçerek ölçümü tamamlayın.
+### 11. İki probla ölçüm ve senkron mod
 
-## Bölüm D — Karşılaştırma ve Kart Testi
+**Prob 1** ya da **Prob 2** tek başına seçiliyken test sinyali yalnızca o proba verilir. **Senkron** modda iki prob aynı sinyalle aynı anda sürülür. İki parçayı yan yana, canlı olarak karşılaştırmak için bu modu kullanmanız gerekmektedir.
 
-### 12. Karşılaştırma fonksiyonları
+İki probtaki yükler birbirinden çok farklıysa ekranda sarı bir uyarı çıkar, telefonda bu uyarı üstteki durum şeridinde görünür. Örneğin problardan biri boştayken öbürünün okumasında yaklaşık %1 sapma olabilir. Uyarı ölçümü geçersiz kılmaz, yalnızca dikkat etmeniz gerektiğini söyler. Daha hassas sonuç istiyorsanız **Prob 1** ya da **Prob 2** moduna geçip tek probla ölçüm yapabilirsiniz.
+
+## Bölüm D: Karşılaştırma ve kart testi
+
+### 12. Karşılaştırma
 
 ![Karşılaştırma paneli](images/tr/compare-panel.png)
 
-**Karşılaştırma** paneli üç çalışma seçeneği sunar:
+**Karşılaştırma** panelinde üç seçenek vardır.
 
-* **Kapalı:** Karşılaştırmayı devre dışı bırakır.
-* **Canlı ↔ Referans:** Canlı eğriyi kayıtlı referansla karşılaştırır. **Referansı Yakala**, mevcut eğriyi referans olarak alır. Referansı dosyaya kaydedebilir ve yeniden yükleyebilirsiniz.
-* **Prob 1 ↔ Prob 2:** Sağlamlığı bilinen bileşen ile şüpheli bileşenin ölçümlerini doğrudan karşılaştırır. Eş zamanlı ölçüm, zaman ve ortam koşullarındaki değişimlerin etkisini azaltır.
+**Kapalı** seçiliyken karşılaştırma yapılmaz.
 
-Benzerlik oranı seçilen eşikle karşılaştırılır. Eşiğin üzerindeki sonuç **EŞLEŞTİ**, altındaki sonuç **EŞLEŞMEDİ** olarak gösterilir. Varsayılan eşik **%90**'dır. **Kritik Bölge Hassasiyeti** seçenekleri Kapalı, Normal ve Yüksek'tir; eğrinin kırılma bölgelerindeki farkları daha ayrıntılı değerlendirir.
+**Canlı ↔ Referans**, o anki eğriyi daha önce kaydettiğiniz bir eğriyle karşılaştırır. **Referansı Yakala**'ya bastığınızda ekrandaki eğri referans olur. Referansı dosyaya kaydedip daha sonra yeniden yükleyebilirsiniz.
 
-Ölçülebilir akım yoksa **ÖLÇÜM YOK** gösterilir. Prob temasını ve akım kademesini kontrol edin. **Sesli Uyarı**, sonuç eşleşmeden eşleşmemeye veya tersine değiştiğinde ses verir.
+**Prob 1 ↔ Prob 2**, iki probun eğrilerini canlı olarak karşılaştırır. Sağlam kartla arızalı kartı yan yana koyup probları iki kartta aynı noktaya değdirirsiniz. İki ölçüm aynı anda yapıldığı için zamanla ya da ortamla oluşan farklar sonucu etkilemez.
 
-Eşleşmeme sonucu, test noktasının referanstan farklı olduğunu gösterir. Arıza değerlendirmesini devre yapısı ve diğer ölçümlerle birlikte yapın.
+Uygulama iki eğrinin ne kadar benzediğini yüzde olarak hesaplar ve seçtiğiniz eşikle karşılaştırır. Benzerlik eşiğin üstündeyse **UYGUN**, altındaysa **UYUMSUZ** yazar. Eşik başlangıçta %90'dır. **Kritik bölge hassasiyeti** (Kapalı, Normal, Yüksek) eğrinin büküldüğü yerlerdeki farklara daha çok önem verir, diyot gibi parçalarda daha hassas karşılaştırma yapmanızı sağlar.
 
-### 13. Kart kaydı ve kart testi sistemi
+Ölçülebilir bir akım yoksa sonuç yerine **ÖLÇÜM YOK** yazar. Bu durumda probların temasını ve akım kademesini kontrol edin.
 
-Kart kaydı, aynı model kartların onarım ve üretim kontrollerinde kullanılacak referans test planını oluşturur.
+UYUMSUZ sonucu o noktanın referanstan farklı olduğunu söyler, parçanın bozuk olduğunu kesin olarak söylemez. Karar verirken devrenin yapısını ve öteki ölçümleri de hesaba katmanız gerekmektedir.
 
-#### Kart referansını kaydetme
+### 13. Kart kaydı ve kart testi
 
-![Kart kaydı arayüzü](images/tr/board-record-interface.png)
+Kart kaydı, aynı modelden çok sayıda kartla uğraşırken işinizi hızlandırır. Sağlam bir kartın noktalarını bir kez kaydettikten sonra her kartı bu kayda göre test edebilirsiniz.
 
-1. **Proje klasörü oluşturun.** Kart fotoğrafı ve test noktaları aynı klasörde saklanır. Klasörü başka bilgisayara kopyalayarak projeyi açabilirsiniz.
-2. **Kart görseli ekleyin.** Üstten çekilmiş, net ve gölgesiz fotoğraf kullanın.
-3. **Noktaları tanımlayın.** Probu test noktasına temas ettirin, fotoğraftaki karşılığını seçin ve R14, C7 veya U3-1 gibi bir ad verin. **Noktayı Kaydet** düğmesine basın.
-4. **Sırayı düzenleyin.** Noktaları sürükleyip bırakarak test sırasını belirleyin.
+#### Sağlam kartı kaydetmek
 
-**Çok Kademeli İmza (Multi-Stage Signature)**, her noktayı 3 veya 4 farklı gerilim ve frekans kademesinde kaydeder. Kayıt süresi uzar; karşılaştırma farklı test koşullarını kapsar.
+![Kart kaydı](images/tr/board-record-interface.png)
 
-#### Kayıtlı kartı test etme
+1. Bir proje klasörü seçin. Kartın fotoğrafı ve test noktaları seçtiğiniz bu klasörde durur. Klasörü başka bir bilgisayara kopyalayıp orada da açabilirsiniz.
+2. Kartın fotoğrafını ekleyin. Tam üstten, net ve gölgesiz çekilmiş bir fotoğraf işinizi kolaylaştıracaktır.
+3. Çıkış açıkken probu karttaki noktaya değdirin, fotoğrafta o noktayı işaretleyin ve R14, C7 ya da U3-1 gibi bir ad verin. Sonra **NOKTAYI KAYDET**'e basın.
+4. Test sırasını değiştirmek isterseniz noktaları sürükleyip bırakın.
 
-**Testi Başlat** düğmesine basın ve probları sırasıyla noktalara temas ettirin. Her ölçüm referansla karşılaştırılarak “Geçti” veya “Kaldı” olarak işaretlenir. Uyumsuz noktalar fotoğraf üzerinde **kırmızı işaretçilerle** gösterilir.
+**Çok kademeli imza** açıksa her nokta 3 ya da 4 farklı gerilim ve frekansta kaydedilir. Kayıt daha uzun sürer, ama test sırasında nokta farklı koşullarda da karşılaştırılmış olur.
 
-![Kart testi arayüzü](images/tr/board-test-interface.png)
+#### Kartı test etmek
 
-Testi duraklatabilir veya nokta atlayabilirsiniz. **Kalanları Test Et**, ölçülmemiş noktaları tamamlar. **Oto Mod (otomatik ilerleme)**, eşleşen noktadan sonra bir sonraki noktaya geçer.
+![Kart testi](images/tr/board-test-interface.png)
 
-**Excel raporu**, üç çalışma sayfasında nokta bazında ölçüm ayrıntılarını, özet tabloyu ve geçti/kaldı haritasını bir araya getirir.
+**Testi Başlat**'a basın ve probu sırayla noktalara değdirin. Her ölçüm, o noktanın kayıttaki ölçümüyle otomatik olarak karşılaştırılır ve nokta geçti ya da kaldı diye işaretlenir. Uyumsuz çıkan noktalar fotoğrafın üzerinde kırmızı işaretle görünür. Testin sonunda bu noktalara listede ya da fotoğrafta dokunarak onları yeniden ölçebilirsiniz.
 
-## Bölüm E — Osiloskop ve Multimetre
+Testi duraklatabilir ya da dilerseniz bir noktayı atlayabilirsiniz. **Kalanları Test Et** henüz ölçülmemiş noktaları tamamlar. Uygun çıkan bir noktadan sonra uygulama kendiliğinden sıradaki noktanın ölçümüne geçer.
 
-### 14. Osiloskop modu
+**Excel Raporu Oluştur** ile sonuçları bir Excel dosyasına aktarabilirsiniz. Raporda üç sayfa bulunur: noktaların tek tek sonuçları, bir özet ve kartın geçti/kaldı haritası.
+
+## Bölüm E: Osiloskop ve multimetre
+
+### 14. Osiloskop
 
 ![Osiloskop modu](images/tr/oscilloscope-mode.png)
 
-Osiloskop modunda test sinyali üreteci kapanır; problar dışarıdan gelen sinyali ölçer. Giriş sınırı **50 V**'tur. Kanal 1 **sarı**, Kanal 2 **camgöbeği** renktedir. Eğri testinde Prob 1 camgöbeği, Prob 2 sarıdır.
+Osiloskop modunda cihaz sinyal vermez, problar yalnızca dışarıdan gelen sinyali ölçer. Girişler ±50 V'a kadar gerilim kabul eder. Kanal 1 camgöbeği, Kanal 2 sarı renkle çizilir. Bu renkler eğri testindeki Prob 1 ve Prob 2 ile aynıdır.
 
-Örnekleme hızı zaman tabanına göre kendiliğinden seçilir ve ekrandaki rozette görünür. **Kısa zaman tabanlarında (10 µs/div – 5 ms/div)** cihaz sinyali yüksek hızda bir blok olarak yakalar: tek probda **857 kS/s'ye**, iki probda kanal başına **428 kS/s'ye** kadar; tetikleme cihazın içinde yapılır. **10 ms/div ve daha yavaş** zaman tabanlarında kesintisiz akışa geçilir; birkaç örneğin ortalaması alınarak gürültü azaltılır. En kısa zaman tabanlarında DC seviye okuması daha az hassastır; hassas DC ölçümü için **Multimetre** modunu kullanın.
+Zaman tabanı 1 µs/div ile 2 s/div arasında seçilebilir. Örnekleme hızını uygulama zaman tabanına göre kendisi ayarlar ve ekranda gösterir. 5 ms/div ve daha hızlı zaman tabanlarında cihaz sinyali yüksek hızda, parça parça yakalar. Tek kanal açıkken hız 857 kS/s'ye, iki kanal açıkken kanal başına 428 kS/s'ye kadar çıkar. 10 ms/div ve daha yavaş zaman tabanlarında sinyal kesintisiz akar, gürültüyü azaltmak için de birkaç örneğin ortalaması alınır. En hızlı zaman tabanlarında DC seviyesi daha az hassas okunur; DC gerilimi hassas ölçmek için multimetre modunu kullanın.
 
-* **OTO (otomatik kurulum):** Zaman tabanı, gerilim ölçeği ve tetikleme eşiğini sinyale göre ayarlar. Anlamlı sinyal bulunmazsa mevcut ayarları korur.
-* **Otomatik (Auto):** Tetikleme olmasa da ekranı yeniler.
-* **Normal:** Yalnız tetikleme koşulu oluştuğunda ekranı yeniler.
-* **Tek (Single):** Sinyali bir kez yakalar ve görüntüyü sabitler.
+#### Tetikleme ve ekran
 
-Taban çizgisi ve tetikleme göstergelerini fareyle sürükleyebilirsiniz. **İncele**, akışı durdurarak arka planda sürekli kaydedilen **son 20 saniyeyi** incelemenizi sağlar.
+**OTO** düğmesi zaman tabanını, dikey ölçeği, konumu ve tetik seviyesini sinyale göre kendisi ayarlar. Anlamlı bir sinyal bulamazsa ölçeği güvenli, geniş bir kademede bırakır.
 
-Alt çubukta **Vpp**, **Ort**, **Vrms** ve **Frekans** gösterilir. Toplam **11 ölçüm parametresi** arasından görünür değerleri seçebilirsiniz. Gerilimler volt cinsinden, noktadan sonra üç haneyle gösterilir.
+Tetik modlarından **Otomatik**, tetik gelmese de ekranı tazeler. **Normal** yalnızca tetik geldiğinde tazeler. **Tek Yakala** bir sonraki tetikte tek bir görüntü yakalar ve durur. **%50** düğmesi tetik seviyesini sinyalin tam ortasına koyar. Taban çizgisini ve tetik işaretini fareyle sürükleyerek taşıyabilirsiniz.
 
-### 15. Multimetre modu
+**Ortalama**, tekrarlayan bir sinyalde son 4, 16, 64 ya da 256 yakalamanın ortalamasını gösterir ve gürültüyü azaltır. Ortalamaya yalnızca tetiklenen yakalamalar girer. Ekrandaki "Ort. 12/64" gibi bir gösterge kaç yakalamanın toplandığını söyler. Başlangıçta kapalıdır.
+
+**Ara değer**, en hızlı zaman tabanlarında örneklerin arasının nasıl çizileceğini belirler. **Doğrusal** örnekleri düz çizgiyle birleştirir. **sin(x)/x** ise daha yumuşak ve sinyale daha yakın bir çizim verir. Başlangıçta doğrusal seçilidir.
+
+#### Ek araçlar
+
+**K1−K2** açıkken Kanal 1 ile Kanal 2 arasındaki fark gerilimi ayrı bir iz olarak çizilir.
+
+**Kalıcılık** açıkken son yakalamalar ekranda soluk iz olarak kalır. Arada bir gelen bozulmaları ve titremeyi görmek kolaylaşır.
+
+**Referans dalga** ile ekrandaki dalgayı saklayıp canlı sinyalin üstünde gösterebilirsiniz. Sağlam karttaki bir noktanın dalgasını **Ekrandakini kaydet** ile saklayın, sonra arızalı kartta aynı noktaya bakın. Kayıtlı dalga ekranda **REF** olarak görünür. **Göster** ile açıp kapatır, **Referansı sil** ile de silersiniz.
+
+**İstatistik** açıkken ölçüm şeridindeki her değerin yanında o ana kadar görülen en küçük ve en büyük değer de yazar.
+
+#### Ölçümler, kayıt ve dışa aktarma
+
+Ölçüm şeridinde **Vpp**, **Ort**, **Vrms** ve **Frekans** görünür. Toplam 11 ölçüm arasından hangilerinin görüneceğini siz seçersiniz. Gerilimler volt olarak, noktadan sonra üç haneye kadar yazılır.
+
+**İNCELE** canlı akışı durdurur. Uygulama arka planda son 20 saniyeyi sürekli kaydettiği için bu kayıtta geriye gidip istediğiniz anı büyütebilirsiniz. Fare tekerleği imlecin bulunduğu yeri büyütür, boş alanı sürüklemek kaydı zamanda kaydırır. **Önceki tetik anı** ve **Sonraki tetik anı** düğmeleriyle kayıttaki tetik noktaları arasında gidip gelirsiniz. 20 saniyelik kayıt 10 ms/div ve daha yavaş zaman tabanlarında tutulur; daha hızlı zaman tabanlarında son yakalanan parçayı inceleyebilirsiniz.
+
+Bilgisayarda bazı işleri klavyeden de yapabilirsiniz:
+
+| Tuş | İşlevi |
+| :--- | :--- |
+| Boşluk | Akışı durdurur ya da sürdürür |
+| S | Tek yakalama |
+| ← / → | Kayıtta geri ve ileri gider |
+| Home / End | Kaydın başına ve sonuna gider |
+| + / − | Yakınlaştırır, uzaklaştırır |
+
+Ekranın görüntüsünü PNG, ekranda görünen veriyi CSV dosyası olarak kaydedebilirsiniz. CSV dosyasındaki veriyi tablo programlarında ya da yapay zekâ araçlarıyla inceleyebilirsiniz.
+
+### 15. Multimetre
 
 ![Multimetre modu](images/tr/multimeter-mode.png)
 
-İki prob birbirinden bağımsız ve eş zamanlı gerilim ölçer. KMY MMD-100, AC/DC türünü ve ölçüm kademesini otomatik belirler. Değerler volt (V) cinsinden üç ondalık haneyle gösterilir; örneğin **0.068 V**. Prob kartının sağ üstündeki anahtar ilgili kanalı açar veya kapatır.
+İki prob birbirinden bağımsız olarak, aynı anda gerilim ölçer. Gerilimin AC mi DC mi olduğunu ve ölçüm aralığını cihaz kendisi seçer. Değerler volt olarak, üç ondalık haneyle gösterilir, örneğin **0.068 V**. Her prob kartının sağ üst köşesindeki anahtar o kanalı açar ya da kapatır.
 
-* **REL (bağıl ölçüm):** Seçildiği andaki değeri referans sıfır kabul ederek sonraki farkları gösterir.
-* **MIN/MAX:** Ölçümün en düşük ve en yüksek değerlerini izler.
-* **HOLD:** Görüntülenen değeri sabitler.
+**REL**, bastığınız andaki değeri sıfır kabul eder ve sonra yalnızca farkı gösterir. **MIN/MAX** ölçüm boyunca görülen en düşük ve en yüksek değeri tutar. **HOLD** ekrandaki değeri dondurur.
 
-Bu modda test sinyali çıkışı kapalıdır. Ölçülecek kanalı açın. Boşta kalan probun gösterdiği değer, ortamdan alınan elektromanyetik gürültü olabilir.
+Bu modda da cihaz sinyal vermez. Ölçmek istediğiniz kanalın açık olduğundan emin olun. Boşta duran bir prob havadan parazit toplayıp sıfırdan farklı bir değer gösterebilir, bu normaldir.
 
-## Bölüm F — Sistem Ayarları ve Bağlantı
+## Bölüm F: Ayarlar ve bağlantı
 
-### 16. Sistem ayarları
+### 16. Ayarlar
 
 ![Ayarlar](images/tr/settings-device.png)
 
-Üst çubuktaki dişli simgesinden **Ayarlar** panelini açın. Türkçe, İngilizce, Almanca, İspanyolca ve Fransızca dil seçenekleri bulunur.
+**Ayarlar**'ı üst çubuktaki dişli simgesinden açarsınız. Uygulamanın dili buradan seçilir: Türkçe, İngilizce, Almanca, İspanyolca ya da Fransızca.
 
-Panelde cihazın yazılım sürümü ve seri numarası, Wi-Fi araçları ve bu kılavuzun bağlantısı yer alır. Uygulama sürümünü **Hakkında** bölümünde görüntüleyebilirsiniz. **Güncelle**, uygulama ve cihaz yazılımı sürümlerini denetler. Cihaz yazılımı güncellemesi için USB bağlantısı gerekir.
+Ayarlarda ayrıca cihazın yazılım sürümü ve seri numarası, Wi-Fi kurulumu ve bu kılavuzun bağlantısı bulunur. Uygulamanın sürümünü **Hakkında** bölümünde görebilirsiniz. Güncellemelerle ilgili bilgiyi 19. bölümde bulabilirsiniz.
 
-### 17. Kablosuz kullanım ve Wi-Fi kurulumu
+### 17. Wi-Fi ile kullanım
 
-![WiFi kurulumu](images/tr/wifi-setup.png)
+![Wi-Fi kurulumu](images/tr/wifi-setup.png)
 
-Wi-Fi için iki bağlantı seçeneği bulunur:
+Cihaza Wi-Fi ile iki şekilde bağlanabilirsiniz.
 
-1. **İstasyon modu (Station):** Cihaz mevcut ağa katılır. Bilgisayar veya mobil cihaz aynı ağ üzerinden bağlanır.
-2. **Erişim noktası modu (Access Point - AP):** Cihaz kendi ağını oluşturur. Bilgisayar veya mobil cihaz doğrudan bu ağa bağlanır.
+**Bir ağa bağlan** seçildiğinde cihaz evinizdeki ya da iş yerinizdeki Wi-Fi ağına bağlanır. Bilgisayarınız veya telefonunuz aynı ağdaysa cihazı görür ve uygulamadan Wi-Fi üzerinden bağlanabilirsiniz.
 
-#### Uygulamadan Wi-Fi kurulumu
+**Kendi ağını yayınla** seçildiğinde cihaz kendi Wi-Fi ağını açar, siz de doğrudan bu ağa bağlanırsınız. Uygulamanın cihazı görebilmesi için telefonunuzun ya da bilgisayarınızın bu ağa bağlı olması gerekir. Bu ağda internet yoktur; bağlı kaldığınız sürece telefonunuz ya da bilgisayarınız Wi-Fi üzerinden internete çıkamaz.
 
-USB bağlantısı açıkken **Ayarlar → Wi-Fi Kurulumu** bölümünü açın. Modu seçin, SSID ve parolayı girin, ayarları cihaza gönderin.
+#### Uygulamadan kurulum
 
-#### Tarayıcıdan Wi-Fi kurulumu
+1. Cihazı USB ile bağlayın ve **Ayarlar → Wi-Fi Kurulumu**'nu açın.
+2. Bağlantı yöntemini seçin, ağın adını ve şifresini yazın. **Kendi ağını yayınla**'da şifre en az 8 karakter olmalıdır; boş bırakırsanız ağ şifresiz olur.
+3. **Bir ağa bağlan**'ı seçtiyseniz **IP adresi** ayarını **Otomatik** ya da **Sabit** yapabilirsiniz. Kolay kurulum için **Otomatik**'te bırakın. Cihazın hep aynı adreste olmasını istiyorsanız **Sabit**'i seçip IP adresini, ağ geçidini ve alt ağ maskesini girin. IP çakışması olmaması için bu adresi ağınızdaki başka bir cihaz kullanmamalı.
+4. **Cihaza Gönder**'e basın, ardından USB kablosunu çıkarın.
 
-Varsayılan erişim noktası **KMY MMD-100** adlı ağı yayınlar. Telefon veya bilgisayarla bu ağa bağlanın. Kurulum sayfası otomatik açılmazsa tarayıcıya **192.168.4.1** yazın. Sabit IP gibi gelişmiş ağ ayarları yalnız web arayüzünde bulunur. Kablosuz bağlantı sırasında cihaz beslemesinin devam etmesi gerekir.
+Bu adımlardan sonra uygulama cihazın ağa katılmasını bekler, bu 15 saniye kadar sürebilir. Cihaz Wi-Fi listesinde göründüğünde **Bağlan**'a basın, uygulama cihaza ağ üzerinden bağlanır.
 
-#### Cihaz ağda görünmüyorsa
+Cihaz ağda bulunamazsa uygulama sizi uyarır. Böyle bir durumda cihazın açık olduğunu, USB kablosunun çıkarıldığını ve bilgisayarın cihazla aynı ağda olduğunu kontrol edin.
 
-**Cihaz adresini elle gir** simgesinden IP adresini yazın. Bazı yönlendiriciler ağdaki cihazların birbirini bulmasını engelleyebilir. IP adresini yönlendiricinin cihaz listesinden veya cihazın web arayüzünden öğrenebilirsiniz. Android'de elle IP girişi bağlantı ekranının altındadır.
+#### Tarayıcıdan kurulum
 
-Cihaz aynı anda tek bağlantı kabul eder; başka istemci bağlıysa **MEŞGUL** görünür. **Ağ Ayarlarını Sıfırla**, kablosuz ayarları varsayılanlara döndürür.
+Wi-Fi ayarı yapılmamış ya da sıfırlanmış bir cihaz **KMY MMD-100** adında şifresiz bir ağ yayınlar. USB kablosu takılı değilken telefonunuzla ya da bilgisayarınızla bu ağa bağlanın. Kurulum sayfası kendiliğinden açılır, açılmazsa tarayıcıya **192.168.4.1** yazın.
 
-### 18. Mobil cihazlarda (telefon/tablet) kullanım
+#### Cihaz listede görünmüyorsa
 
-Android uygulaması, Windows sürümünün ölçüm, analiz ve test işlevlerini mobil yerleşimle sunar.
+Bazı modemler ağdaki cihazların birbirini görmesine izin vermez. Bu durumda cihazın IP adresini elle yazabilirsiniz. Bilgisayarda **Cihaz adresini elle gir** simgesini kullanın, Android'de bu alan bağlantı ekranının altındadır. Adresi modeminizin bağlı cihazlar listesinden öğrenebilirsiniz. Sabit IP verdiyseniz o adresi yazın.
 
-* **Üst durum şeridi:** Dokunarak veya aşağı kaydırarak açılır. Bağlantı kalitesi, uyarılar ve kontrol kilitlerinin nedenlerini gösterir. **Araçlar**, **Ayarlar** ve **Bağlan/Bağlantıyı Kes** kısayollarını içerir; kritik uyarıda otomatik açılır.
-* **Alt kontrol şeridi:** Dokunarak veya yukarı kaydırarak açılır ve bırakılan yükseklikte kalır. Ölçüm ayarları ile Eğri Testi, Osiloskop, Multimetre ve Gerilim, Frekans, Akım Kademesi kısayollarını içerir.
+Cihaz aynı anda tek bir bağlantı kabul eder. Başka bir bilgisayar ya da telefon bağlıysa listede **MEŞGUL** olarak görünür.
+
+**Ayarları Sıfırla** cihazın kayıtlı Wi-Fi ayarlarını siler. Cihaz yeniden **KMY MMD-100** ağını yayınlamaya başlar.
+
+### 18. Telefon ve tablette kullanım
+
+Android uygulamasında bilgisayardaki ölçüm, karşılaştırma ve kart testi işlevlerinin hepsi mevcuttur.
+
+Ekranın üstündeki durum şeridi dokununca ya da aşağı çekince açılır. Bağlantının durumunu, uyarıları ve bir ayar kilitliyse nedenini burada görürsünüz. **Araçlar**, **Ayarlar** ve **Bağlan / Bağlantıyı Kes** kısayolları da buradadır. Önemli bir uyarı geldiğinde şerit kendiliğinden açılır.
+
+Alttaki kontrol şeridi dokununca ya da yukarı çekince açılır ve bıraktığınız yükseklikte kalır. Ölçüm ayarları, Eğri Testi, Osiloskop ve Multimetre seçimi, gerilim, frekans ve akım kademesi kısayolları bu şerittedir.
 
 ![Mobil arayüz](images/tr/mobile-interface.png)
 
-**Karşılaştırma**, **Kart Kaydı** ve **Kart Testi**, **Araçlar** altında; genel ayarlar **Ayarlar** altında bulunur. **Bağlantı Paneli**, ağ taraması, cihazın kendi ağına bağlantı ve elle IP girişi sunar.
+**Karşılaştırma**, **Kart Kaydı** ve **Kart Testi** **Araçlar** menüsündedir. Genel ayarlar **Ayarlar**'dadır. Bağlantı panelinden ağı tarayabilir, cihazın kendi ağına bağlanabilir ya da IP adresini elle yazabilirsiniz.
 
-Mobilde cihaz yazılımı güncellenmez. **Güncelle**, mobil uygulamanın yeni sürümünü indirir ve Android kurulum ekranını açar.
+Telefonda kart projeleri, Excel raporları ve osiloskop kayıtları uygulamanın kendi klasöründe (`Android/data/com.kmy.mmd100/files`) durur. Kart fotoğrafını galeriden seçersiniz. Excel raporu ya da osiloskop kaydı oluşturulunca ekranın altında çıkan bildirimdeki **Paylaş** düğmesiyle dosyayı e-postayla, bir mesajlaşma uygulamasıyla ya da Drive'a gönderebilirsiniz. Bu dosyalara telefonu USB kablosuyla bilgisayara bağlayarak da ulaşabilirsiniz.
 
-### 19. Yazılım güncellemeleri
+Telefondan cihazın yazılımı güncellenemez, ama mobil uygulamanın kendisi güncellenebilir. Yeni sürüm çıktığında **Ayarlar**'daki güncelleme düğmesi yeni sürümü indirir, siz de telefonun açtığı kurulum ekranında onaylarsınız.
 
-**Ayarlar → Güncelle**, uygulama ve KMY MMD-100 cihaz yazılımı sürümlerini kontrol eder. Uygulama güncellemesi sırasında kurulum başlatılır; uygulamanın kapanıp güncel sürümle yeniden açılması normaldir.
+### 19. Güncellemeler
 
-* Uygulama güncellemesi için cihaz bağlantısı gerekmez.
-* Cihaz yazılımı güncellemesi yalnız bilgisayardan, fiziksel **USB kablosu** bağlıyken yapılır. Wi-Fi veya mobil uygulama üzerinden yapılamaz.
-* Güncelleme denetimi için internet bağlantısı gerekir. Bağlantı yoksa uygulama bilgi verir ve mevcut kurulum korunur.
+**Ayarlar** içindeki güncelleme bölümü, uygulamanın ve cihaz yazılımının yeni sürümü olup olmadığına bakar. Uygulama güncellenirken kapanır ve yeni sürümle yeniden açılır, bu normaldir.
 
-## Bölüm G — Referans Bilgiler
+Uygulamayı güncellemek için cihazın bağlı olması gerekmez. Cihazın yazılımı ise yalnızca bilgisayardan, USB kablosu takılıyken güncellenir; Wi-Fi üzerinden ya da telefondan güncellenemez.
 
-### 20. Teknik sınırlar ve parametreler
+Güncellemeleri denetlemek için internet bağlantısı gerekir. İnternet yoksa uygulama sizi uyarır ve güncelleme yapılamaz.
 
-| Parametre | Değer |
+## Bölüm G: Teknik bilgiler ve sorun giderme
+
+### 20. Teknik özellikler
+
+| Özellik | Değer |
 | :--- | :--- |
-| **Test gerilimi** | $\pm 15\text{ V}$ tepe (peak) |
-| **Test frekansı** | $1\text{ Hz} - 1000\text{ Hz}$ |
-| **Osiloskop / voltmetre giriş sınırı** | En çok $50\text{ V}$ |
-| **Osiloskop örnekleme hızı** | $857\text{ kS/s}$'ye kadar (iki probda kanal başına $428\text{ kS/s}$), zaman tabanına göre otomatik |
-| **Osiloskop zaman tabanı** | 10 µs/div – 2 s/div |
-| **Osiloskop kayıt derinliği** | Son $20\text{ saniye}$, kesintisiz (10 ms/div ve daha yavaş); kısa zaman tabanlarında son yakalanan blok |
-| **Besleme** | USB portundan |
+| Test gerilimi | En fazla ±15 V (tepe) |
+| Test akımı | En fazla ±15 mA |
+| Test frekansı | 1 Hz – 1 kHz |
+| Prob girişleri | 2 aktif + 2 şasi |
+| Osiloskop ve multimetre kanalı | 2 |
+| Giriş gerilimi aralığı | ±50 V |
+| Osiloskop bant genişliği | 50 kHz |
+| Örnekleme hızı | Tek kanalda 857 kS/s, iki kanalda kanal başına 428 kS/s |
+| Zaman tabanı | 1 µs/div – 2 s/div |
+| Sürekli kayıt | Son 20 saniye (10 ms/div ve daha yavaş zaman tabanlarında) |
+| Bağlantı | USB-C, Wi-Fi |
+| Besleme | 12 V adaptör |
 
-**Güvenlik ve çalışma kuralları**
+#### Güvenlik
 
-* Eğri testinde kartın enerjisini kesin ve yüksek kapasiteli kondansatörlerin boşalmasını bekleyin.
-* Test sinyali yalnız **Eğri Testi** modunda üretilir. Osiloskop ve Multimetre modlarında çıkış üreteci kapalıdır.
-* Ekrandaki **kırmızı acil durdurma (Emergency Stop)**, bağlantı açıkken test çıkış gerilimini derhâl keser.
-* Açılış hazırlığı tamamlanmadan test çıkışı açılamaz.
-* Cihaz **220 V AC şebeke gerilimi** için tasarlanmamıştır. Probları prize veya yüksek gerilim hatlarına bağlamayın.
+* Eğri testinden önce kartın enerjisini kesin ve büyük kondansatörlerin boşalmasını bekleyin.
+* Test sinyali yalnızca eğri testinde verilir. Osiloskop ve multimetre modlarında cihaz sinyal vermez.
+* Osiloskop ve multimetre modlarında problara en fazla ±50 V uygulayın.
+* Çıkış düğmesinin yanındaki kırmızı, yuvarlak acil durdurma düğmesi test çıkışını hemen keser.
+* Cihaz açılış hazırlığını bitirmeden test çıkışı açılmaz. Cihaza güç verdikten yaklaşık 15 saniye sonra çıkışı açabilirsiniz.
+* Cihaz şebeke gerilimini ölçmek için yapılmamıştır. Probları prize ya da yüksek gerilim hatlarına bağlamayın.
 
-### 21. Sık karşılaşılan sorunlar ve çözümleri
+### 21. Sorun giderme
 
-* **Cihaz listede görünmüyor:** USB kablosunu ve bilgisayar portunu kontrol edin. Wi-Fi kullanımında aynı ağı doğrulayın ve gerekirse IP adresini elle girin.
-* **Bağlantı sonrası kontroller kilitli:** Açılış hazırlığının tamamlanması için 13-15 saniye bekleyin.
-* **Test çıkışı açılmıyor:** Açılış hazırlığını bekleyin. Cihazı kapatıp açın; sorun sürerse KMY Electronics destek ekibiyle iletişime geçin.
-* **Eğri yatay çizgi gösteriyor:** Prob temasını, test gerilimini ve akım kademesini kontrol edin. Gerekirse gerilimi bir kademe artırın veya daha hassas akım kademesi seçin.
-* **Senkron modda sarı uyarı:** Prob yükleri farklı veya bir prob boşta olabilir. Hassas ölçüm için tek prob moduna geçin.
-* **ÖLÇÜM YOK:** Teması kontrol edin. Yüksek empedanslı bileşenlerde **Hassas** kademesini deneyin.
-* **MEŞGUL:** Başka istemci bağlıdır. Diğer bilgisayar veya mobil cihazdaki bağlantıyı kapatın.
-* **Ölçümlerde kayma:** Cihazı kapatıp açın. Kayma veya uyarı sürerse KMY Electronics destek ekibiyle iletişime geçin.
-* **Osiloskopta bozuk dalga şekli:** Sinyale uygun bir zaman tabanı seçin ya da **OTO** düğmesine basın. Çok yavaş zaman tabanlarında hızlı değişen sinyaller ortalanır ve düzleşmiş görünür.
-* **Mobilde cihaz bulunamıyor:** Telefon ve cihazın aynı ağda olduğunu doğrulayın. AP modunda telefonun **KMY MMD-100** ağına bağlı olması gerekir.
-* **Android güncellemesi kurulmuyor (“Uygulama yüklenmedi”):** Önceki sürümü kaldırın, ardından yeni sürümü sürüm sayfasından kurun. Kaldırma, telefonda kayıtlı kart projelerini ve raporları siler.
+**Cihaz listede görünmüyor.** 12 V adaptörün takılı olduğuna bakın, USB kablosunu ve bilgisayarın USB girişini kontrol edin. Wi-Fi kullanıyorsanız bilgisayarla cihazın aynı ağda olduğundan emin olun, gerekirse IP adresini elle girin.
 
-### 22. Teknik destek ve iletişim
+**Bağlandım ama ayarlar kilitli.** Cihaz açılışta 13-15 saniye kendini hazırlar. Bu süre bitince kilit kalkar.
 
-Teknik sorular ve destek talepleri için KMY Electronics ile iletişime geçin:
+**Test çıkışı açılmıyor.** Açılış hazırlığının bitmesini bekleyin. Yine açılmazsa adaptörü çıkarıp yeniden takın. Sorun sürerse bize yazın.
 
+**"Cihaz çıkışı kendisi kapattı" uyarısı çıktı.** Bağlantı birkaç saniye kesildiğinde cihaz güvenlik için test çıkışını kapatır. Çıkışı yeniden açıp kaldığınız yerden devam edin.
+
+**"Cihazla bağlantı koptu" uyarısı çıktı.** Bağlantı daha uzun süre kesilmiş demektir. **Bağlan**'a basıp yeniden bağlanın.
+
+**Eğri düz, yatay bir çizgi.** Prob temasını, test gerilimini ve akım kademesini kontrol edin. Gerilimi bir kademe artırın ya da **Hassas** kademeye geçin.
+
+**ÖLÇÜM YOK yazıyor.** Probun gerçekten temas ettiğinden emin olun. Çok az akım çeken parçalarda **Hassas** kademeyi deneyin.
+
+**MEŞGUL yazıyor.** Cihaza başka bir bilgisayar ya da telefon bağlı. Oradaki bağlantıyı kapatın.
+
+**Ölçümler kayıyor.** Adaptörü çıkarıp yeniden takın. Kayma sürerse teknik destek için bize e-posta ile ulaşın.
+
+**Osiloskopta dalga bozuk görünüyor.** Sinyale uygun bir zaman tabanı seçin ya da **OTO**'ya basın. Çok yavaş zaman tabanlarında hızlı değişen sinyaller ortalanır ve düzleşmiş görünür.
+
+**Telefon cihazı bulamıyor.** Telefonla cihazın aynı ağda olduğundan emin olun. Cihaz kendi ağını yayınlıyorsa telefonun o ağa bağlı olması gerekir.
+
+**Android güncellemesi kurulmuyor ("Uygulama yüklenmedi").** Eski sürümü kaldırıp yeni sürümü sürüm sayfasından kurun. Kaldırınca telefondaki kart projeleri ve raporlar da silinir, önemli dosyalarınız varsa önce yedekleyin.
+
+### 22. İletişim
+
+Sorularınız ve destek talepleriniz için bize ulaşabilirsiniz:
+
+* E-posta: [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
 * [GitHub ürün sayfası](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
-
-Başvurunuzda cihaz numarasını, uygulama sürümünü ve sorunun açıklamasını paylaşın. Cihaz numarası **Ayarlar** panelindeki **Cihaz seri no** satırındadır.
+* YouTube: [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)

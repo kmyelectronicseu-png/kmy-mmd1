@@ -1,376 +1,454 @@
-# KMY MMD-100 Schaltungsanalyse- und Fehlersuchgerät — Benutzerhandbuch
+# KMY MMD-100 Benutzerhandbuch
 
-KMY MMD-100 ermöglicht die Untersuchung stromloser elektronischer Platinen durch Strom-Spannungs-Kennlinien und den Vergleich mit Referenzmessungen. Das Zweikanal-Niederfrequenz-Oszilloskop und die Spannungsmessfunktion vereinen Signaluntersuchung und Spannungsmessung in einem Gerät.
+Dieses Handbuch beschreibt die Version **1.3.0** der KMY MMD-100 App (Dezember 2026).
 
-Dieses Handbuch beschreibt die Installation unter Windows und Android, Messeinstellungen, Platinenaufzeichnung und Platinentest, Verbindungsoptionen sowie die Fehlerbehebung.
+Das KMY MMD-100 ist ein Prüfgerät für die Fehlersuche auf elektronischen Platinen. Ohne die Platine mit Spannung zu versorgen, legt es an den Punkt, den Sie mit der Sonde berühren, ein kleines Testsignal an und zeichnet die Strom-Spannungs-Kennlinie dieses Punktes. Sie können die Kurven einer intakten Platine speichern und mit einer defekten Platine vergleichen oder mit zwei Sonden zwei Platinen gleichzeitig messen. Außerdem hat das Gerät ein Zweikanal-Oszilloskop und ein Multimeter.
 
-## Teil A — Übersicht
+## Teil A: Übersicht
 
-### 1. Einsatzbereich und Funktionen
+### 1. Wozu das Gerät dient
 
-KMY MMD-100 untersucht das elektrische Verhalten von Bauteilen und unterstützt die Suche nach auffälligen Prüfpunkten, ohne die Platine mit Betriebsspannung zu versorgen. Kennlinientest, Referenzvergleich und Spannungsmessung erfolgen in getrennten Betriebsarten.
+Sie können das Gerät für drei verschiedene Zwecke verwenden.
 
-* **Kennlinientest (V-I-Analyse):** Ein schwaches Prüfsignal erzeugt eine Strom-Spannungs-Kennlinie zur Bewertung von Widerständen, Kondensatoren, Spulen, Dioden und Z-Dioden.
-* **Platinenaufzeichnung und Platinentest:** Messwerte baugleicher Platinen werden punktweise mit gespeicherten Referenzen einer funktionsfähigen Platine verglichen. Dies unterstützt Wartung, Reparatur und Produktionskontrollen.
-* **Oszilloskop und Multimeter:** Signale und Spannungen versorgter Schaltungen lassen sich innerhalb der Eingangsgrenzen untersuchen. Der Kennlinientest setzt dagegen eine stromlose Platine voraus.
+**Beim Kennlinientest** wird an einen Punkt einer spannungslosen Platine ein Testsignal angelegt, das Sie genau einstellen, und die typische Strom-Spannungs-Kennlinie (V-I) dieses Punktes wird gezeichnet. Bauteile wie Widerstände, Kondensatoren, Spulen und Dioden ergeben jeweils eine eigene, typische Kurve. So lässt sich die Kurve eines intakten Bauteils leichter von der eines defekten unterscheiden.
+
+**Bei Platinenaufzeichnung und Platinentest** laden Sie ein Foto einer intakten Platine in die App und messen und speichern die Punkte der Platine nacheinander. Wenn Sie danach eine andere, defekte Platine testen, vergleicht die App jeden Punkt der Reihe nach mit der gespeicherten Referenzplatine und zeigt die Punkte mit abweichender Kurve auf dem Foto der Platine an. Sie können die Ergebnisse auch als Excel-Bericht erhalten und damit das defekte Bauteil oder den betroffenen Bereich der Platine gesammelt untersuchen.
+
+**Oszilloskop und Multimeter** sind dagegen für laufende, also versorgte Schaltungen gedacht: zum Beobachten von Signalen und zum Messen von Spannungen. In diesen beiden Modi gibt das Gerät kein Signal aus, es misst nur.
+
+> **Warnung:** Schalten Sie vor dem Kennlinientest die Versorgung der Platine ab und stellen Sie sicher, dass die Kondensatoren auf der Platine entladen sind. Ein Kennlinientest an einer versorgten Platine kann das KMY MMD-100 beschädigen. Legen Sie im Oszilloskop- und Multimetermodus höchstens ±50 V an die Sonden an. Höhere Spannungen beschädigen das Gerät ebenfalls. Ausführliche technische Angaben finden Sie im [Datenblatt](https://github.com/kmyelectronicseu-png/kmy-mmd1/blob/main/docs/pdf/kmy-mmd100-datasheet-tr.pdf) (auf Türkisch).
 
 ### 2. Gerät und Anschlüsse
 
 ![Geräteübersicht](images/de/device-overview.svg)
 
-Die Frontseite enthält vier 4-mm-Bananenbuchsen. Die äußeren Buchsen sind die aktiven Anschlüsse **Sonde 1** und **Sonde 2**, die inneren Buchsen sind **Masse (GND)**. Verbinden Sie einen Bauteilanschluss mit einer aktiven Sonde und den anderen mit der benachbarten GND-Buchse.
+Auf der Vorderseite befinden sich vier 4-mm-Bananenbuchsen, passend für übliche Multimeter-Messleitungen. Die beiden äußeren Buchsen sind **Sonde 1** und **Sonde 2**, die beiden mittleren Buchsen sind Masse (**GND**). Ein Anschluss der Platine oder des Bauteils, das Sie messen, muss die Signalleitung berühren, der andere die GND-Leitung. Sonst können Sie die Strom-Spannungs-Kennlinie nicht messen. Beim Platinentest und bei der Platinenaufzeichnung empfehlen wir, die GND-Sonde des Geräts fest mit GND der Platine zu verbinden und nur die Signalsonde von Messpunkt zu Messpunkt zu führen. Das erleichtert die Arbeit deutlich.
 
-Der rechte **USB-C**-Anschluss auf der Rückseite dient der Rechnerverbindung, Datenübertragung und Stromversorgung. Der linke **externe Stromanschluss** ist für eine separate Versorgung vorgesehen.
+Auf der Rückseite befinden sich der Eingang für das 12-V-Netzteil und ein USB-C-Anschluss. Der USB-C-Anschluss dient sowohl der Kommunikation als auch der Aktualisierung der Firmware des Geräts. Das Gerät wird ausschließlich über das 12-V-Netzteil versorgt. Der USB-C-Anschluss ist galvanisch getrennt.
 
-Das Gehäuse besitzt keine Taster oder LEDs. Versorgung, Verbindungsstatus und Betriebsart werden in der Computer- oder Mobilanwendung angezeigt.
+### 3. Was Sie brauchen
 
-### 3. Systemanforderungen und Vorbereitung
+Zum Betrieb des Geräts genügt das mitgelieferte 12-V-Netzteil. Für die Nutzung am Computer brauchen Sie Windows 10 oder Windows 11 (64 Bit) und ein USB-Kabel.
 
-Für den Computerbetrieb sind ein USB-Kabel und Windows 10 oder Windows 11 in der 64-Bit-Version erforderlich. Für den Mobilbetrieb benötigen Sie Android 7.0 oder höher und ein Smartphone oder Tablet mit 64-Bit-ARM-Prozessor. Die Windows-Installation erfordert keine Administratorrechte.
+Die App auf dem Computer kann sich sowohl per USB-Kabel als auch über Wi-Fi mit dem Gerät verbinden. Solange die App nicht per USB mit dem Gerät verbunden ist, schaltet sich das Wi-Fi des Geräts von selbst ein. Im Auslieferungszustand sendet das Gerät ein Netzwerk ohne Passwort mit dem Namen **KMY MMD-100**. Verbinden Sie Ihr Smartphone oder Ihren Computer mit diesem Netzwerk, dann können Sie sich in der App mit dem Gerät verbinden. Wie Sie die Wi-Fi-Einstellungen ändern, steht in Abschnitt 17.
 
-> **Trennen Sie vor dem Kennlinientest die Versorgung der Platine und entladen Sie deren Kondensatoren.** In dieser Betriebsart legt das Gerät ein eigenes Prüfsignal an. Eine versorgte Schaltung kann die Messung verfälschen und Platine oder Gerät dauerhaft beschädigen.
+Für die Nutzung mit Smartphone oder Tablet brauchen Sie Android 7.0 oder neuer und einen 64-Bit-ARM-Prozessor. Die mobile App verbindet sich nur über Wi-Fi mit dem Gerät.
 
-## Teil B — Installation und Erstverbindung
+## Teil B: Installation und erste Verbindung
 
-### 4. Software installieren
+### 4. Die App installieren
 
-#### Installation unter Windows
+#### Windows
 
-1. Öffnen Sie die [aktuelle Versionsseite](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest).
-2. Laden Sie **KMY-MMD-100-Kurulum.exe** herunter und führen Sie die Datei aus.
-3. Wählen Sie die Installationssprache. Sie gilt nur für den Installationsassistenten; die Anwendungssprache ändern Sie unter **Einstellungen**.
-4. Schließen Sie die Installation ab. Die Anwendung wird unter `%LocalAppData%\Programs\KMY MMD-100` installiert.
+1. Öffnen Sie die [Seite mit der neuesten Version](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest).
+2. Laden Sie die Datei **KMY-MMD-100-Kurulum.exe** herunter und starten Sie sie.
+3. Wählen Sie die Installationssprache. Diese Auswahl gilt nur für die Fenster der Installation. Die Sprache der App können Sie später unter **Einstellungen** ändern.
+4. Schließen Sie die Schritte ab. Die App wird im Ordner `%LocalAppData%\Programs\KMY MMD-100` installiert.
 
-Die übrigen Dateien auf der Versionsseite verwendet die automatische Aktualisierung der Anwendung; Sie müssen sie nicht herunterladen. Beim Deinstallieren bleiben Platinenprojekte und exportierte Berichte unter **Dokumente** erhalten; Einstellungen wie die Sprache werden zurückgesetzt.
+#### Android
 
-#### Installation unter Android
+1. Laden Sie von derselben Seite die Datei **KMY-MMD-100-Mobil.apk** herunter und öffnen Sie sie.
+2. Wenn das Smartphone nach einer Berechtigung fragt, erlauben Sie die Installation aus dieser Quelle und führen Sie die Installation durch.
 
-1. Laden Sie **KMY-MMD-100-Mobil.apk** von derselben Versionsseite herunter und öffnen Sie die Datei.
-2. Aktivieren Sie die Installation aus dieser Quelle, wenn Android die Berechtigung anfordert, und schließen Sie die Installation ab.
-3. Verwenden Sie Android 7.0 oder höher mit einem 64-Bit-ARM-Prozessor.
+Die mobile App verbindet sich nur über Wi-Fi mit dem Gerät. Messung, Vergleich und Platinentest funktionieren genauso wie am Computer. Die Firmware des Geräts können Sie nicht vom Smartphone aus aktualisieren. Dafür brauchen Sie einen Computer und ein USB-Kabel.
 
-Die mobile Anwendung verbindet sich ausschließlich über Wi-Fi. Mess-, Analyse- und Testfunktionen entsprechen der Desktop-Version. Firmware-Updates erfordern einen Computer und eine USB-Verbindung; sie sind vom Smartphone aus nicht möglich.
+### 5. Das Gerät zum ersten Mal verbinden
 
-### 5. Zum ersten Mal verbinden
+Schließen Sie das 12-V-Netzteil an das Gerät an. Verbinden Sie das Gerät per USB-Kabel mit dem Computer und öffnen Sie die App **KMY MMD-100**. Wählen Sie in der Liste oben den COM-Port des Geräts und klicken Sie auf **Verbinden**.
 
-Verbinden Sie das USB-Kabel und öffnen Sie **KMY MMD-100**. Wählen Sie das Gerät in der Liste am oberen Fensterrand und klicken Sie auf **Verbinden**.
+Sobald das Gerät Strom bekommt, braucht es etwa 13-15 Sekunden, um sich vorzubereiten. In dieser Zeit können Sie den Testausgang und die Moduswahl nicht verwenden. Berücksichtigen Sie diese Zeit, wenn Sie sich mit dem Gerät verbinden.
 
-Die Startvorbereitung dauert etwa **13-15 Sekunden**. Testausgang und Betriebsartwahl sind währenddessen gesperrt. Eine grüne Verbindungsanzeige signalisiert die Betriebsbereitschaft.
+Wenn direkt nach dem Einstecken des Kabels ein Verbindungsfehler erscheint, warten Sie einige Sekunden und versuchen Sie es erneut. Hilft das nicht, ziehen Sie das Netzteil ab und stecken Sie es wieder ein. Besteht das Problem weiter, schreiben Sie uns an [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com). Alle Kontaktdaten finden Sie in Abschnitt 22.
 
-Schlägt die Verbindung direkt nach dem Einstecken fehl, warten Sie einige Sekunden und versuchen Sie es erneut. Besteht das Problem weiter, schalten Sie das Gerät aus und ein und wenden Sie sich an den Support von KMY Electronics.
+### 6. Die erste Messung
 
-### 6. Erste Messung
+Nehmen Sie für den ersten Versuch einen Widerstand mit bekanntem Wert zwischen 100 Ω und 10 kΩ.
 
-Verwenden Sie für die erste Messung einen Widerstand mit bekanntem Wert **zwischen 100 Ω und 10 kΩ**.
+1. Verbinden Sie einen Anschluss des Widerstands mit **Sonde 1** und den anderen mit der benachbarten **GND**-Buchse.
+2. Stellen Sie **Spannung** auf **Niedrig** und **Strombereich** auf **Mittel**.
+3. Drücken Sie auf **Ausgang**, um den Ausgang einzuschalten.
+4. Im Diagramm sehen Sie eine schräge Linie durch die Mitte. Die Ergebniskarte darunter zeigt die Impedanz des Widerstands, der Winkel liegt nahe bei 0°.
+5. Drücken Sie erneut auf **Ausgang**, um die Messung zu beenden.
 
-1. Verbinden Sie einen Anschluss mit **Sonde 1** und den anderen mit der benachbarten **GND**-Buchse.
-2. Wählen Sie **Spannung: Niedrig** und **Strombereich: Mittel**.
-3. Klicken Sie auf **Ausgang: Aus**, um **Ausgang: An** zu aktivieren.
-4. Prüfen Sie die geneigte Gerade und den berechneten Widerstand in der Ergebniskarte unter dem Diagramm.
-5. Klicken Sie erneut auf **Ausgang** oder entfernen Sie den Widerstand, um die Messung zu beenden.
+Die typischen Kurven anderer elektronischer Bauteile finden Sie in Abschnitt 9.
 
-Weitere Kennlinien werden in der Galerie der Bauteilsignaturen beschrieben.
+## Teil C: Kennlinientest
 
-## Teil C — Kennlinientest und V-I-Analyse
-
-### 7. Wie der Kennlinientest funktioniert
+### 7. So funktioniert der Kennlinientest
 
 ![Hauptfenster](images/de/main-window.png)
 
-Links befinden sich die Messeinstellungen, in der Mitte das Diagramm und rechts **Vergleich**, Platinenaufzeichnung und Platinentest.
+Im Hauptfenster finden Sie links die Messeinstellungen, in der Mitte das Diagramm und rechts die Registerkarten **Vergleich**, **Platinenaufzeichnung** und **Platinentest**.
 
-Beim Sinustest legt das Gerät eine Wechselspannung an und misst gleichzeitig den Strom. Die Darstellung des Stroms über der Spannung ergibt die V-I-Kennlinie. Ein Widerstand erzeugt eine geneigte Gerade, ein Kondensator eine Ellipse und eine Diode einen ausgeprägten Übergang in den leitenden Bereich.
+Das Gerät legt zwischen den beiden Punkten, an denen die Sonde angeschlossen ist, eine sinusförmige Spannung an und misst gleichzeitig den Strom, der dabei fließt. Das Diagramm zeigt den Strom über der Spannung. Ein Widerstand ergibt eine schräge Linie, Kondensator und Spule eine Ellipse und eine Diode eine Linie, die an einer Stelle abknickt.
 
-Die Kennlinie beschreibt das Verhalten zwischen den beiden gemessenen Anschlüssen. Die unabhängigen Sonden können einzeln oder im Modus **Synchr.** verwendet werden.
+Die Kurve zeigt das typische Verhalten, das alle Bauteile zwischen den beiden Punkten zusammen ergeben. Sie können nur mit **Sonde 1** oder nur mit **Sonde 2** messen oder beide Sonden im Modus **Synchr.** gleichzeitig verwenden.
 
-### 8. Die wichtigsten Messeinstellungen
+### 8. Grundeinstellungen
 
-Die Ansicht **Einfach** bietet Spannung, Frequenz und Strombereich. Für Spannung und Frequenz stehen **Niedrig, Mittel-1, Mittel-2, Hoch** zur Verfügung.
+In der Ansicht **Einfach** gibt es drei Einstellungen: Spannung, Frequenz und Strombereich. Für Spannung und Frequenz gibt es jeweils vier Optionen.
 
-| Stufe | Spannung (Spitzenwert) | Frequenz |
+| Option | Spannung (Spitze) | Frequenz |
 | :--- | :---: | :---: |
 | **Niedrig** | 2,5 V | 10 Hz |
 | **Mittel-1** | 5 V | 50 Hz |
 | **Mittel-2** | 10 V | 100 Hz |
 | **Hoch** | 15 V | 1000 Hz |
 
-* **Spannung:** Bestimmt den Spitzenwert des Prüfsignals. Beginnen Sie bei unbekannten Bauteilen mit der niedrigsten Stufe. Erhöhen Sie schrittweise, wenn die erforderliche Flussspannung eines Halbleiterübergangs nicht erreicht wird.
-* **Frequenz:** Unterstützt die Bewertung reaktiver Bauteile. Die Steigung eines idealen Widerstands ist frequenzunabhängig. Ein 100-nF-Kondensator zeigt bei 10 Hz eine schmale Kurve und bei 1000 Hz eine ausgeprägtere Ellipse.
-* **Strombereich:** Bestimmt die Empfindlichkeit der Strommessung.
+Die Spannung ist der Spitzenwert des Testsignals. Bei einem unbekannten Bauteil sollten Sie mit der niedrigsten Spannung beginnen. Bauteile wie Dioden leiten erst ab einer bestimmten Spannung. Wenn Sie in der Kurve keinen Knick sehen, erhöhen Sie die Spannung um eine Stufe.
 
-| Bereich | Wofür |
+Die Frequenz verändert bei Bauteilen wie Kondensatoren und Spulen die Form der Kurve. Die Kurve eines Widerstands ändert sich mit der Frequenz dagegen nicht. Ein Kondensator mit 100 nF sieht zum Beispiel bei 10 Hz fast wie eine dünne Linie aus und wird bei 1000 Hz zu einer deutlichen Ellipse.
+
+Der Strombereich legt fest, wie empfindlich das Gerät den Strom misst.
+
+| Bereich | Wann |
 | :--- | :--- |
-| **Empfindlich** | Kondensatoren, hochohmige Widerstände und empfindliche Bauteile mit sehr kleinem Stromfluss. |
-| **Mittel** | Sicherer Einstieg bei einem unbekannten Bauteil. |
-| **Grob** | Niederohmige Widerstände, leitende Dioden und robuste Bauteile mit hohem Strom. |
+| **Empfindlich** | Verwenden Sie diesen Bereich für Kondensatoren, hochohmige Widerstände und Bauteile, die sehr wenig Strom ziehen |
+| **Mittel** | Diesen Bereich können Sie als üblichen Startbereich für Bauteile verwenden, die Sie nicht kennen |
+| **Grob** | Diesen Bereich können Sie für niederohmige Widerstände, leitende Dioden und Bauteile verwenden, die viel Strom ziehen |
 
-Bei einer abgeschnittenen Kurve oder einer entsprechenden Warnung reduzieren Sie die Testspannung oder wählen einen gröberen Strombereich. Bauteile mit geringem Strom können im Bereich **Grob** eine waagerechte Linie erzeugen; wiederholen Sie die Messung mit **Empfindlich**. Eine waagerechte Linie allein belegt keinen Defekt.
+Wenn die Spitze der Kurve abgeschnitten wird oder eine Warnung erscheint, dass das Signal an der Grenze liegt, verringern Sie die Spannung oder ändern Sie den Strombereich. Bei einem Bauteil, das wenig Strom zieht, kann der Bereich **Grob** eine flache, waagerechte Linie zeigen. Wechseln Sie dann zu **Empfindlich** und messen Sie erneut. Eine waagerechte Linie allein bedeutet nicht, dass das Bauteil defekt ist.
 
-### 9. Kurven lesen: Galerie der Bauteilsignaturen
+### 9. Ergebniskarte und Beispielkurven
 
-Die Ergebniskarte zeigt die aus der Messung abgeleitete Bauteilart, den berechneten Wert und die Erkennungssicherheit. Die folgenden 12 Beispiele unterstützen die Auswertung.
+Die Ergebniskarte unter dem Diagramm zeigt die Impedanz des gemessenen Punktes, zum Beispiel **Impedanz 1.00 kΩ ∠0°**. Die erste Zahl ist der Betrag der Impedanz, die Zahl nach dem Zeichen ∠ ist der Phasenwinkel. Der Winkel gibt Ihnen einen Hinweis auf das Bauteil: Bei einem Widerstand liegt er nahe 0°, bei einem Kondensator nahe -90° und bei einer Spule nahe +90°. Winkel dazwischen zeigen, dass ein Widerstand zusammen mit einem Kondensator oder einer Spule vorliegt.
 
-**Erwartete Drift** beschreibt die erwartete Abweichung gegenüber einem Referenzmultimeter unter den aktuellen Messbedingungen, etwa **Erwartete Drift +2,19 %…+3,01 %**. Sie hängt von Strombereich und Bauteilwert ab. Außerhalb des unterstützten Bereichs, bei einem anderen Signal als Sinus/AC, stark unterschiedlichen Sondenlasten oder fehlender Betriebsbereitschaft erscheint eine Erklärung statt eines Zahlenwerts. „Unterhalb der Referenzgrenzen“ bedeutet, dass die Abweichung kleiner als die Toleranzgrenze der Referenzmessung ist.
+Wenn zwischen den Punkten keine Verbindung besteht, steht auf der Karte **OFFEN**. Sind die Punkte miteinander kurzgeschlossen, steht dort **KURZSCHLUSS**. Bei Bauteilen wie Dioden, die erst ab einer bestimmten Spannung leiten, erscheint unter der Karte zusätzlich die Leitschwelle, zum Beispiel **Leitschwelle 0.62 V @ 1 mA**.
 
-KMY MMD-100 misst zwischen zwei Anschlüssen. Dreipolige Bauteile werden nicht eigenständig als Transistor oder MOSFET klassifiziert. Der Benutzer muss die gemessenen Anschlüsse bestimmen; das Ergebnis beschreibt nur deren elektrisches Verhalten.
+Wenn Sie das Ersatzschaltbild für das angelegte Testsignal sehen möchten, schalten Sie auf der Registerkarte **Sichtbarkeit** die Option **Ersatzschaltbild** ein, die sich noch in der BETA-Phase befindet (Abschnitt 10).
+
+Das KMY MMD-100 misst immer zwischen zwei Punkten. Bei einem Bauteil mit drei Anschlüssen wie einem Transistor oder MOSFET wissen nur Sie, welche zwei Anschlüsse Sie messen. Das Gerät kann es nicht wissen. Das Ergebnis zeigt nur die Kennlinie zwischen diesen beiden Anschlüssen. Das nötige Fachwissen, um die Messungen richtig zu deuten, liegt deshalb in Ihrer eigenen Verantwortung.
+
+Die folgenden Beispiele zeigen die Kurvenformen, die Ihnen bei gängigen elektronischen Bauteilen begegnen.
 
 #### Widerstand
-Eine geneigte Gerade durch den Mittelpunkt. Mit kleinerem Widerstand steigt die Steigung, mit größerem sinkt sie. Bei einem idealen Widerstand bleibt sie frequenzunabhängig.
 
-![Widerstandskennlinie](images/de/curve-resistor.png)
+Ein Widerstand ergibt eine schräge Linie durch die Mitte. Je kleiner der Widerstand, desto steiler die Linie, je größer, desto flacher. Eine andere Frequenz ändert die Linie nicht.
+
+![Widerstandskurve](images/de/curve-resistor.png)
 
 #### Kondensator
-Eine Ellipse, die bei steigender Frequenz breiter und bei sinkender Frequenz schmaler wird.
 
-![Kondensatorkennlinie](images/de/curve-capacitor.png)
+Ein Kondensator ergibt eine Ellipse. Mit steigender Frequenz wird die Ellipse breiter, mit sinkender Frequenz schmaler.
+
+![Kondensatorkurve](images/de/curve-capacitor.png)
 
 #### Spule
-Eine Ellipse, die bei steigender Frequenz schmaler und bei sinkender Frequenz breiter wird, im Gegensatz zum Kondensator.
 
-![Spulenkennlinie](images/de/curve-inductor.png)
+Auch eine Spule ergibt eine Ellipse. Anders als beim Kondensator wird sie aber mit steigender Frequenz schmaler und mit sinkender Frequenz breiter. Spulen mit kleinem Wert haben bei den Testfrequenzen eine sehr geringe Impedanz. Deshalb ist es normal, dass Sie bei den meisten Spulen eine steile Linie sehen, die fast wie ein Kurzschluss aussieht. Das KMY MMD-100 ist kein LCR-Messgerät. Eine unterbrochene Spule erkennen Sie sofort an der Kurve. Um den Wert einer Spule zu prüfen, brauchen Sie aber ein LCR-Messgerät.
+
+![Spulenkurve](images/de/curve-inductor.png)
 
 #### Kondensator und ESR
-Ein Serienwiderstand neigt die Kondensatorellipse. Kapazität sowie Parallel- und Serienwiderstand werden getrennt angezeigt.
 
-![Kennlinie Kondensator + ESR](images/de/curve-capacitor-esr.png)
+Der Innenwiderstand des Kondensators (ESR) kippt die Ellipse zur Seite. Auch der Winkel in der Ergebniskarte bewegt sich von -90° in Richtung 0°. Das hilft Ihnen bei der Suche nach defekten Kondensatoren. Bei ausgetrockneten oder gealterten Elektrolytkondensatoren steigt der ESR, und die Ellipse liegt flacher als bei einem intakten Kondensator. Vergleichen Sie einen verdächtigen Kondensator mit einem intakten Kondensator gleichen Werts oder mit der Referenzplatine.
+
+![Kurve Kondensator + ESR](images/de/curve-capacitor-esr.png)
 
 #### Diode
-Eine gerade Sperrregion und ein deutlicher Übergang zur Leitung. Bei Siliziumdioden liegt die Flussspannung typischerweise bei 0,6 V - 0,7 V; bei Schottky-Dioden kann sie niedriger und bei LEDs höher sein.
 
-![Diodenkennlinie](images/de/curve-diode.png)
+In Sperrrichtung sehen Sie eine gerade, waagerechte Linie, in Durchlassrichtung einen Knick, nach dem der Strom ab einer bestimmten Spannung schnell ansteigt. Bei einer Siliziumdiode liegt diese Schwelle bei etwa 0,6-0,7 V. Bei Schottky-Dioden ist sie niedriger, bei LEDs höher.
+
+![Diodenkurve](images/de/curve-diode.png)
 
 #### Z-Diode
-Zeigt Vorwärtsleitung und Durchbruch in Sperrrichtung. Bei maximal 15 V Testspannung lassen sich höhere Durchbruchspannungen nicht darstellen.
 
-![Z-Dioden-Kennlinie](images/de/curve-zener.png)
+In Durchlassrichtung leitet sie wie eine normale Diode, in Sperrrichtung knickt die Kurve bei der Z-Spannung ab. Da die Testspannung höchstens 15 V beträgt, ist der Knick in Sperrrichtung nicht zu sehen, wenn die Z-Spannung darüber liegt.
+
+![Z-Dioden-Kurve](images/de/curve-zener.png)
 
 #### TVS-Diode
-Eine unidirektionale TVS verhält sich ähnlich wie eine Z-Diode und kann als **ZENER** erscheinen. Eine bidirektionale TVS kann aufgrund ihres symmetrischen Durchbruchs als **|Z|** oder **Unbestimmt** angezeigt werden. Eine eigene TVS-Klasse ist nicht vorhanden.
 
-![Kennlinie bidirektionale TVS](images/de/curve-tvs-bidirectional.png)
+Eine unidirektionale TVS-Diode ergibt eine ähnliche Kurve wie eine Z-Diode. Bei einer bidirektionalen TVS-Diode sehen Sie eine symmetrische Kurve, die in beiden Richtungen bei derselben Spannung abknickt.
+
+![Kurve bidirektionale TVS-Diode](images/de/curve-tvs-bidirectional.png)
 
 #### MOSFET Gate-Source
-Die Gate-Isolation führt zu sehr geringem Strom. Wenige Pikofarad bei Kleinsignal-MOSFETs können unter der Messgrenze liegen und **OFFEN** ergeben. Wenige Nanofarad bei Leistungs-MOSFETs können eine schmale Kondensatorkurve erzeugen. Das Ergebnis „offen“ allein weist nicht auf einen Defekt hin.
 
-![Kennlinie MOSFET Gate-Source](images/de/curve-mosfet-gs.png)
+Beim MOSFET ist das Gate isoliert, deshalb fließt nur sehr wenig Strom. Bei kleinen MOSFETs beträgt die Gate-Kapazität nur wenige pF. Sie ist zu klein, um gemessen zu werden, und die Karte kann **OFFEN** anzeigen. Bei Leistungs-MOSFETs ergibt die Kapazität von einigen nF dagegen eine schmale Ellipse. Die Anzeige OFFEN allein bedeutet hier keinen Defekt.
+
+![Kurve MOSFET Gate-Source](images/de/curve-mosfet-gs.png)
 
 #### MOSFET Drain-Source
-Bei mit Source verbundenem oder offenem Gate kann die Body-Diode sichtbar werden. Die Anzeige lautet **DIODE**; die Flussspannung kann etwas höher als bei einer Signaldiode sein.
 
-![Kennlinie MOSFET Drain-Source](images/de/curve-mosfet-ds.png)
+Wenn das Gate offen ist oder mit Source kurzgeschlossen ist, sehen Sie zwischen Drain und Source die interne Body-Diode des MOSFETs. Ihre Schwelle kann etwas höher liegen als bei einer gewöhnlichen Signaldiode.
+
+![Kurve MOSFET Drain-Source](images/de/curve-mosfet-ds.png)
 
 #### Transistor Basis-Emitter
-Zeigt einen Diodenübergang mit Anzeige **DIODE**. Die Flussspannung liegt typischerweise bei 0,65 V - 0,70 V.
 
-![Kennlinie Transistor Basis-Emitter](images/de/curve-transistor-be.png)
+Verhält sich wie eine Diode. Die Schwelle liegt meist zwischen 0,65 und 0,70 V.
+
+![Kurve Transistor Basis-Emitter](images/de/curve-transistor-be.png)
 
 #### Transistor Basis-Kollektor
-Zeigt einen Diodenübergang. Die Flussspannung kann etwas niedriger als am Basis-Emitter-Übergang liegen; die Anzeige bleibt **DIODE**.
 
-![Kennlinie Transistor Basis-Kollektor](images/de/curve-transistor-bc.png)
+Verhält sich ebenfalls wie eine Diode. Die Schwelle kann etwas niedriger sein als an der Basis-Emitter-Strecke.
+
+![Kurve Transistor Basis-Kollektor](images/de/curve-transistor-bc.png)
 
 #### Transistor Kollektor-Emitter
-Bei offener Basis kann **OFFEN** angezeigt werden. Ohne Basisansteuerung ist dieses Ergebnis allein kein Defektnachweis.
 
-![Kennlinie Transistor Kollektor-Emitter](images/de/curve-transistor-ce.png)
+Bei offener Basis fließt zwischen Kollektor und Emitter kein Strom, und die Karte kann **OFFEN** anzeigen. Da die Basis nicht angesteuert wird, ist das normal und bedeutet keinen Defekt.
 
-Messungen in der Schaltung enthalten den gemeinsamen Einfluss paralleler Pfade. Bei unklarem Ergebnis trennen Sie einen Bauteilanschluss von der Platine und wiederholen die Messung.
+![Kurve Transistor Kollektor-Emitter](images/de/curve-transistor-ce.png)
 
-### 10. Erweiterte Messeinstellungen
+Wenn Sie auf der Platine messen, fließen auch andere Pfade, die parallel zum Bauteil liegen, in das Ergebnis ein. Wenn Sie sich beim Ergebnis nicht sicher sind, müssen Sie eventuell einen Anschluss des Bauteils von der Platine lösen und erneut messen.
 
-![Erweitertes Panel](images/de/advanced-panel.png)
+### 10. Erweiterte Einstellungen
 
-In **Erweitert** lässt sich die Spannung von 0,1 - 15 V und die Frequenz von 1 - 1000 Hz einstellen.
+![Bereich Erweitert](images/de/advanced-panel.png)
 
-* **Wellenform:** Sinus, Dreieck, Rechteck, Sägezahn oder DC. Die Kennlinienanalyse verwendet Sinus; DC legt eine konstante Spannung an.
-* **Manueller Bias:** Verschiebt die Signalmitte über oder unter null. Halten Sie eine Richtungstaste gedrückt und wählen Sie Schritte von 0.010 V, 0.100 V oder 1.000 V. **Zurücksetzen** setzt die Mitte auf null. Die Funktion ist standardmäßig aus und sollte nur für gezielte Tests aktiviert werden.
-* **Strombereich:** Für Sonde 1 und Sonde 2 getrennt einstellbar. Verwenden Sie beim Vergleich den gleichen Bereich; unterschiedliche Bereiche beeinflussen die Überlagerung.
+In der Ansicht **Erweitert** können Sie die Spannung frei zwischen 0,1 V und 15 V und die Frequenz zwischen 1 Hz und 1000 Hz einstellen. Die Möglichkeit, mit 1 Hz zu arbeiten, bieten die meisten vergleichbaren Geräte nicht.
 
-Änderungen werden beim Loslassen übertragen. **Übernehmen** sendet die Einstellungen sofort.
+Als **Wellenform** stehen Sinus, Dreieck, Rechteck, Sägezahn und DC zur Auswahl.
 
-* **Auto-Erkennung:** Wählt Spannung, Frequenz und Strombereich anhand der Bauteilerkennung. Vor einer Änderung sind mindestens drei aufeinanderfolgende gleiche Ergebnisse erforderlich.
-* **AUTO-OPTIMIERUNG:** Sucht einmalig geeignete Einstellungen und übernimmt sie bei Erfolg; andernfalls bleiben die bestehenden Werte erhalten.
-* **Sweep-Modus:** Ändert Spannung, Frequenz oder Strombereich im gewählten Intervall; die anderen beiden bleiben konstant. Frequenzabhängige Kurven unterstützen die Bewertung reaktiven, unveränderte Kurven überwiegend ohmschen Verhaltens.
+**Manueller Bias** verschiebt die Mitte des Testsignals über oder unter null. Solange Sie eine Pfeilschaltfläche gedrückt halten, ändert sich der Wert. Die Schrittweite können Sie auf 10 mV, 100 mV oder 1 V einstellen. **Zurücksetzen** setzt die Mitte wieder auf null. Diese Einstellung ist anfangs ausgeschaltet. Lassen Sie sie ausgeschaltet, wenn Sie keinen speziellen Test durchführen.
 
-Unter **Sichtbarkeit** zeigt **Referenz** eine gespeicherte Kurve zusammen mit der Live-Messung. **Ersatzschaltbild** zeichnet die aus der Messung abgeleitete einfache Schaltung. **Einfrieren** hält die Kurve fest.
+In dieser Ansicht wählen Sie den **Strombereich** für jede Sonde einzeln. Verwenden Sie beim Vergleichen an beiden Sonden denselben Bereich. Sonst passen die Kurven nicht zueinander, und der Vergleich kann falsch ausfallen.
 
-### 11. Zwei Sonden und der Synchronmodus
+Wenn **Auto-Erkennung** eingeschaltet ist, wählt die App Spannung, Frequenz und Strombereich selbst, passend zu dem Bauteil, das Sie berühren.
 
-**Sonde 1** und **Sonde 2** legen das Prüfsignal an die gewählte einzelne Sonde. **Synchr.** versorgt beide Sonden gleichzeitig aus einer gemeinsamen Quelle.
+**AUTO-OPTIMIERUNG** sucht einmal nach der passenden Einstellung für Ihren Messpunkt und stellt das Gerät auf die passenden Werte für die Messung dieses Punktes ein.
 
-Bei deutlich unterschiedlichen Lasten erscheint eine gelbe Warnung in der Statusleiste oder im mobilen Benachrichtigungsbereich. Ist eine Sonde offen, kann die andere Messung um etwa **1 %** abweichen. Die Warnung macht das Ergebnis nicht automatisch ungültig; sie weist auf die zu berücksichtigende Lastverteilung hin.
+Im Modus **Sweep** wird eine der Größen Spannung, Frequenz oder Strombereich schrittweise verändert, die beiden anderen bleiben gleich, und die Ergebnisse werden übereinander gezeichnet. Wenn sich zum Beispiel beim Sweep der Frequenz die Kurve ändert, wirkt im Bauteil ein Kondensator oder eine Spule. Ändert sie sich nicht, verhält sich das Bauteil wie ein Widerstand.
 
-Für genaue Vergleiche schließen Sie die Messung im Einzelsondenmodus **Sonde 1** oder **Sonde 2** ab.
+Auf der Registerkarte **Sichtbarkeit** gibt es drei Optionen. **Referenz** zeigt die gespeicherte Kurve zusammen mit der Live-Messung. **Ersatzschaltbild** zeichnet eine einfache Schaltung, die aus der Messung abgeleitet wird. So sehen Sie, wie sich der Punkt bei den gewählten Einstellungen als Schaltung verhält. Wenn Sie Spannung, Frequenz oder Strombereich ändern, kann sich auch dieses Schaltbild ändern. Da sich die Funktion noch in der Erprobung befindet, ist sie als **BETA** gekennzeichnet und beim ersten Start ausgeschaltet. **Einfrieren** hält die Kurve des gemessenen Punktes auf dem Bildschirm fest. Auch wenn Sie die Sonde nach dem Einfrieren von dem Punkt nehmen, bleibt die Kurve auf dem Bildschirm.
 
-## Teil D — Vergleich und Platinentest
+### 11. Messen mit zwei Sonden und Synchronmodus
 
-### 12. Vergleichsfunktionen
+Wenn nur **Sonde 1** oder nur **Sonde 2** gewählt ist, liegt das Testsignal nur an dieser Sonde an. Im Modus **Synchr.** werden beide Sonden gleichzeitig mit demselben Signal betrieben. Um zwei Bauteile live nebeneinander zu vergleichen, müssen Sie diesen Modus verwenden.
 
-![Vergleichsbereich](images/de/compare-panel.png)
+Wenn sich die Lasten an den beiden Sonden stark unterscheiden, erscheint auf dem Bildschirm eine gelbe Warnung. Auf dem Smartphone erscheint diese Warnung in der Statusleiste oben. Wenn zum Beispiel eine der Sonden frei ist, kann der Messwert der anderen Sonde um etwa 1 % abweichen. Die Warnung macht die Messung nicht ungültig, sie weist Sie nur darauf hin, aufmerksam zu sein. Für ein genaueres Ergebnis wechseln Sie in den Modus **Sonde 1** oder **Sonde 2** und messen mit nur einer Sonde.
 
-**Vergleich** bietet drei Möglichkeiten:
+## Teil D: Vergleich und Platinentest
 
-* **Aus:** Deaktiviert den Vergleich.
-* **Live ↔ Referenz:** Vergleicht die aktuelle Kurve mit einer Referenz. **Referenz erfassen** übernimmt die aktuelle Kurve; sie kann als Datei gespeichert und wieder geladen werden.
-* **Sonde 1 ↔ Sonde 2:** Vergleicht direkt ein funktionsfähiges mit einem verdächtigen Bauteil. Die gleichzeitige Messung vermindert Einflüsse zeitlicher und äußerer Veränderungen.
+### 12. Vergleich
 
-Die Ähnlichkeit wird mit dem gewählten Grenzwert verglichen. Oberhalb erscheint **ÜBEREINSTIMMUNG**, unterhalb **KEINE ÜBEREINSTIMMUNG**. Der Standardgrenzwert beträgt **90 %**. **Knickstellen-Empfindlichkeit** bietet Aus, Normal und Hoch zur genaueren Bewertung von Übergangsbereichen.
+![Bereich Vergleich](images/de/compare-panel.png)
 
-Ohne messbaren Strom erscheint **KEINE MESSUNG**. Prüfen Sie Kontakt und Strombereich. **Akustische Signal** meldet den Wechsel zwischen Übereinstimmung und Abweichung.
+Im Bereich **Vergleich** gibt es drei Optionen.
 
-Eine Abweichung kennzeichnet einen Unterschied zur Referenz. Bewerten Sie einen möglichen Defekt zusätzlich anhand der Schaltung und weiterer Messungen.
+Wenn **Aus** gewählt ist, findet kein Vergleich statt.
 
-### 13. Platine aufzeichnen und testen
+**Live ↔ Referenz** vergleicht die aktuelle Kurve mit einer Kurve, die Sie vorher gespeichert haben. Wenn Sie auf **Referenz erfassen** drücken, wird die Kurve auf dem Bildschirm zur Referenz. Sie können die Referenz in einer Datei speichern und später wieder laden.
 
-Die Platinenaufzeichnung erstellt einen Referenzprüfplan für Reparatur und Produktionskontrolle baugleicher Platinen.
+**Sonde 1 ↔ Sonde 2** vergleicht die Kurven der beiden Sonden live. Sie legen die intakte und die defekte Platine nebeneinander und halten die Sonden auf beiden Platinen an denselben Punkt. Da beide Messungen gleichzeitig erfolgen, wirken sich Unterschiede durch Zeit oder Umgebung nicht auf das Ergebnis aus.
 
-#### Platinenreferenz aufzeichnen
+Die App berechnet in Prozent, wie ähnlich sich die beiden Kurven sind, und vergleicht den Wert mit der gewählten Schwelle. Liegt die Ähnlichkeit über der Schwelle, erscheint **ÜBEREINSTIMMUNG**, liegt sie darunter, erscheint **KEINE ÜBEREINSTIMMUNG**. Die Schwelle steht anfangs auf 90 %. **Knickstellen-Empfindlichkeit** (Aus, Normal, Hoch) gewichtet Unterschiede an den Stellen stärker, an denen die Kurve abknickt. So vergleichen Sie Bauteile wie Dioden genauer.
 
-![Oberfläche der Platinenaufzeichnung](images/de/board-record-interface.png)
+Wenn kein messbarer Strom fließt, erscheint statt eines Ergebnisses **KEINE MESSUNG**. Prüfen Sie dann den Kontakt der Sonden und den Strombereich.
 
-1. **Projektordner anlegen.** Foto und Prüfpunkte werden gemeinsam gespeichert. Der kopierte Ordner kann auf einem anderen Computer geöffnet werden.
-2. **Platinenfoto hinzufügen.** Verwenden Sie eine scharfe, schattenfreie Aufnahme von oben.
-3. **Punkte festlegen.** Setzen Sie die Sonde am Prüfpunkt an, wählen Sie die entsprechende Position im Foto und vergeben Sie beispielsweise R14, C7 oder U3-1. Klicken Sie auf **Punkt speichern**.
-4. **Reihenfolge ordnen.** Ziehen Sie die Punkte in die gewünschte Prüfreihenfolge.
+Das Ergebnis KEINE ÜBEREINSTIMMUNG sagt, dass sich der Punkt von der Referenz unterscheidet. Es sagt nicht sicher, dass das Bauteil defekt ist. Berücksichtigen Sie bei Ihrer Entscheidung auch den Aufbau der Schaltung und Ihre anderen Messungen.
 
-**Mehrstufige Signatur** erfasst jeden Punkt bei 3 oder 4 Spannungs- und Frequenzstufen. Die Aufzeichnung dauert länger und umfasst mehrere Prüfbedingungen.
+### 13. Platinenaufzeichnung und Platinentest
 
-#### Aufgezeichnete Platine testen
+Die Platinenaufzeichnung beschleunigt Ihre Arbeit, wenn Sie mit vielen Platinen desselben Modells zu tun haben. Nachdem Sie die Punkte einer intakten Platine einmal gespeichert haben, können Sie jede Platine anhand dieser Aufzeichnung testen.
 
-Klicken Sie auf **Test starten** und kontaktieren Sie die Punkte nacheinander. Die Messungen werden mit der Referenz verglichen und als passend oder abweichend markiert. Abweichungen erscheinen als **rote Markierungen** im Foto.
+#### Eine intakte Platine aufzeichnen
 
-![Oberfläche des Platinentests](images/de/board-test-interface.png)
+![Platinenaufzeichnung](images/de/board-record-interface.png)
 
-Der Test kann pausiert werden; Punkte lassen sich überspringen. **Verbleibende testen** ergänzt fehlende Messungen. **Automatischer Fortschritt** wechselt nach einer Übereinstimmung zum nächsten Punkt.
+1. Wählen Sie einen Projektordner. Das Foto der Platine und die Testpunkte werden in diesem Ordner gespeichert. Sie können den Ordner auf einen anderen Computer kopieren und dort ebenfalls öffnen.
+2. Fügen Sie ein Foto der Platine hinzu. Ein scharfes Foto ohne Schatten, genau von oben aufgenommen, erleichtert die Arbeit.
+3. Halten Sie bei eingeschaltetem Ausgang die Sonde an den Punkt auf der Platine, markieren Sie diesen Punkt auf dem Foto und geben Sie ihm einen Namen wie R14, C7 oder U3-1. Drücken Sie dann auf **PUNKT SPEICHERN**.
+4. Wenn Sie die Testreihenfolge ändern möchten, ziehen Sie die Punkte an die gewünschte Stelle.
 
-Der **Excel-Bericht** enthält drei Arbeitsblätter: Einzelmessungen, Übersichtstabelle und Übereinstimmungs-/Abweichungskarte.
+Wenn **Mehrstufige Signatur** eingeschaltet ist, wird jeder Punkt bei 3 oder 4 verschiedenen Spannungen und Frequenzen gespeichert. Die Aufzeichnung dauert länger, dafür wird der Punkt beim Test auch unter verschiedenen Bedingungen verglichen.
 
-## Teil E — Oszilloskop und Multimeter
+#### Eine Platine testen
 
-### 14. Oszilloskop-Modus
+![Platinentest](images/de/board-test-interface.png)
+
+Drücken Sie auf **Test starten** und halten Sie die Sonde nacheinander an die Punkte. Jede Messung wird automatisch mit der gespeicherten Messung dieses Punktes verglichen, und der Punkt wird als bestanden oder nicht bestanden markiert. Abweichende Punkte erscheinen auf dem Foto mit einer roten Markierung. Am Ende des Tests können Sie diese Punkte erneut messen, indem Sie sie in der Liste oder auf dem Foto anklicken oder antippen.
+
+Sie können den Test anhalten oder bei Bedarf einen Punkt überspringen. **Verbleibende testen** misst die Punkte, die noch nicht gemessen wurden. Nach einem passenden Punkt geht die App von selbst zur Messung des nächsten Punktes über.
+
+Mit **Excel-Bericht exportieren** übertragen Sie die Ergebnisse in eine Excel-Datei. Der Bericht hat drei Tabellenblätter: die Ergebnisse der einzelnen Punkte, eine Übersicht und eine Karte der Platine mit bestandenen und nicht bestandenen Punkten.
+
+## Teil E: Oszilloskop und Multimeter
+
+### 14. Oszilloskop
 
 ![Oszilloskop-Modus](images/de/oscilloscope-mode.png)
 
-Im Oszilloskop-Modus ist der Prüfsignalgenerator aus; die Sonden messen externe Signale. Die Eingangsgrenze beträgt **50 V**. Kanal 1 ist **gelb**, Kanal 2 **cyan**. Beim Kennlinientest ist Sonde 1 cyan und Sonde 2 gelb.
+Im Oszilloskopmodus gibt das Gerät kein Signal aus, die Sonden messen nur Signale von außen. Die Eingänge vertragen Spannungen bis ±50 V. Kanal 1 wird in Cyan, Kanal 2 in Gelb gezeichnet. Das sind dieselben Farben wie bei Sonde 1 und Sonde 2 im Kennlinientest.
 
-Die Abtastrate wird automatisch aus der Zeitbasis gewählt und im Anzeigefeld auf dem Bildschirm angezeigt. **Bei kurzen Zeitbasen (10 µs/div – 5 ms/div)** erfasst das Gerät das Signal als schnellen Block: bis zu **857 kS/s** mit einer Sonde bzw. **428 kS/s** je Kanal mit zwei Sonden; die Triggerung erfolgt im Gerät. **Ab 10 ms/div** wechselt es in einen lückenlosen Datenstrom und mittelt mehrere Messwerte, um das Rauschen zu verringern. Bei den kürzesten Zeitbasen ist die Gleichspannungsanzeige weniger genau; verwenden Sie für genaue Gleichspannungsmessungen den **Multimeter**-Modus.
+Die Zeitbasis lässt sich zwischen 1 µs/div und 2 s/div einstellen. Die Abtastrate stellt die App passend zur Zeitbasis selbst ein und zeigt sie auf dem Bildschirm an. Bei 5 ms/div und schnelleren Zeitbasen erfasst das Gerät das Signal mit hoher Geschwindigkeit in einzelnen Abschnitten. Mit einem eingeschalteten Kanal erreicht die Rate bis zu 857 kS/s, mit zwei Kanälen bis zu 428 kS/s pro Kanal. Bei 10 ms/div und langsameren Zeitbasen läuft das Signal ohne Unterbrechung, und zur Verringerung des Rauschens wird über mehrere Abtastwerte gemittelt. Bei den schnellsten Zeitbasen wird der DC-Pegel weniger genau gelesen. Für genaue DC-Spannungsmessungen verwenden Sie den Multimetermodus.
 
-* **AUTO (automatische Einstellung):** Passt Zeitbasis, Spannungsmaßstab und Triggerpegel an das Signal an. Ohne verwertbares Signal bleiben die Einstellungen erhalten.
-* **Auto:** Aktualisiert die Anzeige auch ohne Trigger.
-* **Normal:** Aktualisiert nur bei erfüllter Triggerbedingung.
-* **Single:** Erfasst einmalig und hält die Anzeige fest.
+#### Trigger und Anzeige
 
-Grundlinie und Triggeranzeige lassen sich mit der Maus verschieben. **INSPECT** hält den Datenstrom an und ermöglicht die Prüfung der im Hintergrund kontinuierlich aufgezeichneten **letzten 20 Sekunden**.
+Die Schaltfläche **AUTO** stellt Zeitbasis, vertikalen Maßstab, Position und Triggerpegel selbst passend zum Signal ein. Findet sie kein brauchbares Signal, lässt sie den Maßstab auf einem sicheren, großen Bereich.
 
-Die untere Leiste zeigt **Vpp**, **Mittel**, **Vrms** und **Frequenz**. Die sichtbaren Werte können aus **11 Messparametern** gewählt werden. Spannungen werden in Volt mit drei Nachkommastellen dargestellt.
+Bei den Triggermodi aktualisiert **Auto** die Anzeige auch ohne Trigger. **Normal** aktualisiert die Anzeige nur, wenn ein Trigger kommt. **Einzeln** erfasst beim nächsten Trigger ein einzelnes Bild und hält dann an. Die Schaltfläche **50 %** setzt den Triggerpegel genau in die Mitte des Signals. Die Nulllinie und die Triggermarke können Sie mit der Maus verschieben.
 
-### 15. Multimeter-Modus
+**Mittelung** zeigt bei einem sich wiederholenden Signal den Mittelwert der letzten 4, 16, 64 oder 256 Erfassungen und verringert so das Rauschen. In den Mittelwert gehen nur getriggerte Erfassungen ein. Eine Anzeige wie „Mitt. 12/64“ auf dem Bildschirm zeigt, wie viele Erfassungen gesammelt wurden. Die Funktion ist anfangs ausgeschaltet.
+
+**Interpolation** legt fest, wie bei den schnellsten Zeitbasen der Bereich zwischen den Abtastwerten gezeichnet wird. **Linear** verbindet die Abtastwerte mit geraden Linien. **sin(x)/x** zeichnet weicher und näher am tatsächlichen Signal. Anfangs ist Linear gewählt.
+
+#### Weitere Werkzeuge
+
+Wenn **CH1−CH2** eingeschaltet ist, wird die Differenzspannung zwischen Kanal 1 und Kanal 2 als eigene Kurve gezeichnet.
+
+Wenn **Nachleuchten** eingeschaltet ist, bleiben die letzten Erfassungen als blasse Spuren auf dem Bildschirm. So erkennen Sie gelegentliche Störungen und Jitter leichter.
+
+Mit **Referenzkurve** können Sie die Kurve auf dem Bildschirm speichern und über dem Live-Signal anzeigen. Speichern Sie die Kurve eines Punktes auf der intakten Platine mit **Aktuelle speichern** und sehen Sie sich danach denselben Punkt auf der defekten Platine an. Die gespeicherte Kurve erscheint auf dem Bildschirm als **REF**. Mit **Anzeigen** blenden Sie sie ein und aus, mit **Referenz löschen** löschen Sie sie.
+
+Wenn **Statistik** eingeschaltet ist, steht in der Messleiste neben jedem Wert auch der kleinste und der größte Wert, der bis dahin aufgetreten ist.
+
+#### Messwerte, Aufzeichnung und Export
+
+Die Messleiste zeigt **Vpp**, **Mittel**, **Vrms** und **Frequenz**. Welche der insgesamt 11 Messwerte angezeigt werden, wählen Sie selbst. Spannungen werden in Volt mit bis zu drei Stellen nach dem Dezimalpunkt angezeigt.
+
+**ANALYSE** hält den Live-Datenstrom an. Da die App im Hintergrund ständig die letzten 20 Sekunden aufzeichnet, können Sie in dieser Aufzeichnung zurückgehen und jeden gewünschten Moment vergrößern. Das Mausrad vergrößert die Stelle, an der sich der Mauszeiger befindet. Wenn Sie eine freie Fläche ziehen, verschieben Sie die Aufzeichnung in der Zeit. Mit den Schaltflächen **Vorheriger Triggerzeitpunkt** und **Nächster Triggerzeitpunkt** springen Sie zwischen den Triggerpunkten der Aufzeichnung hin und her. Die 20-Sekunden-Aufzeichnung gibt es bei 10 ms/div und langsameren Zeitbasen. Bei schnelleren Zeitbasen können Sie den zuletzt erfassten Abschnitt untersuchen.
+
+Am Computer können Sie einige Funktionen auch über die Tastatur bedienen:
+
+| Taste | Funktion |
+| :--- | :--- |
+| Leertaste | Hält den Datenstrom an oder setzt ihn fort |
+| S | Einzelerfassung |
+| ← / → | Geht in der Aufzeichnung zurück und vor |
+| Pos1 / Ende | Springt zum Anfang und zum Ende der Aufzeichnung |
+| + / − | Vergrößert, verkleinert |
+
+Sie können ein Bild des Bildschirms als PNG-Datei und die angezeigten Daten als CSV-Datei speichern. Die Daten in der CSV-Datei können Sie mit Tabellenprogrammen oder KI-Werkzeugen auswerten.
+
+### 15. Multimeter
 
 ![Multimeter-Modus](images/de/multimeter-mode.png)
 
-Beide Sonden messen Spannung unabhängig und gleichzeitig. KMY MMD-100 bestimmt AC/DC und Messbereich automatisch. Die Anzeige erfolgt in Volt (V) mit drei Nachkommastellen, beispielsweise **0.068 V**. Der Schalter oben rechts auf jeder Sondenkarte aktiviert oder deaktiviert den Kanal.
+Die beiden Sonden messen unabhängig voneinander und gleichzeitig Spannung. Ob die Spannung AC oder DC ist und welcher Messbereich passt, wählt das Gerät selbst. Die Werte werden in Volt mit drei Dezimalstellen angezeigt, zum Beispiel **0.068 V**. Der Schalter oben rechts auf jeder Sondenkarte schaltet den jeweiligen Kanal ein oder aus.
 
-* **REL (Relativmessung):** Verwendet den Wert beim Aktivieren als null und zeigt folgende Abweichungen.
-* **MIN/MAX:** Erfasst den niedrigsten und höchsten Messwert.
-* **HOLD:** Hält den Anzeigewert fest.
+**REL** nimmt den Wert im Moment des Drückens als Null und zeigt danach nur noch die Differenz. **MIN/MAX** merkt sich den niedrigsten und den höchsten Wert während der Messung. **HOLD** hält den angezeigten Wert fest.
 
-Der Prüfausgang ist in dieser Betriebsart aus. Aktivieren Sie den benötigten Kanal. Eine nicht angeschlossene Sonde kann aufgenommene elektromagnetische Störungen anzeigen.
+Auch in diesem Modus gibt das Gerät kein Signal aus. Achten Sie darauf, dass der Kanal, den Sie messen wollen, eingeschaltet ist. Eine freie Sonde kann Störungen aus der Umgebung aufnehmen und einen Wert ungleich null anzeigen. Das ist normal.
 
-## Teil F — Einstellungen und Verbindung
+## Teil F: Einstellungen und Verbindung
 
-### 16. Systemeinstellungen
+### 16. Einstellungen
 
 ![Einstellungen](images/de/settings-device.png)
 
-Öffnen Sie **Einstellungen** über das Zahnradsymbol in der oberen Leiste. Zur Auswahl stehen Türkisch, Englisch, Deutsch, Spanisch und Französisch.
+Die **Einstellungen** öffnen Sie über das Zahnradsymbol in der oberen Leiste. Hier wählen Sie die Sprache der App: Türkisch, Englisch, Deutsch, Spanisch oder Französisch.
 
-Das Panel zeigt die Firmware-Version und Seriennummer des Geräts, die Wi-Fi-Werkzeuge sowie einen Link zu diesem Handbuch. Die Anwendungsversion finden Sie unter **Über**. **Aktualisieren** prüft Anwendungs- und Firmwareversionen. Firmware-Updates erfordern eine USB-Verbindung.
+In den Einstellungen finden Sie außerdem die Firmware-Version und die Seriennummer des Geräts, die Wi-Fi-Einrichtung und einen Link zu diesem Handbuch. Die Version der App sehen Sie im Bereich **Über**. Informationen zu Updates finden Sie in Abschnitt 19.
 
-### 17. Drahtlosbetrieb und Wi-Fi-Einrichtung
+### 17. Nutzung über Wi-Fi
 
 ![Wi-Fi-Einrichtung](images/de/wifi-setup.png)
 
-Wi-Fi bietet zwei Verbindungsarten:
+Sie können sich auf zwei Arten über Wi-Fi mit dem Gerät verbinden.
 
-1. **Stationsmodus (Station):** Das Gerät tritt einem bestehenden Netzwerk bei; Computer oder Mobilgerät verbinden sich über dasselbe Netz.
-2. **Access-Point-Modus (AP):** Das Gerät stellt ein eigenes Netz für eine direkte Verbindung bereit.
+Bei **Mit Netzwerk verbinden** verbindet sich das Gerät mit dem Wi-Fi-Netzwerk bei Ihnen zu Hause oder am Arbeitsplatz. Ist Ihr Computer oder Smartphone im selben Netzwerk, wird das Gerät dort angezeigt, und Sie können sich in der App über Wi-Fi verbinden.
 
-#### Wi-Fi in der Anwendung einrichten
+Bei **Eigenes Netzwerk senden** öffnet das Gerät ein eigenes Wi-Fi-Netzwerk, und Sie verbinden sich direkt mit diesem Netzwerk. Damit die App das Gerät findet, muss Ihr Smartphone oder Computer mit diesem Netzwerk verbunden sein. In diesem Netzwerk gibt es kein Internet. Solange Sie damit verbunden sind, kann Ihr Smartphone oder Computer über Wi-Fi nicht ins Internet.
 
-Öffnen Sie bei angeschlossenem USB **Einstellungen → Wi-Fi-Einrichtung**. Wählen Sie den Modus, geben Sie SSID und Passwort ein und übertragen Sie die Einstellungen.
+#### Einrichtung in der App
 
-#### Wi-Fi im Browser einrichten
+1. Verbinden Sie das Gerät per USB und öffnen Sie **Einstellungen → Wi-Fi-Einrichtung**.
+2. Wählen Sie die Verbindungsart und geben Sie den Namen und das Passwort des Netzwerks ein. Bei **Eigenes Netzwerk senden** muss das Passwort mindestens 8 Zeichen lang sein. Wenn Sie es leer lassen, hat das Netzwerk kein Passwort.
+3. Wenn Sie **Mit Netzwerk verbinden** gewählt haben, können Sie **IP-Adresse** auf **Automatisch** oder **Statisch** stellen. Für eine einfache Einrichtung lassen Sie **Automatisch** eingestellt. Wenn das Gerät immer unter derselben Adresse erreichbar sein soll, wählen Sie **Statisch** und geben IP-Adresse, Gateway und Subnetzmaske ein. Damit es keinen IP-Konflikt gibt, darf kein anderes Gerät in Ihrem Netzwerk diese Adresse verwenden.
+4. Drücken Sie auf **An Gerät senden** und ziehen Sie danach das USB-Kabel ab.
 
-Der standardmäßige Access Point stellt das Netz **KMY MMD-100** bereit. Verbinden Sie Smartphone oder Computer damit. Öffnet sich die Einrichtungsseite nicht automatisch, geben Sie **192.168.4.1** im Browser ein. Erweiterte Einstellungen wie eine feste IP sind nur dort verfügbar. Die Stromversorgung muss im Drahtlosbetrieb bestehen bleiben.
+Danach wartet die App, bis das Gerät dem Netzwerk beigetreten ist. Das kann bis zu 15 Sekunden dauern. Sobald das Gerät in der Wi-Fi-Liste erscheint, drücken Sie auf **Verbinden**. Die App verbindet sich dann über das Netzwerk mit dem Gerät.
 
-#### Gerät wird im Netz nicht angezeigt
+Wird das Gerät im Netzwerk nicht gefunden, zeigt die App eine Warnung. Prüfen Sie in diesem Fall, ob das Gerät eingeschaltet ist, ob das USB-Kabel abgezogen ist und ob der Computer im selben Netzwerk ist wie das Gerät.
 
-Geben Sie die IP über **Manuelle IP-Adresse** ein. Manche Router verhindern, dass sich Geräte im Netz gegenseitig finden. Die Adresse steht in der Geräteliste des Routers oder der Weboberfläche des Geräts. In Android befindet sich die manuelle Eingabe unter dem Verbindungsbildschirm.
+#### Einrichtung im Browser
 
-Das Gerät akzeptiert nur eine Verbindung gleichzeitig; **BESETZT** zeigt einen anderen verbundenen Client an. **Einstellungen zurücksetzen** stellt die standardmäßigen Funkparameter wieder her.
+Ein Gerät ohne Wi-Fi-Einstellungen oder mit zurückgesetzten Einstellungen sendet ein Netzwerk ohne Passwort mit dem Namen **KMY MMD-100**. Verbinden Sie sich bei abgezogenem USB-Kabel mit Ihrem Smartphone oder Computer mit diesem Netzwerk. Die Einrichtungsseite öffnet sich von selbst. Falls nicht, geben Sie im Browser **192.168.4.1** ein.
+
+#### Wenn das Gerät nicht in der Liste erscheint
+
+Manche Router erlauben nicht, dass sich die Geräte im Netzwerk gegenseitig sehen. Dann können Sie die IP-Adresse des Geräts von Hand eingeben. Am Computer verwenden Sie dafür das Symbol **Manuelle IP-Adresse**. Unter Android befindet sich dieses Feld unten im Verbindungsbildschirm. Die Adresse finden Sie in der Liste der verbundenen Geräte Ihres Routers. Wenn Sie eine statische IP-Adresse vergeben haben, geben Sie diese Adresse ein.
+
+Das Gerät nimmt immer nur eine Verbindung gleichzeitig an. Ist bereits ein anderer Computer oder ein anderes Smartphone verbunden, erscheint das Gerät in der Liste als **BESETZT**.
+
+**Einstellungen zurücksetzen** löscht die gespeicherten Wi-Fi-Einstellungen des Geräts. Das Gerät sendet danach wieder das Netzwerk **KMY MMD-100**.
 
 ### 18. Nutzung auf Smartphone und Tablet
 
-Die Android-Anwendung bietet die Mess-, Analyse- und Testfunktionen der Windows-Version in einer mobilen Oberfläche.
+Die Android-App bietet alle Funktionen für Messung, Vergleich und Platinentest, die es auch am Computer gibt.
 
-* **Statusleiste oben:** Durch Antippen oder Ziehen nach unten öffnen. Zeigt Verbindungsqualität, Warnungen und Sperrgründe. Enthält **Werkzeuge**, **Einstellungen** und **Verbinden/Trennen** und öffnet sich bei kritischen Warnungen automatisch.
-* **Bedienleiste unten:** Durch Antippen oder Ziehen nach oben öffnen; bleibt auf der gewählten Höhe. Enthält Messeinstellungen, Kennlinientest, Oszilloskop, Multimeter sowie Schnellzugriffe für Spannung, Frequenz und Strombereich.
+Die Statusleiste oben auf dem Bildschirm öffnet sich, wenn Sie sie antippen oder nach unten ziehen. Hier sehen Sie den Verbindungsstatus, Warnungen und, falls eine Einstellung gesperrt ist, den Grund dafür. Hier finden Sie auch die Schnellzugriffe **Werkzeuge**, **Einstellungen** und **Verbinden / Trennen**. Bei einer wichtigen Warnung öffnet sich die Leiste von selbst.
+
+Die Bedienleiste unten öffnet sich, wenn Sie sie antippen oder nach oben ziehen, und bleibt auf der Höhe, auf der Sie sie loslassen. In dieser Leiste finden Sie die Messeinstellungen, die Auswahl zwischen Kennlinientest, Oszilloskop und Multimeter sowie Schnellzugriffe für Spannung, Frequenz und Strombereich.
 
 ![Mobile Oberfläche](images/de/mobile-interface.png)
 
-Vergleich, Platinenaufzeichnung und Platinentest befinden sich unter **Werkzeuge**, allgemeine Optionen unter **Einstellungen**. Der Verbindungsbereich enthält **Gerätesuche**, direkte Verbindung zum Gerätenetz und manuelle IP-Eingabe.
+**Vergleich**, **Platinenaufzeichnung** und **Platinentest** finden Sie im Menü **Werkzeuge**. Die allgemeinen Einstellungen finden Sie unter **Einstellungen**. Im Verbindungsbereich können Sie das Netzwerk durchsuchen, sich mit dem eigenen Netzwerk des Geräts verbinden oder die IP-Adresse von Hand eingeben.
 
-Mobile Firmware-Updates sind nicht möglich. **Aktualisieren** lädt die neue Version der Anwendung herunter und öffnet den Android-Installationsdialog.
+Auf dem Smartphone liegen Platinenprojekte, Excel-Berichte und Oszilloskop-Aufzeichnungen im eigenen Ordner der App (`Android/data/com.kmy.mmd100/files`). Das Foto der Platine wählen Sie aus der Galerie. Wenn ein Excel-Bericht oder eine Oszilloskop-Aufzeichnung erstellt wurde, erscheint unten auf dem Bildschirm eine Meldung. Mit der Schaltfläche **Teilen** in dieser Meldung können Sie die Datei per E-Mail, mit einer Messenger-App oder an Drive senden. Sie erreichen diese Dateien auch, wenn Sie das Smartphone per USB-Kabel mit einem Computer verbinden.
 
-### 19. Software-Updates
+Die Firmware des Geräts lässt sich nicht vom Smartphone aus aktualisieren, die mobile App selbst aber schon. Wenn eine neue Version erscheint, lädt die Update-Schaltfläche in den **Einstellungen** die neue Version herunter, und Sie bestätigen die Installation in dem Fenster, das das Smartphone öffnet.
 
-**Einstellungen → Aktualisieren** prüft Anwendungs- und Firmwareversionen für KMY MMD-100. Beim Anwendungsupdate startet die Installation; das Schließen und erneute Öffnen mit der neuen Version ist vorgesehen.
+### 19. Updates
 
-* Anwendungsupdates erfordern keine Geräteverbindung.
-* Firmware-Updates benötigen einen Computer und ein angeschlossenes **USB-Kabel**. Sie sind über Wi-Fi oder die mobile Anwendung nicht möglich.
-* Die Update-Prüfung benötigt Internetzugang. Fehlt dieser, informiert die Anwendung und erhält die bestehende Installation.
+Der Update-Bereich in den **Einstellungen** prüft, ob es neue Versionen der App und der Firmware des Geräts gibt. Während der Aktualisierung schließt sich die App und öffnet sich mit der neuen Version wieder. Das ist normal.
 
-## Teil G — Referenzinformationen
+Für ein Update der App muss das Gerät nicht verbunden sein. Die Firmware des Geräts wird dagegen nur am Computer und mit angeschlossenem USB-Kabel aktualisiert. Über Wi-Fi oder vom Smartphone aus ist das nicht möglich.
 
-### 20. Technische Grenzen und Parameter
+Für die Suche nach Updates ist eine Internetverbindung nötig. Ohne Internet zeigt die App eine Warnung, und es kann kein Update durchgeführt werden.
 
-| Parameter | Wert |
+## Teil G: Technische Daten und Fehlerbehebung
+
+### 20. Technische Daten
+
+| Merkmal | Wert |
 | :--- | :--- |
-| **Testspannung** | $\pm 15\text{ V}$ Spitze (Peak) |
-| **Testfrequenz** | $1\text{ Hz} - 1000\text{ Hz}$ |
-| **Eingangsgrenze Oszilloskop / Voltmeter** | höchstens $50\text{ V}$ |
-| **Abtastrate Oszilloskop** | bis $857\text{ kS/s}$ ($428\text{ kS/s}$ je Kanal mit zwei Sonden), automatisch aus der Zeitbasis |
-| **Zeitbasis Oszilloskop** | 10 µs/div – 2 s/div |
-| **Aufzeichnungstiefe Oszilloskop** | letzte $20\text{ Sekunden}$, lückenlos (ab 10 ms/div); bei kurzen Zeitbasen der zuletzt erfasste Block |
-| **Versorgung** | über den USB-Anschluss |
+| Testspannung | Höchstens ±15 V (Spitze) |
+| Teststrom | Höchstens ±15 mA |
+| Testfrequenz | 1 Hz – 1 kHz |
+| Sondeneingänge | 2 aktive + 2 Masse |
+| Kanäle für Oszilloskop und Multimeter | 2 |
+| Eingangsspannungsbereich | ±50 V |
+| Bandbreite des Oszilloskops | 50 kHz |
+| Abtastrate | 857 kS/s mit einem Kanal, 428 kS/s pro Kanal mit zwei Kanälen |
+| Zeitbasis | 1 µs/div – 2 s/div |
+| Fortlaufende Aufzeichnung | Letzte 20 Sekunden (bei 10 ms/div und langsameren Zeitbasen) |
+| Verbindung | USB-C, Wi-Fi |
+| Versorgung | 12-V-Netzteil |
 
-**Regeln für Sicherheit und Betrieb**
+#### Sicherheit
 
-* Trennen Sie vor dem Kennlinientest die Platinenversorgung und entladen Sie Kondensatoren hoher Kapazität.
-* Prüfsignale werden nur im **Kennlinientest** erzeugt. In Oszilloskop- und Multimeter-Modus ist der Generator aus.
-* Die rote Schaltfläche **NOT-AUS** unterbricht bei aktiver Verbindung sofort die Testausgangsspannung.
-* Der Testausgang bleibt bis zum Ende der Startvorbereitung gesperrt.
-* Das Gerät ist nicht für **220 V AC Netzspannung** ausgelegt. Verbinden Sie die Sonden nicht mit Steckdosen oder Hochspannungsleitungen.
+* Schalten Sie vor dem Kennlinientest die Versorgung der Platine ab und warten Sie, bis große Kondensatoren entladen sind.
+* Ein Testsignal wird nur im Kennlinientest ausgegeben. Im Oszilloskop- und Multimetermodus gibt das Gerät kein Signal aus.
+* Legen Sie im Oszilloskop- und Multimetermodus höchstens ±50 V an die Sonden an.
+* Die runde rote Not-Aus-Schaltfläche neben der Ausgangsschaltfläche schaltet den Testausgang sofort ab.
+* Der Testausgang lässt sich erst einschalten, wenn das Gerät seine Startvorbereitung abgeschlossen hat. Etwa 15 Sekunden, nachdem das Gerät Strom bekommen hat, können Sie den Ausgang einschalten.
+* Das Gerät ist nicht für die Messung von Netzspannung gebaut. Verbinden Sie die Sonden nicht mit Steckdosen oder Hochspannungsleitungen.
 
-### 21. Häufige Probleme und ihre Lösungen
+### 21. Fehlerbehebung
 
-* **Gerät nicht gelistet:** Prüfen Sie USB-Kabel und Computeranschluss. Bei Wi-Fi das gleiche Netz bestätigen und nötigenfalls die IP manuell eingeben.
-* **Bedienelemente nach Verbindung gesperrt:** Warten Sie 13-15 Sekunden auf die Startvorbereitung.
-* **Testausgang gesperrt:** Warten Sie die Startvorbereitung ab und schalten Sie aus und ein. Bleibt das Problem bestehen, kontaktieren Sie KMY Electronics.
-* **Waagerechte Kurve:** Prüfen Sie Kontakt, Testspannung und Strombereich. Erhöhen Sie gegebenenfalls die Spannung um eine Stufe oder wählen Sie einen empfindlicheren Bereich.
-* **Gelbe Warnung im Synchronmodus:** Lasten unterscheiden sich oder eine Sonde ist offen. Verwenden Sie den Einzelsondenmodus für genaue Messungen.
-* **KEINE MESSUNG:** Prüfen Sie den Kontakt. Verwenden Sie bei hochohmigen Bauteilen **Empfindlich**.
-* **BESETZT:** Ein anderer Client ist verbunden. Beenden Sie dessen Verbindung.
-* **Messwertverschiebung:** Schalten Sie aus und ein. Bei anhaltender Abweichung oder Warnung wenden Sie sich an KMY Electronics.
-* **Verzerrte Oszilloskopkurve:** Wählen Sie eine zum Signal passende Zeitbasis oder drücken Sie **AUTO**. Bei sehr langsamen Zeitbasen werden schnell veränderliche Signale gemittelt und erscheinen abgeflacht.
-* **Gerät auf Mobilgerät nicht gefunden:** Prüfen Sie das gemeinsame Netz. Im AP-Modus muss das Smartphone mit **KMY MMD-100** verbunden sein.
-* **Android-Update lässt sich nicht installieren („App nicht installiert“):** Deinstallieren Sie die vorherige Version und installieren Sie dann die neue Version von der Versionsseite. Beim Deinstallieren werden die auf dem Smartphone gespeicherten Platinenprojekte und Berichte gelöscht.
+**Das Gerät erscheint nicht in der Liste.** Prüfen Sie, ob das 12-V-Netzteil angeschlossen ist, und kontrollieren Sie das USB-Kabel und den USB-Anschluss des Computers. Wenn Sie Wi-Fi verwenden, stellen Sie sicher, dass Computer und Gerät im selben Netzwerk sind. Geben Sie die IP-Adresse bei Bedarf von Hand ein.
 
-### 22. Technischer Support und Kontakt
+**Ich bin verbunden, aber die Einstellungen sind gesperrt.** Das Gerät bereitet sich beim Start 13-15 Sekunden lang vor. Danach wird die Sperre aufgehoben.
 
-Für technische Fragen wenden Sie sich an KMY Electronics:
+**Der Testausgang lässt sich nicht einschalten.** Warten Sie, bis die Startvorbereitung abgeschlossen ist. Lässt er sich dann immer noch nicht einschalten, ziehen Sie das Netzteil ab und stecken Sie es wieder ein. Besteht das Problem weiter, schreiben Sie uns.
 
+**Die Warnung „Das Gerät hat den Ausgang selbst abgeschaltet“ erscheint.** Wenn die Verbindung einige Sekunden unterbrochen ist, schaltet das Gerät zur Sicherheit den Testausgang ab. Schalten Sie den Ausgang wieder ein und machen Sie dort weiter, wo Sie aufgehört haben.
+
+**Die Warnung „Die Verbindung zum Gerät wurde unterbrochen“ erscheint.** Das bedeutet, dass die Verbindung länger unterbrochen war. Drücken Sie auf **Verbinden**, um sich erneut zu verbinden.
+
+**Die Kurve ist eine flache, waagerechte Linie.** Prüfen Sie den Kontakt der Sonde, die Testspannung und den Strombereich. Erhöhen Sie die Spannung um eine Stufe oder wechseln Sie in den Bereich **Empfindlich**.
+
+**Es wird KEINE MESSUNG angezeigt.** Stellen Sie sicher, dass die Sonde wirklich Kontakt hat. Versuchen Sie bei Bauteilen, die sehr wenig Strom ziehen, den Bereich **Empfindlich**.
+
+**Es wird BESETZT angezeigt.** Ein anderer Computer oder ein anderes Smartphone ist mit dem Gerät verbunden. Beenden Sie die Verbindung dort.
+
+**Die Messwerte driften.** Ziehen Sie das Netzteil ab und stecken Sie es wieder ein. Wenn die Messwerte weiter driften, schreiben Sie uns für technische Hilfe eine E-Mail.
+
+**Die Kurve im Oszilloskop sieht verzerrt aus.** Wählen Sie eine passende Zeitbasis für das Signal oder drücken Sie auf **AUTO**. Bei sehr langsamen Zeitbasen werden schnell wechselnde Signale gemittelt und wirken abgeflacht.
+
+**Das Smartphone findet das Gerät nicht.** Stellen Sie sicher, dass Smartphone und Gerät im selben Netzwerk sind. Wenn das Gerät sein eigenes Netzwerk sendet, muss das Smartphone mit diesem Netzwerk verbunden sein.
+
+**Das Android-Update lässt sich nicht installieren („App nicht installiert“).** Deinstallieren Sie die alte Version und installieren Sie die neue Version von der Versionsseite. Beim Deinstallieren werden auch die Platinenprojekte und Berichte auf dem Smartphone gelöscht. Wenn Sie wichtige Dateien haben, sichern Sie diese vorher.
+
+### 22. Kontakt
+
+Bei Fragen und für Unterstützung erreichen Sie uns hier:
+
+* E-Mail: [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
 * [GitHub-Produktseite](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
-
-Nennen Sie Seriennummer, Anwendungsversion und Problembeschreibung. Die Seriennummer steht in den **Einstellungen** in der Zeile **Geräte-Seriennummer**.
+* YouTube: [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)

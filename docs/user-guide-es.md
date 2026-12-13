@@ -1,376 +1,454 @@
-# KMY MMD-100 Analizador de Circuitos y Detector de Averías — Manual de Usuario
+# Guía de usuario de KMY MMD-100
 
-KMY MMD-100 permite examinar placas electrónicas sin alimentación mediante el análisis de curvas de corriente y tensión y la comparación con mediciones de referencia. El osciloscopio de baja frecuencia de dos canales y la función de medición de tensión reúnen el análisis de señales y las mediciones de tensión en un mismo equipo.
+Esta guía describe la versión **1.3.0** de la aplicación KMY MMD-100 (diciembre de 2026).
 
-Esta guía describe la instalación en Windows y Android, los ajustes de medición, el registro y la prueba de placas, las opciones de conexión y la resolución de problemas.
+KMY MMD-100 es un equipo de prueba para localizar averías en placas electrónicas. Sin alimentar la placa, aplica una pequeña señal de prueba al punto que usted toca con la sonda y dibuja la curva corriente-tensión de ese punto. Puede guardar las curvas de una placa en buen estado y compararlas con las de una placa averiada, o medir dos placas a la vez con dos sondas. El equipo incluye además un osciloscopio de dos canales y un multímetro.
 
-## Parte A — Descripción general
+## Parte A: Introducción
 
-### 1. Finalidad y funciones
+### 1. Para qué sirve el equipo
 
-KMY MMD-100 examina el comportamiento eléctrico de los componentes y ayuda a localizar puntos sospechosos sin aplicar alimentación a la placa. La prueba de curva, la comparación con referencias y la medición de tensión utilizan modos de funcionamiento distintos.
+Puede usar el equipo para tres fines distintos.
 
-* **Prueba de curva (análisis V-I):** Aplica una señal de prueba de bajo nivel para representar la corriente frente a la tensión y evaluar resistencias, condensadores, bobinas, diodos y zéner.
-* **Registro y prueba de placas:** Compara cada punto de placas del mismo modelo con las referencias guardadas de una placa en buen estado. Puede utilizarse en mantenimiento, reparación y controles de producción.
-* **Osciloscopio y multímetro:** Permiten examinar señales y medir tensión en circuitos alimentados dentro de los límites de entrada. La prueba de curva requiere una placa sin alimentación.
+**En la prueba de curva**, el equipo aplica una señal de prueba, que usted ajusta con precisión, a un punto de una placa sin alimentación y dibuja la curva característica corriente-tensión (V-I) de ese punto. Cada componente, como una resistencia, un condensador, una bobina o un diodo, da una curva propia. Así resulta más fácil distinguir la curva de un componente en buen estado de la de uno averiado.
 
-### 2. Equipo y conexiones
+**Con el registro de tarjeta y la prueba de tarjeta**, usted carga en la aplicación la foto de una placa en buen estado y mide y guarda sus puntos uno tras otro. Al probar otra placa averiada, la aplicación compara cada punto, en orden, con la placa de referencia guardada y señala sobre la foto de la placa los puntos cuya curva no coincide. También puede obtener los resultados como un informe de Excel y revisar con él, de forma conjunta, el componente o la zona averiada de la placa.
+
+**El osciloscopio y el multímetro**, por su parte, sirven para observar señales y medir tensiones en circuitos en funcionamiento, es decir, alimentados. En estos dos modos el equipo no aplica ninguna señal: solo mide.
+
+> **Advertencia:** Antes de empezar una prueba de curva, desconecte la alimentación de la placa y asegúrese de que sus condensadores se han descargado. Hacer una prueba de curva en una placa alimentada puede dañar el KMY MMD-100. En los modos osciloscopio y multímetro, no aplique más de ±50 V a las sondas. Las tensiones por encima de este límite también dañan el equipo. Para más información técnica, consulte la [hoja de datos](https://github.com/kmyelectronicseu-png/kmy-mmd1/blob/main/docs/pdf/kmy-mmd100-datasheet-tr.pdf) (en turco).
+
+### 2. El equipo y sus conexiones
 
 ![Vista general del equipo](images/es/device-overview.svg)
 
-El panel frontal dispone de cuatro bornes de 4 mm. Los exteriores son las conexiones activas **Sonda 1** y **Sonda 2**; los interiores corresponden a **masa (GND)**. Conecte un terminal del componente a una sonda activa y el otro al borne GND contiguo.
+El panel frontal tiene cuatro bornes banana de 4 mm, compatibles con las puntas de prueba estándar de multímetro. Los dos bornes exteriores son **Sonda 1** y **Sonda 2**, y los dos centrales son masa (**GND**). Conecte un extremo de la placa o del componente que va a medir a la línea de señal y el otro a la línea GND; de lo contrario, no podrá medir la característica corriente-tensión. Al hacer una prueba de tarjeta o un registro de tarjeta, le recomendamos conectar de forma fija la sonda GND del equipo a la GND de la placa y desplazar la sonda de señal por los puntos de medición. Esto le facilita bastante el trabajo.
 
-El puerto **USB-C** trasero derecho proporciona conexión con el ordenador, transferencia de datos y alimentación. La **entrada de alimentación externa** de la izquierda está reservada para una alimentación independiente.
+En el panel trasero están la entrada del adaptador de 12 V y el puerto USB-C. El puerto USB-C sirve tanto para la comunicación como para actualizar el software del equipo. El equipo se alimenta solo desde el adaptador de 12 V. El lado USB-C cuenta con aislamiento galvánico.
 
-La carcasa no contiene botones ni LED. Consulte la alimentación, el estado de conexión y el modo de funcionamiento en la aplicación de ordenador o móvil.
+### 3. Qué necesita
 
-### 3. Requisitos del sistema y preparación
+Para que el equipo funcione basta con el adaptador de 12 V que enviamos con él. Si lo va a usar con un ordenador, necesita Windows 10 o Windows 11 de 64 bits y un cable USB.
 
-El uso con ordenador requiere un cable USB y Windows 10 o Windows 11 de 64 bits. El uso móvil requiere Android 7.0 o posterior y un teléfono o tableta con procesador ARM de 64 bits. La instalación en Windows no necesita permisos de administrador.
+La aplicación de ordenador puede conectarse al equipo tanto por cable USB como por Wi-Fi. Cuando la aplicación no está conectada al equipo por USB, el Wi-Fi del equipo se activa solo. Tal como sale de la caja, el equipo emite una red sin contraseña llamada **KMY MMD-100**. Puede conectar su teléfono u ordenador a esa red y conectarse al equipo desde la aplicación. Para cambiar los ajustes de Wi-Fi, consulte la sección 17.
 
-> **Desconecte la alimentación de la placa y descargue sus condensadores antes de realizar la prueba de curva.** El equipo aplica su propia señal de prueba en este modo. Un circuito alimentado puede alterar las medidas y dañar permanentemente la placa o el equipo.
+Si lo va a usar con un teléfono o una tableta, necesita Android 7.0 o posterior y un procesador ARM de 64 bits. La aplicación móvil se conecta al equipo solo por Wi-Fi.
 
-## Parte B — Instalación y primera conexión
+## Parte B: Instalación y primera conexión
 
-### 4. Instalación del software
+### 4. Instalar la aplicación
 
-#### Instalación en Windows
+#### Windows
 
-1. Abra la [página de la versión más reciente](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest).
-2. Descargue y ejecute **KMY-MMD-100-Kurulum.exe**.
-3. Seleccione el idioma de instalación. Solo afecta al asistente; el idioma de la aplicación se cambia en **Ajustes**.
-4. Complete los pasos. La aplicación se instala en `%LocalAppData%\Programs\KMY MMD-100`.
+1. Abra la [página de la última versión](https://github.com/kmyelectronicseu-png/kmy-mmd1/releases/latest).
+2. Descargue y ejecute el archivo **KMY-MMD-100-Kurulum.exe**.
+3. Elija el idioma de instalación. Esta elección solo afecta a las pantallas de instalación; el idioma de la aplicación puede cambiarlo después en **Ajustes**.
+4. Complete los pasos. La aplicación se instala en la carpeta `%LocalAppData%\Programs\KMY MMD-100`.
 
-Los demás archivos de la página de versiones los utiliza la actualización automática de la aplicación; no es necesario descargarlos. La desinstalación conserva los proyectos de placas y los informes exportados en **Documentos**; restablece preferencias como el idioma.
+#### Android
 
-#### Instalación en Android
+1. Descargue y abra el archivo **KMY-MMD-100-Mobil.apk** desde la misma página.
+2. Si el teléfono pide permiso, active la opción «Permitir desde esta fuente» y complete la instalación.
 
-1. Descargue y abra **KMY-MMD-100-Mobil.apk** desde la misma página.
-2. Active el permiso de instalación desde esa fuente cuando Android lo solicite y complete la instalación.
-3. Utilice Android 7.0 o posterior con un procesador ARM de 64 bits.
-
-La aplicación móvil se conecta exclusivamente mediante Wi-Fi. Las funciones de medición, análisis y prueba equivalen a las de escritorio. Las actualizaciones del firmware requieren ordenador y USB; no pueden realizarse desde el teléfono.
+La aplicación móvil se conecta al equipo solo por Wi-Fi. Las funciones de medición, comparación y prueba de tarjeta son las mismas que en el ordenador. No puede actualizar el software del equipo desde el teléfono; para ello necesita un ordenador y un cable USB.
 
 ### 5. Primera conexión con el equipo
 
-Conecte el cable USB y abra **KMY MMD-100**. Seleccione el equipo en la lista superior y pulse **Conectar**.
+Conecte el adaptador de 12 V al equipo. Conecte el equipo al ordenador con el cable USB y abra la aplicación **KMY MMD-100**. Elija el puerto COM del equipo en la lista superior y pulse **Conectar**.
 
-La preparación inicial dura aproximadamente **13-15 segundos**. Durante este periodo, la salida de prueba y la selección de modo permanecen bloqueadas. El indicador de conexión verde señala que el equipo está listo.
+Después de recibir alimentación, el equipo tarda unos 13-15 segundos en prepararse. Durante ese tiempo no se pueden usar la salida de prueba ni la selección de modo. Tenga en cuenta este tiempo al conectarse al equipo.
 
-Si la conexión falla inmediatamente después de conectar el cable, espere unos segundos y vuelva a intentarlo. Si persiste, apague y encienda el equipo y contacte con el soporte de KMY Electronics.
+Si aparece un error de conexión justo después de enchufar el cable, espere unos segundos y vuelva a intentarlo. Si no se soluciona, desenchufe el adaptador y vuelva a enchufarlo. Si el problema continúa, escríbanos a [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com). Todos nuestros datos de contacto están en la sección 22.
 
 ### 6. Primera medición
 
-Utilice una resistencia de valor conocido **entre 100 Ω y 10 kΩ** para la primera medición.
+Para la primera prueba, tome una resistencia de valor conocido, entre 100 Ω y 10 kΩ.
 
-1. Conecte un terminal a **Sonda 1** y el otro al **GND** contiguo.
-2. Seleccione **Voltaje: Bajo** y **Rango de Corriente: Medio**.
-3. Pulse **Salida: Apagado** para pasar a **Salida: Encendido**.
-4. Examine la recta inclinada y el valor calculado de resistencia en la ficha bajo el gráfico.
-5. Pulse **Salida** de nuevo o retire la resistencia para terminar.
+1. Conecte un extremo de la resistencia a **Sonda 1** y el otro al borne **GND** de al lado.
+2. Ponga **Voltaje** en **Bajo** y **Rango de Corriente** en **Medio**.
+3. Pulse el botón **Salida** para activar la salida.
+4. En el gráfico verá una línea inclinada que pasa por el centro. En la ficha de resultados, debajo del gráfico, aparece la impedancia de la resistencia, con un ángulo cercano a 0°.
+5. Para terminar la medición, pulse de nuevo **Salida**.
 
-La galería de firmas describe las curvas de otros componentes.
+Las curvas características de otros componentes electrónicos están en la sección 9.
 
-## Parte C — Prueba de curva y análisis V-I
+## Parte C: Prueba de curva
 
 ### 7. Cómo funciona la prueba de curva
 
 ![Ventana principal](images/es/main-window.png)
 
-Los ajustes están a la izquierda, el gráfico en el centro y **Comparación**, Registro de Tarjeta y Prueba de Tarjeta a la derecha.
+A la izquierda de la ventana principal están los ajustes de medición; en el centro, el gráfico; y a la derecha, las pestañas **Comparación**, **Registro de Tarjeta** y **Prueba de Tarjeta**.
 
-En una prueba senoidal, el equipo aplica tensión alterna y mide simultáneamente la corriente. Al representar corriente frente a tensión obtiene la curva V-I. Una resistencia produce una recta inclinada, un condensador una elipse y un diodo una transición definida hacia la conducción.
+El equipo aplica una tensión senoidal entre los dos extremos a los que está conectada la sonda y, al mismo tiempo, mide la corriente que circula. El gráfico representa la corriente frente a la tensión. Una resistencia forma una línea inclinada; un condensador y una bobina, una elipse; y un diodo, una línea que se quiebra en un punto.
 
-La curva representa el comportamiento entre los dos terminales medidos. Las sondas independientes pueden utilizarse individualmente o en modo **Sincro**.
+La curva muestra el comportamiento característico que forman juntos todos los componentes que haya entre los dos extremos. Puede medir solo con **Sonda 1** o solo con **Sonda 2**, o usar las dos sondas a la vez en modo **Sincro**.
 
-### 8. Ajustes básicos de medición
+### 8. Ajustes básicos
 
-La vista **Simple** ofrece tensión, frecuencia y rango de corriente. Para tensión y frecuencia están disponibles **Bajo, Medio-1, Medio-2, Alto**.
+La vista **Simple** tiene tres ajustes: tensión, frecuencia y rango de corriente. Para la tensión y la frecuencia hay cuatro opciones.
 
-| Nivel | Tensión (valor de pico) | Frecuencia |
+| Opción | Tensión (pico) | Frecuencia |
 | :--- | :---: | :---: |
 | **Bajo** | 2,5 V | 10 Hz |
 | **Medio-1** | 5 V | 50 Hz |
 | **Medio-2** | 10 V | 100 Hz |
 | **Alto** | 15 V | 1000 Hz |
 
-* **Voltaje:** Determina la tensión de pico de prueba. Comience por el nivel más bajo en componentes desconocidos. Aumente gradualmente si no se alcanza el umbral de conducción de la unión semiconductora.
-* **Frecuencia:** Ayuda a evaluar el comportamiento reactivo. La pendiente de una resistencia ideal no depende de la frecuencia. Por ejemplo, un condensador de 100 nF muestra una curva estrecha a 10 Hz y una elipse más definida a 1000 Hz.
-* **Rango de Corriente:** Determina la sensibilidad de la medición de corriente.
+La tensión es el valor de pico de la señal de prueba. Con un componente que no conoce, se recomienda empezar a medir con la tensión más baja. Componentes como los diodos no conducen hasta alcanzar cierta tensión; si no ve un quiebre en la curva, suba la tensión un nivel.
 
-| Rango | Dónde se usa |
+La frecuencia cambia la forma de la curva en componentes como condensadores y bobinas. La curva de una resistencia, en cambio, no varía con la frecuencia. Por ejemplo, un condensador de 100 nF se ve casi como una línea fina a 10 Hz y se convierte en una elipse clara a 1000 Hz.
+
+El rango de corriente determina con qué sensibilidad mide el equipo la corriente.
+
+| Rango | Cuándo usarlo |
 | :--- | :--- |
-| **Sensible** | Condensadores, resistencias de valor alto y componentes delicados que consumen muy poca corriente. |
-| **Medio** | Arranque seguro con una pieza desconocida. |
-| **Alto** | Resistencias de valor bajo, diodos en conducción y piezas robustas que consumen mucha corriente. |
+| **Sensible** | Úselo para medir condensadores, resistencias de valor alto y componentes que consumen muy poca corriente |
+| **Medio** | Puede usarlo como rango de partida estándar con componentes que no conoce |
+| **Alto** | Puede usarlo para probar resistencias de valor bajo, diodos en conducción y componentes que consumen mucha corriente |
 
-Si la curva aparece recortada o se muestra una advertencia, reduzca la tensión o seleccione un rango de corriente menos sensible. Los componentes de corriente muy baja pueden dar una línea horizontal en **Alto**; repita la medida en **Sensible**. Una línea horizontal no confirma por sí sola una avería.
+Si los picos de la curva aparecen cortados, o en pantalla sale un aviso de que la señal está al límite, baje la tensión o cambie el rango de corriente. Con un componente que consume poca corriente, el rango **Alto** puede mostrar una línea recta horizontal. Si ocurre, cambie a **Sensible** y vuelva a medir. Una línea horizontal no indica por sí sola que el componente esté averiado.
 
-### 9. Leer la curva: galería de firmas de componentes
+### 9. Ficha de resultados y ejemplos de curvas
 
-La ficha de resultados muestra el tipo de componente deducido, el valor calculado y el nivel de confianza. Los 12 ejemplos siguientes facilitan la interpretación.
+La ficha de resultados, debajo del gráfico, muestra la impedancia del punto medido, por ejemplo **Impedancia 1.00 kΩ ∠0°**. El primer número es el módulo de la impedancia y el número que sigue al signo ∠ es el ángulo de fase. El ángulo le da una idea del componente: en una resistencia sale cerca de 0°, en un condensador cerca de -90° y en una bobina cerca de +90°. Los ángulos intermedios indican que hay una resistencia junto con un condensador o una bobina.
 
-**Deriva esperada** indica la diferencia prevista respecto a un multímetro de referencia en las condiciones actuales, por ejemplo **Deriva esperada +2,19 %…+3,01 %**. Depende del rango de corriente y del valor del componente. Si las condiciones están fuera del alcance admitido, la señal no es senoidal/CA, las cargas de las sondas difieren mucho o el equipo no está listo, aparece una explicación en lugar del número. «Por debajo de los límites de referencia» indica una diferencia menor que el límite de tolerancia de la medida de referencia.
+Si no hay conexión entre los extremos, la ficha muestra **CIRCUITO ABIERTO**; si los extremos están en cortocircuito entre sí, muestra **CORTOCIRCUITO**. En los componentes que empiezan a conducir a partir de cierta tensión, como los diodos, debajo de la ficha aparece también el umbral de conducción, por ejemplo **Umbral de conducción 0.62 V @ 1 mA**.
 
-KMY MMD-100 mide entre dos terminales. No clasifica por sí solo los componentes de tres terminales como transistor o MOSFET. El usuario debe identificar los terminales utilizados; el resultado describe el comportamiento entre ellos.
+Si quiere ver el circuito equivalente para la señal de prueba que aplica, active en la pestaña **Visibilidad** la opción **Circuito Equivalente**, que todavía está en fase BETA (sección 10).
+
+El KMY MMD-100 siempre mide entre dos extremos. En un componente de tres patas, como un transistor o un MOSFET, usted sabe qué dos patas está midiendo; el equipo no puede saberlo. El resultado solo muestra la curva característica entre esas dos patas. Por eso, contar con los conocimientos técnicos necesarios para interpretar las mediciones es responsabilidad del propio usuario.
+
+Los ejemplos siguientes muestran las formas de curva que encontrará al examinar componentes electrónicos habituales.
 
 #### Resistencia
-Recta inclinada que pasa por el centro. La pendiente aumenta al reducir la resistencia y disminuye al aumentarla. En una resistencia ideal no varía con la frecuencia.
+
+Da una línea inclinada que pasa por el centro. Cuanto menor es la resistencia, más vertical es la línea; cuanto mayor, más se tumba. Cambiar la frecuencia no cambia la línea.
 
 ![Curva de una resistencia](images/es/curve-resistor.png)
 
 #### Condensador
-Curva elíptica que se ensancha al aumentar la frecuencia y se estrecha al reducirla.
+
+Dibuja una elipse. Al subir la frecuencia la elipse se ensancha, y al bajarla se estrecha.
 
 ![Curva de un condensador](images/es/curve-capacitor.png)
 
 #### Bobina
-Curva elíptica que se estrecha al aumentar la frecuencia y se ensancha al reducirla, al contrario que el condensador.
+
+La bobina también dibuja una elipse, pero al contrario que el condensador: al subir la frecuencia la elipse se estrecha, y al bajarla se ensancha. Las bobinas de valor bajo tienen una impedancia muy baja a las frecuencias de prueba. Por eso es normal ver en la mayoría de las bobinas una línea vertical, casi de cortocircuito. El KMY MMD-100 no es un medidor LCR. Una bobina abierta se reconoce enseguida por la curva, pero para comprobar el valor de la bobina necesita un medidor LCR.
 
 ![Curva de una bobina](images/es/curve-inductor.png)
 
 #### Condensador y ESR
-La resistencia en serie inclina la elipse. La ficha muestra por separado capacidad y resistencias paralela y serie.
+
+La resistencia interna del condensador (ESR) inclina la elipse hacia un lado. El ángulo de la ficha de resultados también se aleja de -90° y se acerca a 0°. Puede aprovechar esto al buscar condensadores averiados. En los condensadores electrolíticos secos o envejecidos, la ESR sube y la elipse se ve más inclinada que en un condensador en buen estado. Compare el condensador sospechoso con uno en buen estado del mismo valor o con la placa de referencia.
 
 ![Curva de un condensador con ESR](images/es/curve-capacitor-esr.png)
 
 #### Diodo
-Región de corte recta y transición definida a conducción. Los diodos de silicio suelen conducir alrededor de 0,6 V - 0,7 V; el umbral puede ser menor en Schottky y mayor en LED.
+
+En sentido inverso verá una línea recta horizontal, y en sentido directo un quiebre a partir de cierta tensión, tras el cual la curva sube rápidamente. En un diodo de silicio este umbral ronda los 0,6-0,7 V. En los diodos Schottky es menor y en los LED, mayor.
 
 ![Curva de un diodo](images/es/curve-diode.png)
 
 #### Diodo zéner
-Muestra conducción directa y ruptura inversa. La tensión máxima de prueba de 15 V impide observar rupturas por encima de ese límite.
 
-![Curva de un zéner](images/es/curve-zener.png)
+En sentido directo conduce como un diodo normal, y en sentido inverso se quiebra al llegar a la tensión zéner. Como la tensión de prueba es de 15 V como máximo, si la tensión zéner es mayor no se verá el quiebre en sentido inverso.
+
+![Curva de un diodo zéner](images/es/curve-zener.png)
 
 #### Diodo TVS
-Un TVS unidireccional se comporta de forma similar a un zéner y puede mostrarse como **ZÉNER**. Un TVS bidireccional puede aparecer como **|Z|** o **No identificado** por su ruptura simétrica. No existe una clasificación TVS independiente.
+
+Un TVS unidireccional da una curva parecida a la de un diodo zéner. En un TVS bidireccional verá una curva simétrica, que se quiebra a la misma tensión en los dos sentidos.
 
 ![Curva de un TVS bidireccional](images/es/curve-tvs-bidirectional.png)
 
 #### MOSFET puerta-fuente
-El aislamiento de puerta produce una corriente muy baja. Unos pocos picofaradios en MOSFET de pequeña señal pueden quedar por debajo del límite de medida y mostrar **CIRCUITO ABIERTO**. Unos pocos nanofaradios en MOSFET de potencia pueden formar una elipse estrecha. Un circuito abierto no indica por sí solo una avería.
+
+En los MOSFET la puerta está aislada, así que pasa muy poca corriente. En los MOSFET pequeños la capacidad de puerta es de unos pocos pF, demasiado pequeña para poder medirse, y la ficha puede mostrar **CIRCUITO ABIERTO**. En los MOSFET de potencia, en cambio, una capacidad de unos pocos nF dibuja una elipse fina. Aquí, ver un circuito abierto no significa por sí solo una avería.
 
 ![Curva puerta-fuente de un MOSFET](images/es/curve-mosfet-gs.png)
 
 #### MOSFET drenador-fuente
-Con la puerta unida a la fuente o sin conectar, puede observarse el diodo interno y mostrarse **DIODO**. La tensión directa puede ser algo mayor que la de un diodo de señal.
+
+Con la puerta sin conectar, o cortocircuitada a la fuente, verá entre drenador y fuente el diodo interno del MOSFET. Su umbral puede ser algo mayor que el de un diodo de señal corriente.
 
 ![Curva drenador-fuente de un MOSFET](images/es/curve-mosfet-ds.png)
 
 #### Transistor base-emisor
-Se comporta como una unión de diodo y aparece como **DIODO**. La tensión directa típica es de 0,65 V - 0,70 V.
+
+Se comporta como un diodo. El umbral suele estar en 0,65-0,70 V.
 
 ![Curva base-emisor de un transistor](images/es/curve-transistor-be.png)
 
 #### Transistor base-colector
-Se comporta como una unión de diodo. El umbral puede ser algo menor que en base-emisor; el resultado sigue siendo **DIODO**.
+
+También se comporta como un diodo. Su umbral puede ser algo menor que el de base-emisor.
 
 ![Curva base-colector de un transistor](images/es/curve-transistor-bc.png)
 
 #### Transistor colector-emisor
-Con la base sin conectar puede mostrarse **CIRCUITO ABIERTO**. Sin excitación de base, este resultado no demuestra por sí solo una avería.
+
+Con la base sin conectar no pasa corriente entre colector y emisor, y la ficha puede mostrar **CIRCUITO ABIERTO**. Es normal, porque la base no está excitada; no significa una avería.
 
 ![Curva colector-emisor de un transistor](images/es/curve-transistor-ce.png)
 
-Las medidas en circuito incluyen el efecto conjunto de los caminos en paralelo. Si el resultado es dudoso, desconecte un terminal del componente de la placa y repita la medida.
+Cuando mide sobre la placa, otros caminos conectados en paralelo con el componente también influyen en el resultado. Si no está seguro del resultado, puede que tenga que separar de la placa una pata del componente y volver a medir.
 
-### 10. Ajustes avanzados de medición
+### 10. Ajustes avanzados
 
 ![Panel avanzado](images/es/advanced-panel.png)
 
-En **Avanzado**, la tensión puede ajustarse entre 0,1 - 15 V y la frecuencia entre 1 - 1000 Hz.
+En la vista **Avanzado** puede poner la tensión en cualquier valor entre 0,1 V y 15 V, y la frecuencia entre 1 Hz y 1000 Hz. Poder trabajar a 1 Hz es algo que la mayoría de los equipos similares no ofrece.
 
-* **Forma de Onda:** Senoidal, Triangular, Cuadrada, Diente de Sierra o CC. El análisis utiliza la senoidal; CC aplica una tensión constante.
-* **Bias manual:** Desplaza el centro de la señal respecto a cero. Mantenga pulsado un botón de dirección y seleccione pasos de 0.010 V, 0.100 V o 1.000 V. **Restablecer** devuelve el centro a cero. Está desactivado por defecto; actívelo solo cuando una prueba específica lo requiera.
-* **Rango de Corriente:** Se ajusta de forma independiente para Sonda 1 y Sonda 2. Utilice el mismo rango al comparar; rangos distintos afectan a la superposición.
+En **Forma de Onda** puede elegir senoidal, triangular, cuadrada, diente de sierra y CC.
 
-Los cambios se envían al soltar el control. **Aplicar** transmite los ajustes inmediatamente.
+**Bias manual** desplaza el centro de la señal de prueba por encima o por debajo de cero. El valor cambia mientras mantiene pulsados los botones de flecha. Puede elegir el tamaño de cada paso: 10 mV, 100 mV o 1 V. **Restablecer** vuelve a poner el centro en cero. Este ajuste viene desactivado; si no está haciendo una prueba especial, déjelo desactivado.
 
-* **Autodetectar:** Selecciona tensión, frecuencia y rango según la identificación del componente. Requiere al menos tres resultados iguales consecutivos antes de cambiar ajustes.
-* **AUTOOPTIMIZAR:** Busca una vez los ajustes adecuados. Si los encuentra, los aplica; si no, conserva los actuales.
-* **Modo barrido:** Varía tensión, frecuencia o rango dentro del intervalo elegido y mantiene fijos los otros dos. Las curvas que cambian con la frecuencia ayudan a evaluar el comportamiento reactivo; las estables, el predominantemente resistivo.
+En esta vista, el **Rango de Corriente** se elige para cada sonda por separado. Al comparar, use el mismo rango en las dos sondas; si no, las curvas no coincidirán y la comparación puede dar un resultado erróneo.
 
-En **Visibilidad**, **Referencia** muestra la curva guardada junto a la medida en vivo. **Circuito Equivalente** dibuja el circuito sencillo deducido. **Congelar** mantiene la curva en pantalla.
+Si **Autodetectar** está activado, la aplicación elige por sí misma la tensión, la frecuencia y el rango de corriente según el componente que toca.
 
-### 11. Uso de las dos sondas y modo Sincro
+**AUTOOPTIMIZAR** busca una vez el ajuste adecuado para su punto de prueba y deja el equipo con los ajustes apropiados para medir ese punto.
 
-**Sonda 1** y **Sonda 2** aplican la señal a una sola sonda seleccionada. **Sincro** alimenta ambas simultáneamente desde una fuente común.
+En el modo **Barrido** se va variando uno de los tres ajustes (tensión, frecuencia o rango de corriente), los otros dos se mantienen fijos y los resultados se dibujan superpuestos. Por ejemplo, si en un barrido de frecuencia la curva cambia, el componente tiene efecto de condensador o de bobina. Si no cambia, el componente se comporta como una resistencia.
 
-Una diferencia importante de carga genera un aviso amarillo en la barra de estado o el panel móvil. Si una sonda está abierta, la otra lectura puede presentar aproximadamente **1 %** de desviación. El aviso no invalida automáticamente el resultado; indica que debe considerarse el equilibrio de carga.
+La pestaña **Visibilidad** tiene tres opciones. **Referencia** muestra la curva guardada junto con la medición en vivo. **Circuito Equivalente** dibuja un esquema de circuito sencillo deducido de la medición. Así puede ver cómo se comporta ese punto, como circuito, con los ajustes elegidos. Si cambia la tensión, la frecuencia o el rango de corriente, este esquema también puede cambiar. Como la función aún está en fase de pruebas, lleva la marca **BETA** y está desactivada la primera vez que se abre la aplicación. **Congelar**, por su parte, mantiene fija en pantalla la curva del punto medido. Una vez congelada, la curva sigue en pantalla aunque retire la sonda de ese punto.
 
-Para comparaciones precisas, termine la medida en modo individual **Sonda 1** o **Sonda 2**.
+### 11. Medición con dos sondas y modo Sincro
 
-## Parte D — Comparación y prueba de placas
+Cuando solo está seleccionada **Sonda 1** o **Sonda 2**, la señal de prueba se aplica únicamente a esa sonda. En modo **Sincro**, las dos sondas reciben la misma señal a la vez. Para comparar dos componentes uno al lado del otro, en vivo, debe usar este modo.
 
-### 12. Funciones de comparación
+Si las cargas de las dos sondas son muy distintas, aparece un aviso amarillo en pantalla; en el teléfono, este aviso se ve en la barra de estado superior. Por ejemplo, si una de las sondas está al aire, la lectura de la otra puede desviarse alrededor de un 1 %. El aviso no invalida la medición; solo le indica que preste atención. Si quiere un resultado más preciso, cambie al modo **Sonda 1** o **Sonda 2** y mida con una sola sonda.
+
+## Parte D: Comparación y prueba de tarjeta
+
+### 12. Comparación
 
 ![Panel de comparación](images/es/compare-panel.png)
 
-**Comparación** ofrece tres opciones:
+El panel **Comparación** tiene tres opciones.
 
-* **Apagado:** Desactiva la comparación.
-* **En vivo ↔ Referencia:** Compara la curva actual con una referencia. **Capturar Referencia** guarda la curva actual; puede almacenarla en un archivo y cargarla después.
-* **Sonda 1 ↔ Sonda 2:** Compara un componente en buen estado con otro sospechoso. La medida simultánea reduce los efectos de cambios temporales y ambientales.
+Con **Apagado** seleccionado, no se hace ninguna comparación.
 
-La similitud se compara con el umbral elegido. Por encima aparece **COINCIDE**; por debajo, **NO COINCIDE**. El umbral predeterminado es **90 %**. **Sensibilidad de codo** ofrece Apagado, Normal y Alto para evaluar diferencias en las transiciones.
+**En vivo ↔ Referencia** compara la curva actual con una curva que guardó antes. Al pulsar **Capturar Referencia**, la curva que está en pantalla pasa a ser la referencia. Puede guardar la referencia en un archivo y volver a cargarla más tarde.
 
-Sin corriente medible aparece **SIN LECTURA**. Revise contacto y rango. **Alerta sonora** avisa cuando el resultado cambia entre coincidencia y discrepancia.
+**Sonda 1 ↔ Sonda 2** compara en vivo las curvas de las dos sondas. Coloque la placa en buen estado y la averiada una al lado de la otra, y toque con las sondas el mismo punto en las dos placas. Como las dos mediciones se hacen a la vez, las diferencias debidas al paso del tiempo o al entorno no afectan al resultado.
 
-La discrepancia indica una diferencia respecto a la referencia. Evalúe posibles averías junto con el circuito y otras mediciones.
+La aplicación calcula en porcentaje cuánto se parecen las dos curvas y lo compara con el umbral elegido. Si la similitud está por encima del umbral, aparece **COINCIDE**; si está por debajo, **NO COINCIDE**. El umbral inicial es del 90 %. **Sensibilidad de codo** (Apagado, Normal, Alto) da más peso a las diferencias en los puntos donde la curva se dobla, y le permite comparar con más precisión componentes como los diodos.
 
-### 13. Registro de tarjeta y sistema de prueba de tarjeta
+Si no hay una corriente medible, en lugar del resultado aparece **SIN LECTURA**. En ese caso, revise el contacto de las sondas y el rango de corriente.
 
-El registro crea un plan de prueba de referencia para reparar y verificar placas del mismo modelo.
+Un resultado NO COINCIDE indica que ese punto es distinto de la referencia; no afirma con seguridad que el componente esté averiado. Para decidir, debe tener en cuenta también la estructura del circuito y las demás mediciones.
 
-#### Registrar una referencia
+### 13. Registro de tarjeta y prueba de tarjeta
 
-![Interfaz de registro de tarjeta](images/es/board-record-interface.png)
+El registro de tarjeta agiliza el trabajo cuando trata con muchas placas del mismo modelo. Después de guardar una vez los puntos de una placa en buen estado, puede probar cada placa comparándola con ese registro.
 
-1. **Cree una carpeta de proyecto.** La foto y los puntos se guardan juntos. Copie la carpeta para abrir el proyecto en otro ordenador.
-2. **Añada la imagen de la placa.** Utilice una fotografía nítida, sin sombras y tomada desde arriba.
-3. **Defina los puntos.** Toque el punto con la sonda, seleccione su posición en la fotografía y asígnele un nombre como R14, C7 o U3-1. Pulse **GUARDAR PUNTO**.
-4. **Ordene la secuencia.** Arrastre los puntos al orden de prueba requerido.
+#### Registrar la placa en buen estado
 
-**Firma multietapa** registra cada punto en 3 o 4 niveles de tensión y frecuencia. El registro tarda más y la comparación abarca varias condiciones.
+![Registro de tarjeta](images/es/board-record-interface.png)
 
-#### Probar una placa registrada
+1. Elija una carpeta de proyecto. La foto de la placa y los puntos de prueba se guardan en esa carpeta. Puede copiar la carpeta a otro ordenador y abrirla también allí.
+2. Añada la foto de la placa. Una foto nítida, sin sombras y tomada justo desde arriba le facilitará el trabajo.
+3. Con la salida activada, toque el punto de la placa con la sonda, marque ese punto en la foto y póngale un nombre como R14, C7 o U3-1. Después pulse **GUARDAR PUNTO**.
+4. Si quiere cambiar el orden de prueba, arrastre y suelte los puntos.
 
-Pulse **Iniciar Prueba** y toque los puntos en secuencia. Cada medida se compara con la referencia y se marca como coincidencia o discrepancia. Los puntos discrepantes aparecen como **marcadores rojos** en la fotografía.
+Si **Firma multietapa** está activada, cada punto se guarda con 3 o 4 tensiones y frecuencias distintas. El registro tarda más, pero durante la prueba el punto se compara también en condiciones distintas.
 
-![Interfaz de prueba de tarjeta](images/es/board-test-interface.png)
+#### Probar una placa
 
-Puede pausar o saltar puntos. **Probar restantes** completa los que no se han medido. **Avance Automático** pasa al siguiente punto tras una coincidencia.
+![Prueba de tarjeta](images/es/board-test-interface.png)
 
-**Exportar Reporte Excel** genera tres hojas de cálculo: medidas por punto, tabla resumen y mapa de coincidencias y discrepancias.
+Pulse **Iniciar Prueba** y toque los puntos en orden con la sonda. Cada medición se compara automáticamente con la medición guardada de ese punto, y el punto se marca como aprobado o fallido. Los puntos que no coinciden aparecen con una marca roja sobre la foto. Al terminar la prueba, puede volver a medir esos puntos tocándolos en la lista o en la foto.
 
-## Parte E — Osciloscopio y multímetro
+Puede pausar la prueba o, si lo desea, saltar un punto. **Probar restantes** completa los puntos que aún no se han medido. Después de un punto que coincide, la aplicación pasa sola a medir el punto siguiente.
 
-### 14. Modo osciloscopio
+Con **Exportar Reporte Excel** puede pasar los resultados a un archivo de Excel. El informe tiene tres hojas: los resultados de cada punto, un resumen y el mapa de aprobados y fallidos de la placa.
+
+## Parte E: Osciloscopio y multímetro
+
+### 14. Osciloscopio
 
 ![Modo osciloscopio](images/es/oscilloscope-mode.png)
 
-En modo osciloscopio, el generador de prueba está apagado y las sondas miden señales externas. El límite de entrada es **50 V**. Canal 1 es **amarillo** y Canal 2 **cian**. En prueba de curva, Sonda 1 es cian y Sonda 2 amarilla.
+En modo osciloscopio el equipo no aplica ninguna señal; las sondas solo miden la señal que llega de fuera. Las entradas admiten tensiones de hasta ±50 V. El Canal 1 se dibuja en cian y el Canal 2 en amarillo. Son los mismos colores que Sonda 1 y Sonda 2 en la prueba de curva.
 
-La frecuencia de muestreo se elige automáticamente según la base de tiempos y se muestra en el indicador de la pantalla. **En bases de tiempos cortas (10 µs/div – 5 ms/div)** el equipo captura la señal como un bloque de alta velocidad: hasta **857 kS/s** con una sonda, o **428 kS/s** por canal con dos; el disparo se realiza dentro del equipo. **A partir de 10 ms/div** pasa a un flujo continuo y promedia varias muestras para reducir el ruido. En las bases de tiempos más cortas la lectura del nivel de continua es menos precisa; para medidas de continua precisas utilice el modo **multímetro**.
+La base de tiempos se puede elegir entre 1 µs/div y 2 s/div. La aplicación ajusta por sí misma la velocidad de muestreo según la base de tiempos y la muestra en pantalla. Con bases de tiempos de 5 ms/div o más rápidas, el equipo captura la señal a alta velocidad, por tramos. Con un solo canal activo la velocidad llega a 857 kS/s, y con dos canales activos, a 428 kS/s por canal. Con bases de tiempos de 10 ms/div o más lentas, la señal llega de forma continua y se promedian varias muestras para reducir el ruido. En las bases de tiempos más rápidas el nivel de CC se lee con menos precisión; para medir con precisión una tensión de CC, use el modo multímetro.
 
-* **AUTO (ajuste automático):** Ajusta base de tiempos, escala de tensión y nivel de disparo. Sin señal útil conserva los ajustes.
-* **Auto:** Actualiza la pantalla sin necesitar disparo.
-* **Normal:** Actualiza solo al cumplirse la condición de disparo.
-* **Single:** Captura una vez y mantiene la imagen.
+#### Disparo y pantalla
 
-Arrastre con el ratón los indicadores de línea base y disparo. **INSPECCIONAR** detiene el flujo para revisar **los últimos 20 segundos**, registrados continuamente en segundo plano.
+El botón **AUTO** ajusta por sí solo la base de tiempos, la escala vertical, la posición y el nivel de disparo según la señal. Si no encuentra una señal útil, deja la escala en un rango amplio y seguro.
 
-La barra inferior muestra **Vpp**, **Media**, **Vrms** y **Frecuencia**. Puede elegir entre **11 parámetros de medición**. Las tensiones se muestran en voltios con tres decimales.
+Entre los modos de disparo, **Auto** actualiza la pantalla aunque no haya disparo. **Normal** solo la actualiza cuando hay disparo. **Única** captura una sola imagen en el siguiente disparo y se detiene. El botón **50 %** pone el nivel de disparo justo en la mitad de la señal. Puede mover la línea base y la marca de disparo arrastrándolas con el ratón.
 
-### 15. Modo multímetro
+**Promedio** muestra, en una señal repetitiva, la media de las últimas 4, 16, 64 o 256 capturas, y reduce el ruido. En el promedio solo entran las capturas con disparo. Un indicador en pantalla como «Prom. 12/64» le dice cuántas capturas se han reunido. Viene desactivado.
+
+**Interpolación** determina cómo se dibuja el trazo entre muestras en las bases de tiempos más rápidas. **Lineal** une las muestras con líneas rectas. **sin(x)/x** da un trazo más suave y más fiel a la señal. Viene seleccionada la opción lineal.
+
+#### Herramientas extra
+
+Con **CH1−CH2** activado, la tensión diferencial entre el Canal 1 y el Canal 2 se dibuja como un trazo aparte.
+
+Con **Persistencia** activada, las últimas capturas quedan en pantalla como un trazo tenue. Así es más fácil ver las perturbaciones esporádicas y la inestabilidad de la señal.
+
+Con **Forma de onda de referencia** puede guardar la onda de la pantalla y mostrarla sobre la señal en vivo. Guarde la onda de un punto de la placa en buen estado con **Guardar la actual** y después mire el mismo punto en la placa averiada. La onda guardada aparece en pantalla como **REF**. Con **Mostrar** la muestra u oculta, y con **Borrar referencia** la elimina.
+
+Con **Estadísticas** activado, junto a cada valor de la barra de mediciones aparecen también el valor mínimo y el máximo vistos hasta ese momento.
+
+#### Mediciones, grabación y exportación
+
+La barra de mediciones muestra **Vpp**, **Media**, **Vrms** y **Frecuencia**. Usted elige cuáles de las 11 mediciones disponibles se muestran. Las tensiones se escriben en voltios, con hasta tres cifras después del punto decimal.
+
+**INSPECCIONAR** detiene el flujo en vivo. Como la aplicación graba continuamente en segundo plano los últimos 20 segundos, puede retroceder en esa grabación y ampliar el momento que quiera. La rueda del ratón amplía la zona donde está el cursor, y arrastrar una zona vacía desplaza la grabación en el tiempo. Con los botones **Disparo anterior** y **Disparo siguiente** se mueve entre los puntos de disparo de la grabación. La grabación de 20 segundos se guarda con bases de tiempos de 10 ms/div o más lentas; con bases de tiempos más rápidas puede examinar el último tramo capturado.
+
+En el ordenador también puede hacer algunas cosas con el teclado:
+
+| Tecla | Función |
+| :--- | :--- |
+| Espacio | Detiene o reanuda el flujo |
+| S | Captura única |
+| ← / → | Retrocede y avanza en la grabación |
+| Inicio / Fin | Va al principio y al final de la grabación |
+| + / − | Acerca y aleja la imagen |
+
+Puede guardar la imagen de la pantalla como archivo PNG, y los datos visibles en pantalla como archivo CSV. Los datos del archivo CSV se pueden examinar con programas de hojas de cálculo o con herramientas de inteligencia artificial.
+
+### 15. Multímetro
 
 ![Modo multímetro](images/es/multimeter-mode.png)
 
-Ambas sondas miden tensión de forma independiente y simultánea. KMY MMD-100 selecciona automáticamente CA/CC y rango. Los valores se muestran en voltios (V) con tres decimales, por ejemplo **0.068 V**. El interruptor superior derecho de cada ficha activa o desactiva el canal.
+Las dos sondas miden tensión a la vez y de forma independiente. El equipo decide por sí mismo si la tensión es CA o CC y elige el rango de medida. Los valores se muestran en voltios con tres decimales, por ejemplo **0.068 V**. El interruptor de la esquina superior derecha de la ficha de cada sonda activa o desactiva ese canal.
 
-* **REL (medición relativa):** Toma el valor inicial como cero y muestra las diferencias posteriores.
-* **MIN/MAX:** Registra el mínimo y el máximo.
-* **HOLD:** Mantiene el valor mostrado.
+**REL** toma como cero el valor del momento en que lo pulsa y después muestra solo la diferencia. **MIN/MAX** guarda el valor más bajo y el más alto vistos durante la medición. **HOLD** congela el valor de la pantalla.
 
-La salida de prueba está desactivada. Active el canal necesario. Una sonda desconectada puede mostrar ruido electromagnético captado del entorno.
+En este modo el equipo tampoco aplica ninguna señal. Asegúrese de que el canal que quiere medir está activado. Una sonda al aire puede captar interferencias del entorno y mostrar un valor distinto de cero; es normal.
 
-## Parte F — Ajustes y conexión
+## Parte F: Ajustes y conexión
 
-### 16. Ajustes del sistema
+### 16. Ajustes
 
 ![Ajustes](images/es/settings-device.png)
 
-Abra **Ajustes** mediante el icono de engranaje superior. Puede seleccionar turco, inglés, alemán, español o francés.
+**Ajustes** se abre con el icono del engranaje de la barra superior. Aquí se elige el idioma de la aplicación: turco, inglés, alemán, español o francés.
 
-El panel muestra la versión de firmware y el número de serie del equipo, las herramientas Wi-Fi y un enlace a esta guía. La versión de la aplicación se encuentra en **Acerca de**. **Actualizar** comprueba las versiones de aplicación y firmware. El firmware requiere conexión USB para actualizarse.
+En Ajustes también encontrará la versión del software y el número de serie del equipo, la configuración Wi-Fi y el enlace a esta guía. La versión de la aplicación se ve en el apartado **Acerca de**. La información sobre actualizaciones está en la sección 19.
 
-### 17. Uso inalámbrico y configuración Wi-Fi
+### 17. Uso con Wi-Fi
 
 ![Configuración Wi-Fi](images/es/wifi-setup.png)
 
-Wi-Fi admite dos opciones:
+Puede conectarse al equipo por Wi-Fi de dos maneras.
 
-1. **Modo estación:** El equipo se une a una red existente; ordenador o móvil se conectan por la misma red.
-2. **Modo punto de acceso (AP):** El equipo crea su propia red para la conexión directa.
+Con **Conectarse a una red**, el equipo se une a la red Wi-Fi de su casa o de su lugar de trabajo. Si su ordenador o su teléfono están en la misma red, verán el equipo y podrá conectarse a él por Wi-Fi desde la aplicación.
 
-#### Configurar Wi-Fi desde la aplicación
+Con **Transmitir red propia**, el equipo crea su propia red Wi-Fi y usted se conecta directamente a ella. Para que la aplicación vea el equipo, su teléfono u ordenador debe estar conectado a esa red. Esta red no tiene internet; mientras esté conectado a ella, su teléfono u ordenador no podrá salir a internet por Wi-Fi.
 
-Con USB conectado, abra **Ajustes → Configuración Wi-Fi**. Seleccione modo, escriba SSID y contraseña y envíe los ajustes.
+#### Configuración desde la aplicación
 
-#### Configurar Wi-Fi desde el navegador
+1. Conecte el equipo por USB y abra **Ajustes → Configuración Wi-Fi**.
+2. Elija el modo de conexión y escriba el nombre y la contraseña de la red. En **Transmitir red propia**, la contraseña debe tener al menos 8 caracteres; si la deja vacía, la red no tendrá contraseña.
+3. Si eligió **Conectarse a una red**, puede poner **Dirección IP** en **Automática** o en **Estática**. Para una configuración sencilla, déjela en **Automática**. Si quiere que el equipo tenga siempre la misma dirección, elija **Estática** e introduzca la dirección IP, la puerta de enlace y la máscara de subred. Para evitar conflictos de IP, ningún otro aparato de su red debe usar esa dirección.
+4. Pulse **Enviar a Dispositivo** y después desconecte el cable USB.
 
-El punto de acceso predeterminado emite la red **KMY MMD-100**. Conecte el teléfono u ordenador. Si la página no se abre automáticamente, introduzca **192.168.4.1** en el navegador. Los ajustes avanzados, como IP fija, solo están en esta interfaz. El equipo debe permanecer alimentado durante el uso inalámbrico.
+Tras estos pasos, la aplicación espera a que el equipo se una a la red; puede tardar unos 15 segundos. Cuando el equipo aparezca en la lista Wi-Fi, pulse **Conectar** y la aplicación se conectará a él a través de la red.
 
-#### El equipo no aparece en la red
+Si no encuentra el equipo en la red, la aplicación le avisa. En ese caso, compruebe que el equipo está encendido, que el cable USB está desconectado y que el ordenador está en la misma red que el equipo.
 
-Introduzca su dirección mediante **IP Manual**. Algunos routers impiden que los equipos de la red se encuentren entre sí. Consulte la dirección en la lista del router o la interfaz web del equipo. En Android, la entrada manual está debajo de la pantalla de conexión.
+#### Configuración desde el navegador
 
-Solo se admite una conexión simultánea; **OCUPADO** indica otro cliente conectado. **Restablecer Ajustes** recupera la configuración inalámbrica predeterminada.
+Un equipo sin configuración Wi-Fi, o con la configuración restablecida, emite una red sin contraseña llamada **KMY MMD-100**. Con el cable USB desconectado, conéctese a esa red con su teléfono u ordenador. La página de configuración se abre sola; si no se abre, escriba **192.168.4.1** en el navegador.
 
-### 18. Uso en dispositivos móviles (teléfono/tableta)
+#### Si el equipo no aparece en la lista
 
-Android ofrece las funciones de medición, análisis y prueba de Windows con una disposición móvil.
+Algunos módems no permiten que los aparatos de la red se vean entre sí. En ese caso puede escribir a mano la dirección IP del equipo. En el ordenador, use el icono **IP Manual**; en Android, este campo está en la parte inferior de la pantalla de conexión. Puede consultar la dirección en la lista de aparatos conectados de su módem. Si asignó una IP estática, escriba esa dirección.
 
-* **Barra de estado superior:** Se abre al tocar o deslizar hacia abajo. Muestra calidad de conexión, avisos y motivos de bloqueo. Contiene **Herramientas**, **Ajustes** y **Conectar/Desconectar**; se abre automáticamente ante avisos críticos.
-* **Barra de control inferior:** Se abre al tocar o deslizar hacia arriba y permanece a la altura elegida. Contiene ajustes, Prueba de Curva, Osciloscopio y Multímetro, y accesos a Voltaje, Frecuencia y Rango de Corriente.
+El equipo admite una sola conexión a la vez. Si ya hay otro ordenador o teléfono conectado, aparece en la lista como **OCUPADO**.
+
+**Restablecer Ajustes** borra los ajustes Wi-Fi guardados en el equipo. El equipo vuelve a emitir la red **KMY MMD-100**.
+
+### 18. Uso en teléfono y tableta
+
+La aplicación de Android incluye todas las funciones de medición, comparación y prueba de tarjeta de la aplicación de ordenador.
+
+La barra de estado de la parte superior de la pantalla se abre al tocarla o al deslizarla hacia abajo. En ella ve el estado de la conexión, los avisos y, si un ajuste está bloqueado, el motivo. Aquí están también los accesos directos **Herramientas**, **Ajustes** y **Conectar / Desconectar**. Cuando llega un aviso importante, la barra se abre sola.
+
+La barra de control de la parte inferior se abre al tocarla o al deslizarla hacia arriba, y se queda a la altura en que la suelte. En esta barra están los ajustes de medición, la selección de Prueba de Curva, Osciloscopio y Multímetro, y los accesos directos de tensión, frecuencia y rango de corriente.
 
 ![Interfaz móvil](images/es/mobile-interface.png)
 
-**Comparación**, **Registro de Tarjeta** y **Prueba de Tarjeta** están en **Herramientas**; las opciones generales, en **Ajustes**. El panel de conexión ofrece búsqueda en red, conexión directa a la red del equipo e IP manual.
+**Comparación**, **Registro de Tarjeta** y **Prueba de Tarjeta** están en el menú **Herramientas**. Los ajustes generales están en **Ajustes**. Desde el panel de conexión puede buscar en la red, conectarse a la red propia del equipo o escribir a mano la dirección IP.
 
-No se actualiza el firmware desde el móvil. **Actualizar** descarga la nueva versión de la aplicación móvil y abre el instalador de Android.
+En el teléfono, los proyectos de placas, los informes de Excel y los archivos del osciloscopio se guardan en la carpeta propia de la aplicación (`Android/data/com.kmy.mmd100/files`). La foto de la placa se elige desde la galería. Cuando se crea un informe de Excel o un archivo del osciloscopio, puede enviarlo por correo electrónico, por una aplicación de mensajería o a Drive con el botón **Compartir** del aviso que aparece en la parte inferior de la pantalla. También puede acceder a estos archivos conectando el teléfono al ordenador con un cable USB.
 
-### 19. Actualizaciones de software
+El software del equipo no se puede actualizar desde el teléfono, pero la aplicación móvil sí. Cuando sale una versión nueva, el botón de actualización de **Ajustes** la descarga y usted la confirma en la pantalla de instalación que abre el teléfono.
 
-**Ajustes → Actualizar** comprueba las versiones de aplicación y firmware de KMY MMD-100. La actualización inicia la instalación; es normal que la aplicación se cierre y vuelva a abrirse con la nueva versión.
+### 19. Actualizaciones
 
-* La actualización de la aplicación no necesita conexión con el equipo.
-* El firmware requiere un ordenador y **cable USB** conectado. No se actualiza por Wi-Fi ni desde la aplicación móvil.
-* La comprobación requiere internet. Si no está disponible, la aplicación informa y conserva la instalación existente.
+El apartado de actualizaciones de **Ajustes** comprueba si hay una versión nueva de la aplicación o del software del equipo. Durante la actualización, la aplicación se cierra y vuelve a abrirse con la versión nueva; es normal.
 
-## Parte G — Información de referencia
+Para actualizar la aplicación no hace falta que el equipo esté conectado. El software del equipo, en cambio, solo se actualiza desde el ordenador y con el cable USB conectado; no se puede actualizar por Wi-Fi ni desde el teléfono.
 
-### 20. Límites técnicos y parámetros
+Para buscar actualizaciones se necesita conexión a internet. Si no hay internet, la aplicación le avisa y no se puede actualizar.
 
-| Parámetro | Valor |
+## Parte G: Datos técnicos y solución de problemas
+
+### 20. Especificaciones técnicas
+
+| Característica | Valor |
 | :--- | :--- |
-| **Voltaje de prueba** | $\pm 15\text{ V}$ pico (peak) |
-| **Frecuencia de prueba** | $1\text{ Hz} - 1000\text{ Hz}$ |
-| **Límite de entrada de osciloscopio / voltímetro** | Máximo $50\text{ V}$ |
-| **Frecuencia de muestreo del osciloscopio** | Hasta $857\text{ kS/s}$ ($428\text{ kS/s}$ por canal con dos sondas), automática según la base de tiempos |
-| **Base de tiempos del osciloscopio** | 10 µs/div – 2 s/div |
-| **Profundidad de registro del osciloscopio** | Últimos $20\text{ segundos}$, sin cortes (a partir de 10 ms/div); en bases de tiempos cortas, el último bloque capturado |
-| **Alimentación** | Por el puerto USB |
+| Tensión de prueba | Máximo ±15 V (pico) |
+| Corriente de prueba | Máximo ±15 mA |
+| Frecuencia de prueba | 1 Hz – 1 kHz |
+| Entradas de sonda | 2 activas + 2 de masa |
+| Canales de osciloscopio y multímetro | 2 |
+| Rango de tensión de entrada | ±50 V |
+| Ancho de banda del osciloscopio | 50 kHz |
+| Velocidad de muestreo | 857 kS/s con un canal; 428 kS/s por canal con dos canales |
+| Base de tiempos | 1 µs/div – 2 s/div |
+| Grabación continua | Últimos 20 segundos (con bases de tiempos de 10 ms/div o más lentas) |
+| Conexión | USB-C, Wi-Fi |
+| Alimentación | Adaptador de 12 V |
 
-**Reglas de seguridad y uso**
+#### Seguridad
 
-* Desconecte la alimentación y descargue los condensadores de gran capacidad antes de la prueba de curva.
-* La señal de prueba solo se genera en **Prueba de Curva**. El generador está apagado en Osciloscopio y Multímetro.
-* El botón rojo **PARADA** corta inmediatamente la tensión de prueba mientras la conexión permanece activa.
-* La salida de prueba permanece bloqueada hasta terminar la preparación inicial.
-* El equipo no está diseñado para **220 V CA de red**. No conecte sondas a enchufes ni líneas de alta tensión.
+* Antes de la prueba de curva, desconecte la alimentación de la placa y espere a que se descarguen los condensadores grandes.
+* La señal de prueba solo se aplica en la prueba de curva. En los modos osciloscopio y multímetro, el equipo no aplica ninguna señal.
+* En los modos osciloscopio y multímetro, no aplique más de ±50 V a las sondas.
+* El botón rojo y redondo de parada de emergencia, junto al botón de salida, corta de inmediato la salida de prueba.
+* La salida de prueba no se activa hasta que el equipo termina su preparación de arranque. Puede activar la salida unos 15 segundos después de alimentar el equipo.
+* El equipo no está diseñado para medir la tensión de red. No conecte las sondas a enchufes ni a líneas de alta tensión.
 
-### 21. Problemas frecuentes y soluciones
+### 21. Solución de problemas
 
-* **Equipo no listado:** Revise cable USB y puerto. En Wi-Fi, confirme la misma red e introduzca la IP manualmente si es necesario.
-* **Controles bloqueados al conectar:** Espere 13-15 segundos para la preparación inicial.
-* **Salida de prueba bloqueada:** Espere la preparación y apague y encienda el equipo. Si persiste, contacte con KMY Electronics.
-* **Curva horizontal:** Revise contacto, tensión y rango. Si procede, aumente un nivel de tensión o elija un rango más sensible.
-* **Aviso amarillo en Sincro:** Las cargas pueden diferir o una sonda estar abierta. Utilice una sola sonda para medidas precisas.
-* **SIN LECTURA:** Revise el contacto. Pruebe **Sensible** en componentes de alta impedancia.
-* **OCUPADO:** Otro cliente está conectado. Cierre esa conexión.
-* **Desviación de medidas:** Apague y encienda. Si la desviación o los avisos continúan, contacte con KMY Electronics.
-* **Onda deformada:** Elija una base de tiempos adecuada a la señal o pulse **AUTO**. En bases de tiempos muy lentas, las señales que cambian rápido se promedian y aparecen aplanadas.
-* **Equipo no encontrado en móvil:** Confirme la misma red. En modo AP, conecte el teléfono a **KMY MMD-100**.
-* **La actualización de Android no se instala («Aplicación no instalada»):** Desinstale la aplicación instalada y luego instale la nueva versión desde la página de versiones. La desinstalación elimina los proyectos de placas y los informes guardados en el teléfono.
+**El equipo no aparece en la lista.** Compruebe que el adaptador de 12 V está conectado, y revise el cable USB y el puerto USB del ordenador. Si usa Wi-Fi, asegúrese de que el ordenador y el equipo están en la misma red; si hace falta, introduzca a mano la dirección IP.
 
-### 22. Soporte técnico y contacto
+**Me he conectado, pero los ajustes están bloqueados.** Al arrancar, el equipo tarda 13-15 segundos en prepararse. Cuando pasa ese tiempo, el bloqueo desaparece.
 
-Contacte con KMY Electronics para consultas técnicas y asistencia:
+**La salida de prueba no se activa.** Espere a que termine la preparación de arranque. Si sigue sin activarse, desenchufe el adaptador y vuelva a enchufarlo. Si el problema continúa, escríbanos.
 
+**Aparece el aviso «El dispositivo apagó la salida por sí mismo».** Cuando la conexión se corta unos segundos, el equipo apaga la salida de prueba por seguridad. Vuelva a activar la salida y siga donde lo dejó.
+
+**Aparece el aviso «Se perdió la conexión con el dispositivo».** Significa que la conexión ha estado cortada durante más tiempo. Pulse **Conectar** para volver a conectarse.
+
+**La curva es una línea recta horizontal.** Revise el contacto de la sonda, la tensión de prueba y el rango de corriente. Suba la tensión un nivel o cambie al rango **Sensible**.
+
+**Aparece SIN LECTURA.** Asegúrese de que la sonda hace contacto de verdad. En componentes que consumen muy poca corriente, pruebe el rango **Sensible**.
+
+**Aparece OCUPADO.** Hay otro ordenador o teléfono conectado al equipo. Cierre esa conexión.
+
+**Las mediciones se desvían.** Desenchufe el adaptador y vuelva a enchufarlo. Si la desviación continúa, escríbanos por correo electrónico para recibir asistencia técnica.
+
+**La onda se ve deformada en el osciloscopio.** Elija una base de tiempos adecuada para la señal o pulse **AUTO**. Con bases de tiempos muy lentas, las señales que cambian rápido se promedian y se ven aplanadas.
+
+**El teléfono no encuentra el equipo.** Asegúrese de que el teléfono y el equipo están en la misma red. Si el equipo emite su propia red, el teléfono debe estar conectado a esa red.
+
+**La actualización de Android no se instala («No se ha instalado la aplicación»).** Desinstale la versión antigua e instale la nueva desde la página de versiones. Al desinstalarla se borran también los proyectos de placas y los informes guardados en el teléfono; si tiene archivos importantes, haga antes una copia de seguridad.
+
+### 22. Contacto
+
+Para preguntas y solicitudes de asistencia, puede ponerse en contacto con nosotros:
+
+* Correo electrónico: [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
 * [Página del producto en GitHub](https://github.com/kmyelectronicseu-png/kmy-mmd1)
-* [kmyelectronics.eu@gmail.com](mailto:kmyelectronics.eu@gmail.com)
-
-Incluya número del equipo, versión de aplicación y descripción del problema. El número figura en **Ajustes**, en la línea **Serie del dispositivo**.
+* YouTube: [KMY Electronics](https://www.youtube.com/@KMYELECTRONICS)
