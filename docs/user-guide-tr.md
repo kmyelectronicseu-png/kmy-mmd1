@@ -260,9 +260,9 @@ Kart kaydı, aynı modelden çok sayıda kartla uğraşırken işinizi hızland�
 
 ![Kart testi](images/tr/board-test-interface.png)
 
-**Testi Başlat**'a basın ve probu sırayla noktalara değdirin. Her ölçüm, o noktanın kayıttaki ölçümüyle otomatik olarak karşılaştırılır ve nokta geçti ya da kaldı diye işaretlenir. Uyumsuz çıkan noktalar fotoğrafın üzerinde kırmızı işaretle görünür. Testin sonunda bu noktalara listede ya da fotoğrafta dokunarak onları yeniden ölçebilirsiniz.
+**Testi Başlat**'a basın ve probu sırayla noktalara değdirin. Her ölçüm, o noktanın kayıttaki ölçümüyle otomatik olarak karşılaştırılır. Ölçüm kayıtla uyuşunca nokta geçti olarak işaretlenir ve uygulama kendiliğinden sıradaki noktaya geçer. Uyuşmazsa uygulama o noktada bekler: probun noktaya iyi değdiğinden emin olun, sonuç değişmiyorsa **Uyumsuz say**'a basın. Nokta o anki benzerlik yüzdesiyle uyumsuz olarak işaretlenir ve sıradaki noktaya geçilir. Uyumsuz noktalar fotoğrafın üzerinde kırmızı işaretle görünür. Testin sonunda bu noktalara listede ya da fotoğrafta dokunarak onları yeniden ölçebilirsiniz.
 
-Testi duraklatabilir ya da dilerseniz bir noktayı atlayabilirsiniz. **Kalanları Test Et** henüz ölçülmemiş noktaları tamamlar. Uygun çıkan bir noktadan sonra uygulama kendiliğinden sıradaki noktanın ölçümüne geçer.
+Testi duraklatabilir ya da dilerseniz bir noktayı atlayabilirsiniz. Atlanan nokta kırmızı değil, atlandı olarak işaretlenir. **Kalanları Test Et** henüz ölçülmemiş ve atlanmış noktaları tamamlar.
 
 **Excel Raporu Oluştur** ile sonuçları bir Excel dosyasına aktarabilirsiniz. Raporda üç sayfa bulunur: noktaların tek tek sonuçları, bir özet ve kartın geçti/kaldı haritası.
 

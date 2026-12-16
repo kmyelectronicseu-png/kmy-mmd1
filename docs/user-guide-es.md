@@ -260,9 +260,9 @@ Si **Firma multietapa** está activada, cada punto se guarda con 3 o 4 tensiones
 
 ![Prueba de tarjeta](images/es/board-test-interface.png)
 
-Pulse **Iniciar Prueba** y toque los puntos en orden con la sonda. Cada medición se compara automáticamente con la medición guardada de ese punto, y el punto se marca como aprobado o fallido. Los puntos que no coinciden aparecen con una marca roja sobre la foto. Al terminar la prueba, puede volver a medir esos puntos tocándolos en la lista o en la foto.
+Pulse **Iniciar Prueba** y toque los puntos en orden con la sonda. Cada medición se compara automáticamente con la medición guardada de ese punto. Cuando la medición coincide con la guardada, el punto se marca como aprobado y la aplicación pasa sola al punto siguiente. Si no coincide, la aplicación espera en ese punto: asegúrese de que la sonda toca bien el punto y, si el resultado no cambia, pulse **Marcar no coincide**. El punto se marca como no coincidente con el porcentaje de similitud actual y la prueba pasa al punto siguiente. Los puntos que no coinciden aparecen con una marca roja sobre la foto. Al terminar la prueba, puede volver a medir esos puntos tocándolos en la lista o en la foto.
 
-Puede pausar la prueba o, si lo desea, saltar un punto. **Probar restantes** completa los puntos que aún no se han medido. Después de un punto que coincide, la aplicación pasa sola a medir el punto siguiente.
+Puede pausar la prueba o, si lo desea, saltar un punto. Un punto saltado se marca como omitido, no en rojo. **Probar restantes** completa los puntos que aún no se han medido y los omitidos.
 
 Con **Exportar Reporte Excel** puede pasar los resultados a un archivo de Excel. El informe tiene tres hojas: los resultados de cada punto, un resumen y el mapa de aprobados y fallidos de la placa.
 

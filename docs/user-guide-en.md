@@ -260,9 +260,9 @@ When **Multi-stage signature** is on, each point is recorded at 3 or 4 different
 
 ![Board test](images/en/board-test-interface.png)
 
-Press **Start Test** and touch the probe to the points in order. Each measurement is compared automatically with the recorded measurement of that point, and the point is marked as passed or failed. Points that do not match are shown with a red mark on the photo. At the end of the test you can tap these points in the list or on the photo to measure them again.
+Press **Start Test** and touch the probe to the points in order. Each measurement is compared automatically with the recorded measurement of that point. When the measurement matches the record, the point is marked as passed and the app moves on to the next point by itself. If it does not match, the app waits at that point: make sure the probe is touching the point properly, and if the result does not change, press **Mark Mismatch**. The point is marked as a mismatch with the current similarity percentage and the test moves on to the next point. Points that do not match are shown with a red mark on the photo. At the end of the test you can tap these points in the list or on the photo to measure them again.
 
-You can pause the test, or skip a point if you want. **Test Remaining** completes the points that have not been measured yet. After a point that matches, the app moves on to measuring the next point by itself.
+You can pause the test, or skip a point if you want. A skipped point is marked as skipped, not in red. **Test Remaining** completes the points that have not been measured yet and the skipped ones.
 
 With **Export Excel Report** you can export the results to an Excel file. The report has three sheets: the result of each point, a summary, and a pass/fail map of the board.
 

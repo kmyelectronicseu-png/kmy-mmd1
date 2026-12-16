@@ -260,9 +260,9 @@ Si **Signature multi-étapes** est activée, chaque point est enregistré à 3 o
 
 ![Test de carte](images/fr/board-test-interface.png)
 
-Appuyez sur **Démarrer Test** et posez la sonde sur les points, dans l'ordre. Chaque mesure est automatiquement comparée à la mesure enregistrée pour ce point, et le point est marqué comme réussi ou échoué. Les points non conformes apparaissent sur la photo avec une marque rouge. À la fin du test, vous pouvez les mesurer de nouveau en les touchant dans la liste ou sur la photo.
+Appuyez sur **Démarrer Test** et posez la sonde sur les points, dans l'ordre. Chaque mesure est automatiquement comparée à la mesure enregistrée pour ce point. Quand la mesure correspond à l'enregistrement, le point est marqué comme réussi et l'application passe d'elle-même au point suivant. Si elle ne correspond pas, l'application attend sur ce point : vérifiez que la sonde touche bien le point et, si le résultat ne change pas, appuyez sur **Marquer en écart**. Le point est marqué en écart avec le pourcentage de similarité actuel et le test passe au point suivant. Les points non conformes apparaissent sur la photo avec une marque rouge. À la fin du test, vous pouvez les mesurer de nouveau en les touchant dans la liste ou sur la photo.
 
-Vous pouvez mettre le test en pause ou, si vous le souhaitez, ignorer un point. **Tester les restants** complète les points qui n'ont pas encore été mesurés. Après un point conforme, l'application passe d'elle-même à la mesure du point suivant.
+Vous pouvez mettre le test en pause ou, si vous le souhaitez, ignorer un point. Un point ignoré est marqué comme ignoré, pas en rouge. **Tester les restants** complète les points qui n'ont pas encore été mesurés et ceux qui ont été ignorés.
 
 Avec **Exporter Rapport Excel**, vous pouvez exporter les résultats dans un fichier Excel. Le rapport contient trois feuilles : les résultats point par point, un résumé et un plan de la carte qui indique les points réussis et échoués.
 

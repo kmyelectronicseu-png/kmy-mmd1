@@ -260,9 +260,9 @@ Wenn **Mehrstufige Signatur** eingeschaltet ist, wird jeder Punkt bei 3 oder 4 v
 
 ![Platinentest](images/de/board-test-interface.png)
 
-Drücken Sie auf **Test starten** und halten Sie die Sonde nacheinander an die Punkte. Jede Messung wird automatisch mit der gespeicherten Messung dieses Punktes verglichen, und der Punkt wird als bestanden oder nicht bestanden markiert. Abweichende Punkte erscheinen auf dem Foto mit einer roten Markierung. Am Ende des Tests können Sie diese Punkte erneut messen, indem Sie sie in der Liste oder auf dem Foto anklicken oder antippen.
+Drücken Sie auf **Test starten** und halten Sie die Sonde nacheinander an die Punkte. Jede Messung wird automatisch mit der gespeicherten Messung dieses Punktes verglichen. Stimmt die Messung mit der Aufzeichnung überein, wird der Punkt als bestanden markiert und die App geht von selbst zum nächsten Punkt über. Stimmt sie nicht überein, wartet die App an diesem Punkt: Prüfen Sie, ob die Sonde den Punkt gut berührt, und drücken Sie auf **Abweichung markieren**, wenn sich das Ergebnis nicht ändert. Der Punkt wird mit der aktuellen Ähnlichkeit in Prozent als Abweichung markiert, und der Test geht zum nächsten Punkt über. Abweichende Punkte erscheinen auf dem Foto mit einer roten Markierung. Am Ende des Tests können Sie diese Punkte erneut messen, indem Sie sie in der Liste oder auf dem Foto anklicken oder antippen.
 
-Sie können den Test anhalten oder bei Bedarf einen Punkt überspringen. **Verbleibende testen** misst die Punkte, die noch nicht gemessen wurden. Nach einem passenden Punkt geht die App von selbst zur Messung des nächsten Punktes über.
+Sie können den Test anhalten oder bei Bedarf einen Punkt überspringen. Ein übersprungener Punkt wird als übersprungen markiert, nicht rot. **Verbleibende testen** misst die Punkte, die noch nicht gemessen oder die übersprungen wurden.
 
 Mit **Excel-Bericht exportieren** übertragen Sie die Ergebnisse in eine Excel-Datei. Der Bericht hat drei Tabellenblätter: die Ergebnisse der einzelnen Punkte, eine Übersicht und eine Karte der Platine mit bestandenen und nicht bestandenen Punkten.
 
