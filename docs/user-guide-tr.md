@@ -1,6 +1,6 @@
 # KMY MMD-100 Kullanım Kılavuzu
 
-Bu kılavuz KMY MMD-100 uygulamasının **1.3.0** sürümüne göre hazırlanmıştır (Aralık 2026).
+Bu kılavuz KMY MMD-100 uygulamasının **1.3.1** sürümüne göre hazırlanmıştır (Aralık 2026).
 
 KMY MMD-100, elektronik kartlarda arıza bulmak için kullanılan bir test cihazıdır. Karta enerji vermeden, probla dokunduğunuz noktaya küçük bir test sinyali uygular ve o noktanın akım-gerilim eğrisini çizer. Sağlam bir kartın eğrilerini kaydedip arızalı kartla karşılaştırabilir, iki probla iki kartı aynı anda ölçebilirsiniz. Ayrıca cihazda iki kanallı bir osiloskop ve bir multimetre bulunur.
 
@@ -365,11 +365,15 @@ Bazı modemler ağdaki cihazların birbirini görmesine izin vermez. Bu durumda 
 
 Cihaz aynı anda tek bir bağlantı kabul eder. Başka bir bilgisayar ya da telefon bağlıysa listede **MEŞGUL** olarak görünür.
 
+Wi-Fi bağlantısı koparsa uygulama kendiliğinden yeniden bağlanır. Kesinti 30 saniyeden kısa sürdüyse test çıkışı da aynı ayarlarla yeniden açılır ve ekranda bununla ilgili bir uyarı görürsünüz. Daha uzun kesintide çıkış kapalı kalır, devam etmek için siz açarsınız.
+
 **Ayarları Sıfırla** cihazın kayıtlı Wi-Fi ayarlarını siler. Cihaz yeniden **KMY MMD-100** ağını yayınlamaya başlar.
 
 ### 18. Telefon ve tablette kullanım
 
 Android uygulamasında bilgisayardaki ölçüm, karşılaştırma ve kart testi işlevlerinin hepsi mevcuttur.
+
+Başka bir uygulamaya geçtiğinizde ya da ekran kapandığında cihazla bağlantı sürer, test çıkışı açıksa açık kalır. Parçaya dokunmadan önce çıkışı kapatın. Uygulamayı son uygulamalar listesinden kaldırdığınızda bağlantı da kapanır.
 
 Ekranın üstündeki durum şeridi dokununca ya da aşağı çekince açılır. Bağlantının durumunu, uyarıları ve bir ayar kilitliyse nedenini burada görürsünüz. **Araçlar**, **Ayarlar** ve **Bağlan / Bağlantıyı Kes** kısayolları da buradadır. Önemli bir uyarı geldiğinde şerit kendiliğinden açılır.
 

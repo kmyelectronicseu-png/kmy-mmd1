@@ -1,6 +1,6 @@
 # KMY MMD-100 Benutzerhandbuch
 
-Dieses Handbuch beschreibt die Version **1.3.0** der KMY MMD-100 App (Dezember 2026).
+Dieses Handbuch beschreibt die Version **1.3.1** der KMY MMD-100 App (Dezember 2026).
 
 Das KMY MMD-100 ist ein Prüfgerät für die Fehlersuche auf elektronischen Platinen. Ohne die Platine mit Spannung zu versorgen, legt es an den Punkt, den Sie mit der Sonde berühren, ein kleines Testsignal an und zeichnet die Strom-Spannungs-Kennlinie dieses Punktes. Sie können die Kurven einer intakten Platine speichern und mit einer defekten Platine vergleichen oder mit zwei Sonden zwei Platinen gleichzeitig messen. Außerdem hat das Gerät ein Zweikanal-Oszilloskop und ein Multimeter.
 
@@ -365,11 +365,15 @@ Manche Router erlauben nicht, dass sich die Geräte im Netzwerk gegenseitig sehe
 
 Das Gerät nimmt immer nur eine Verbindung gleichzeitig an. Ist bereits ein anderer Computer oder ein anderes Smartphone verbunden, erscheint das Gerät in der Liste als **BESETZT**.
 
+Bricht die Wi-Fi-Verbindung ab, verbindet sich die App von selbst wieder. War die Unterbrechung kürzer als 30 Sekunden, wird auch der Testausgang mit denselben Einstellungen wieder eingeschaltet, und auf dem Bildschirm erscheint ein Hinweis. Nach einer längeren Unterbrechung bleibt der Ausgang ausgeschaltet; schalten Sie ihn selbst wieder ein, um fortzufahren.
+
 **Einstellungen zurücksetzen** löscht die gespeicherten Wi-Fi-Einstellungen des Geräts. Das Gerät sendet danach wieder das Netzwerk **KMY MMD-100**.
 
 ### 18. Nutzung auf Smartphone und Tablet
 
 Die Android-App bietet alle Funktionen für Messung, Vergleich und Platinentest, die es auch am Computer gibt.
+
+Wenn Sie zu einer anderen App wechseln oder der Bildschirm ausgeht, bleibt die Verbindung zum Gerät bestehen, und ein eingeschalteter Testausgang bleibt eingeschaltet. Schalten Sie den Ausgang aus, bevor Sie das Bauteil berühren. Wenn Sie die App aus der Liste der zuletzt verwendeten Apps entfernen, wird auch die Verbindung beendet.
 
 Die Statusleiste oben auf dem Bildschirm öffnet sich, wenn Sie sie antippen oder nach unten ziehen. Hier sehen Sie den Verbindungsstatus, Warnungen und, falls eine Einstellung gesperrt ist, den Grund dafür. Hier finden Sie auch die Schnellzugriffe **Werkzeuge**, **Einstellungen** und **Verbinden / Trennen**. Bei einer wichtigen Warnung öffnet sich die Leiste von selbst.
 

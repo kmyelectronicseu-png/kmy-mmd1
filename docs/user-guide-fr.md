@@ -1,6 +1,6 @@
 # Guide d'utilisation du KMY MMD-100
 
-Ce guide décrit la version **1.3.0** de l'application KMY MMD-100 (décembre 2026).
+Ce guide décrit la version **1.3.1** de l'application KMY MMD-100 (décembre 2026).
 
 Le KMY MMD-100 est un appareil de test qui sert à trouver les pannes sur les cartes électroniques. Sans mettre la carte sous tension, il applique un petit signal de test au point que vous touchez avec la sonde et trace la courbe courant-tension de ce point. Vous pouvez enregistrer les courbes d'une carte en bon état et les comparer à celles d'une carte en panne, ou mesurer deux cartes en même temps avec les deux sondes. L'appareil comporte aussi un oscilloscope à deux canaux et un multimètre.
 
@@ -365,11 +365,15 @@ Certains modems empêchent les appareils du réseau de se voir entre eux. Dans c
 
 L'appareil n'accepte qu'une seule connexion à la fois. Si un autre ordinateur ou téléphone y est connecté, l'appareil apparaît dans la liste comme **OCCUPÉ**.
 
+Si la connexion Wi-Fi est coupée, l'application se reconnecte d'elle-même. Si la coupure a duré moins de 30 secondes, la sortie de test se rallume aussi avec les mêmes réglages et un message à l'écran vous le signale. Après une coupure plus longue, la sortie reste coupée ; rallumez-la vous-même pour continuer.
+
 **Réinitialiser les Paramètres** efface les réglages Wi-Fi enregistrés dans l'appareil. L'appareil recommence alors à diffuser le réseau **KMY MMD-100**.
 
 ### 18. Utilisation sur téléphone et tablette
 
 L'application Android offre toutes les fonctions de mesure, de comparaison et de test de carte de la version pour ordinateur.
+
+Quand vous passez à une autre application ou que l'écran s'éteint, la connexion avec l'appareil est maintenue et la sortie de test reste allumée si elle l'était. Coupez la sortie avant de toucher le composant. Quand vous retirez l'application de la liste des applications récentes, la connexion se ferme aussi.
 
 Le bandeau d'état, en haut de l'écran, s'ouvre quand vous le touchez ou le tirez vers le bas. Vous y voyez l'état de la connexion, les avertissements et, si un réglage est verrouillé, la raison. Les raccourcis **Outils**, **Paramètres** et **Connecter / Déconnecter** s'y trouvent aussi. Le bandeau s'ouvre de lui-même en cas d'avertissement important.
 

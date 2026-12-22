@@ -1,6 +1,6 @@
 # Guía de usuario de KMY MMD-100
 
-Esta guía describe la versión **1.3.0** de la aplicación KMY MMD-100 (diciembre de 2026).
+Esta guía describe la versión **1.3.1** de la aplicación KMY MMD-100 (diciembre de 2026).
 
 KMY MMD-100 es un equipo de prueba para localizar averías en placas electrónicas. Sin alimentar la placa, aplica una pequeña señal de prueba al punto que usted toca con la sonda y dibuja la curva corriente-tensión de ese punto. Puede guardar las curvas de una placa en buen estado y compararlas con las de una placa averiada, o medir dos placas a la vez con dos sondas. El equipo incluye además un osciloscopio de dos canales y un multímetro.
 
@@ -365,11 +365,15 @@ Algunos módems no permiten que los aparatos de la red se vean entre sí. En ese
 
 El equipo admite una sola conexión a la vez. Si ya hay otro ordenador o teléfono conectado, aparece en la lista como **OCUPADO**.
 
+Si se corta la conexión Wi-Fi, la aplicación vuelve a conectarse por sí sola. Si el corte duró menos de 30 segundos, la salida de prueba también se enciende de nuevo con los mismos ajustes y la pantalla se lo indica con un aviso. Tras un corte más largo la salida queda apagada; enciéndala usted para continuar.
+
 **Restablecer Ajustes** borra los ajustes Wi-Fi guardados en el equipo. El equipo vuelve a emitir la red **KMY MMD-100**.
 
 ### 18. Uso en teléfono y tableta
 
 La aplicación de Android incluye todas las funciones de medición, comparación y prueba de tarjeta de la aplicación de ordenador.
+
+Si cambia a otra aplicación o se apaga la pantalla, la conexión con el equipo continúa y la salida de prueba sigue encendida si lo estaba. Apague la salida antes de tocar el componente. Al quitar la aplicación de la lista de aplicaciones recientes, la conexión también se cierra.
 
 La barra de estado de la parte superior de la pantalla se abre al tocarla o al deslizarla hacia abajo. En ella ve el estado de la conexión, los avisos y, si un ajuste está bloqueado, el motivo. Aquí están también los accesos directos **Herramientas**, **Ajustes** y **Conectar / Desconectar**. Cuando llega un aviso importante, la barra se abre sola.
 

@@ -1,6 +1,6 @@
 # KMY MMD-100 User Guide
 
-This guide describes version **1.3.0** of the KMY MMD-100 app (December 2026).
+This guide describes version **1.3.1** of the KMY MMD-100 app (December 2026).
 
 KMY MMD-100 is a test instrument for finding faults on electronic boards. With the board unpowered, it applies a small test signal to the point you touch with the probe and draws the current-voltage curve of that point. You can save the curves of a good board and compare them with a faulty board, or measure two boards at the same time with two probes. The device also has a two-channel oscilloscope and a multimeter.
 
@@ -365,11 +365,15 @@ Some routers do not let the devices on the network see each other. In this case 
 
 The device accepts only one connection at a time. If another computer or phone is connected, the device shows as **BUSY** in the list.
 
+If the Wi-Fi connection drops, the app reconnects by itself. If the interruption was shorter than 30 seconds, the test output also turns on again with the same settings and a message on the screen tells you so. After a longer interruption the output stays off; turn it on yourself to continue.
+
 **Reset Settings** erases the Wi-Fi settings saved in the device. The device starts broadcasting the **KMY MMD-100** network again.
 
 ### 18. Using a phone or tablet
 
 The Android app has all the measurement, comparison and board test functions of the computer app.
+
+When you switch to another app or the screen turns off, the connection to the device continues, and the test output stays on if it was on. Turn the output off before you touch the part. When you remove the app from the list of recent apps, the connection closes as well.
 
 The status strip at the top of the screen opens when you tap it or pull it down. Here you see the connection status, warnings and, if a setting is locked, the reason. The **Tools**, **Settings** and **Connect / Disconnect** shortcuts are also here. When an important warning comes in, the strip opens by itself.
 
