@@ -1,6 +1,6 @@
 # Guía de usuario de KMY MMD-100
 
-Esta guía describe la versión **1.3.1** de la aplicación KMY MMD-100 (diciembre de 2026).
+Esta guía describe la versión **1.4.0** de la aplicación KMY MMD-100 (diciembre de 2026).
 
 KMY MMD-100 es un equipo de prueba para localizar averías en placas electrónicas. Sin alimentar la placa, aplica una pequeña señal de prueba al punto que usted toca con la sonda y dibuja la curva corriente-tensión de ese punto. Puede guardar las curvas de una placa en buen estado y compararlas con las de una placa averiada, o medir dos placas a la vez con dos sondas. El equipo incluye además un osciloscopio de dos canales y un multímetro.
 
@@ -20,7 +20,7 @@ Puede usar el equipo para tres fines distintos.
 
 ### 2. El equipo y sus conexiones
 
-![Vista general del equipo](images/es/device-overview.svg)
+![Vista general del equipo](images/es/device-overview.jpg)
 
 El panel frontal tiene cuatro bornes banana de 4 mm, compatibles con las puntas de prueba estándar de multímetro. Los dos bornes exteriores son **Sonda 1** y **Sonda 2**, y los dos centrales son masa (**GND**). Conecte un extremo de la placa o del componente que va a medir a la línea de señal y el otro a la línea GND; de lo contrario, no podrá medir la característica corriente-tensión. Al hacer una prueba de tarjeta o un registro de tarjeta, le recomendamos conectar de forma fija la sonda GND del equipo a la GND de la placa y desplazar la sonda de señal por los puntos de medición. Esto le facilita bastante el trabajo.
 

@@ -1,6 +1,6 @@
 # KMY MMD-100 User Guide
 
-This guide describes version **1.3.1** of the KMY MMD-100 app (December 2026).
+This guide describes version **1.4.0** of the KMY MMD-100 app (December 2026).
 
 KMY MMD-100 is a test instrument for finding faults on electronic boards. With the board unpowered, it applies a small test signal to the point you touch with the probe and draws the current-voltage curve of that point. You can save the curves of a good board and compare them with a faulty board, or measure two boards at the same time with two probes. The device also has a two-channel oscilloscope and a multimeter.
 
@@ -20,7 +20,7 @@ You can use the device for three different purposes.
 
 ### 2. Device and connections
 
-![Device overview](images/en/device-overview.svg)
+![Device overview](images/en/device-overview.jpg)
 
 The front panel has four banana sockets that fit standard 4 mm multimeter probes. The two outer sockets are **Probe 1** and **Probe 2**, and the two middle sockets are ground (**GND**). Touch one end of the board or component you are measuring to the signal line and the other end to the GND line; otherwise you cannot measure the current-voltage characteristic. When you test or record a board, we recommend connecting the device's GND probe to the board's GND and leaving it there, and moving the signal probe from one measurement point to the next. This makes your work much easier.
 

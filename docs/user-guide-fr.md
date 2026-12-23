@@ -1,6 +1,6 @@
 # Guide d'utilisation du KMY MMD-100
 
-Ce guide décrit la version **1.3.1** de l'application KMY MMD-100 (décembre 2026).
+Ce guide décrit la version **1.4.0** de l'application KMY MMD-100 (décembre 2026).
 
 Le KMY MMD-100 est un appareil de test qui sert à trouver les pannes sur les cartes électroniques. Sans mettre la carte sous tension, il applique un petit signal de test au point que vous touchez avec la sonde et trace la courbe courant-tension de ce point. Vous pouvez enregistrer les courbes d'une carte en bon état et les comparer à celles d'une carte en panne, ou mesurer deux cartes en même temps avec les deux sondes. L'appareil comporte aussi un oscilloscope à deux canaux et un multimètre.
 
@@ -20,7 +20,7 @@ Vous pouvez utiliser l'appareil pour trois usages différents.
 
 ### 2. L'appareil et ses connexions
 
-![Vue d'ensemble de l'appareil](images/fr/device-overview.svg)
+![Vue d'ensemble de l'appareil](images/fr/device-overview.jpg)
 
 La face avant comporte quatre douilles banane de 4 mm, compatibles avec les cordons de multimètre standard. Les deux douilles extérieures sont **Sonde 1** et **Sonde 2**, les deux du milieu sont la masse (**GND**). Vous devez relier une borne de la carte ou du composant à mesurer à la ligne de signal et l'autre à la ligne GND, sinon vous ne pourrez pas mesurer sa caractéristique courant-tension. Pour un test ou un enregistrement de carte, nous vous conseillons de relier en permanence la sonde GND de l'appareil à la masse de la carte et de déplacer la sonde de signal d'un point de mesure à l'autre. Cela vous facilite beaucoup le travail.
 

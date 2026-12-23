@@ -1,6 +1,6 @@
 # KMY MMD-100 Benutzerhandbuch
 
-Dieses Handbuch beschreibt die Version **1.3.1** der KMY MMD-100 App (Dezember 2026).
+Dieses Handbuch beschreibt die Version **1.4.0** der KMY MMD-100 App (Dezember 2026).
 
 Das KMY MMD-100 ist ein Prüfgerät für die Fehlersuche auf elektronischen Platinen. Ohne die Platine mit Spannung zu versorgen, legt es an den Punkt, den Sie mit der Sonde berühren, ein kleines Testsignal an und zeichnet die Strom-Spannungs-Kennlinie dieses Punktes. Sie können die Kurven einer intakten Platine speichern und mit einer defekten Platine vergleichen oder mit zwei Sonden zwei Platinen gleichzeitig messen. Außerdem hat das Gerät ein Zweikanal-Oszilloskop und ein Multimeter.
 
@@ -20,7 +20,7 @@ Sie können das Gerät für drei verschiedene Zwecke verwenden.
 
 ### 2. Gerät und Anschlüsse
 
-![Geräteübersicht](images/de/device-overview.svg)
+![Geräteübersicht](images/de/device-overview.jpg)
 
 Auf der Vorderseite befinden sich vier 4-mm-Bananenbuchsen, passend für übliche Multimeter-Messleitungen. Die beiden äußeren Buchsen sind **Sonde 1** und **Sonde 2**, die beiden mittleren Buchsen sind Masse (**GND**). Ein Anschluss der Platine oder des Bauteils, das Sie messen, muss die Signalleitung berühren, der andere die GND-Leitung. Sonst können Sie die Strom-Spannungs-Kennlinie nicht messen. Beim Platinentest und bei der Platinenaufzeichnung empfehlen wir, die GND-Sonde des Geräts fest mit GND der Platine zu verbinden und nur die Signalsonde von Messpunkt zu Messpunkt zu führen. Das erleichtert die Arbeit deutlich.
 

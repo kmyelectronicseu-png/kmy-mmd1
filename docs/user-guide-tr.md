@@ -1,6 +1,6 @@
 # KMY MMD-100 Kullanım Kılavuzu
 
-Bu kılavuz KMY MMD-100 uygulamasının **1.3.1** sürümüne göre hazırlanmıştır (Aralık 2026).
+Bu kılavuz KMY MMD-100 uygulamasının **1.4.0** sürümüne göre hazırlanmıştır (Aralık 2026).
 
 KMY MMD-100, elektronik kartlarda arıza bulmak için kullanılan bir test cihazıdır. Karta enerji vermeden, probla dokunduğunuz noktaya küçük bir test sinyali uygular ve o noktanın akım-gerilim eğrisini çizer. Sağlam bir kartın eğrilerini kaydedip arızalı kartla karşılaştırabilir, iki probla iki kartı aynı anda ölçebilirsiniz. Ayrıca cihazda iki kanallı bir osiloskop ve bir multimetre bulunur.
 
@@ -20,7 +20,7 @@ Cihazı üç farklı amaç için kullanabilirsiniz.
 
 ### 2. Cihaz ve bağlantılar
 
-![Cihaza genel bakış](images/tr/device-overview.svg)
+![Cihaza genel bakış](images/tr/device-overview.jpg)
 
 Ön yüzde dört adet 4 mm standart multimetre problarına uyumlu banana soket bulunmaktadır. Dıştaki iki soket **Prob 1** ve **Prob 2**, ortadaki iki soket şasidir (**GND**). Ölçüm yapacağınız kart veya komponentin bir ucunu sinyal hattına diğer ucunu GND hattına değdirmelisiniz, aksi takdirde akım-gerilim karakteristiğini ölçemezsiniz. Kart testi ya da kart kaydı yaparken cihazın GND probunu kartın GND'sine sabit olarak bağlayıp sinyal probunu ölçüm noktalarında gezdirmenizi öneririz. Bu, işinizi epey kolaylaştırır.
 
