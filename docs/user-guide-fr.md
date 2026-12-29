@@ -1,6 +1,6 @@
 # Guide d'utilisation du KMY MMD-100
 
-Ce guide décrit la version **1.4.0** de l'application KMY MMD-100 (décembre 2026).
+Ce guide décrit la version **1.4.1** de l'application KMY MMD-100 (décembre 2026).
 
 Le KMY MMD-100 est un appareil de test qui sert à trouver les pannes sur les cartes électroniques. Sans mettre la carte sous tension, il applique un petit signal de test au point que vous touchez avec la sonde et trace la courbe courant-tension de ce point. Vous pouvez enregistrer les courbes d'une carte en bon état et les comparer à celles d'une carte en panne, ou mesurer deux cartes en même temps avec les deux sondes. L'appareil comporte aussi un oscilloscope à deux canaux et un multimètre.
 
@@ -199,7 +199,7 @@ Quand vous mesurez sur la carte, les autres chemins branchés en parallèle sur 
 
 ![Panneau avancé](images/fr/advanced-panel.png)
 
-Dans la vue **Avancé**, vous pouvez régler la tension à la valeur de votre choix entre 0,1 V et 15 V, et la fréquence entre 1 Hz et 1000 Hz. Le fonctionnement à 1 Hz est une possibilité que la plupart des appareils similaires n'offrent pas.
+Dans la vue **Avancé**, vous pouvez régler la tension à la valeur de votre choix entre 0,1 V et 15 V, et la fréquence entre 1 Hz et 1000 Hz. La nouvelle valeur s'applique aussitôt, pendant que vous déplacez le curseur. Pour atteindre une valeur précise, utilisez les boutons **−** et **+** ; la tension change par pas de 0,05 V et la fréquence par pas de 1 Hz. Le fonctionnement à 1 Hz est une possibilité que la plupart des appareils similaires n'offrent pas.
 
 Pour **Forme d'Onde**, vous avez le choix entre sinusoïdale, triangulaire, carrée, dents de scie et CC.
 
@@ -251,10 +251,16 @@ L'enregistrement de carte accélère votre travail quand vous avez affaire à be
 
 1. Choisissez un dossier de projet. La photo de la carte et les points de test sont conservés dans ce dossier. Vous pouvez copier le dossier sur un autre ordinateur et l'y ouvrir.
 2. Ajoutez la photo de la carte. Une photo nette et sans ombre, prise juste au-dessus de la carte, facilitera votre travail.
-3. Avec la sortie activée, posez la sonde sur le point de la carte, marquez ce point sur la photo et donnez-lui un nom comme R14, C7 ou U3-1. Appuyez ensuite sur **ENREGISTRER LE POINT**.
+3. Activez la sortie et enregistrez les points de l'une des deux façons ci-dessous.
 4. Pour changer l'ordre de test, faites glisser les points à la place voulue.
 
-Si **Signature multi-étapes** est activée, chaque point est enregistré à 3 ou 4 tensions et fréquences différentes. L'enregistrement prend plus de temps, mais pendant le test, le point est aussi comparé dans ces différentes conditions.
+Vous n'avez pas besoin de toucher l'ordinateur pour mesurer : vos deux mains peuvent rester sur les sondes. Quand la sonde touche un point, l'application attend que la courbe se stabilise et prend la mesure d'elle-même. Un son vous indique que la mesure est terminée ; vous pouvez alors lever la sonde.
+
+**Point unique :** Touchez le point et levez la sonde quand vous entendez le son. La mesure est conservée jusqu'à ce que vous l'enregistriez. Marquez le point sur la photo, donnez-lui un nom comme R14, C7 ou U3-1 et appuyez sur **ENREGISTRER LE POINT**. Vous pouvez aussi marquer le point d'abord et mesurer ensuite.
+
+**À la suite :** Cette façon est plus rapide quand il y a beaucoup de points. Marquez d'abord tous les points sur la photo, dans l'ordre, puis appuyez sur **DÉMARRER L'ENREGISTREMENT**. L'application montre sur la photo le point à toucher. Le point est enregistré quand la sonde le touche, et l'application passe au suivant quand vous la levez. **Annuler le dernier** supprime le dernier enregistrement et revient à ce point, **Passer** laisse le point pour plus tard.
+
+Si **Signature multi-étapes** est activée, chaque point est enregistré à 3 ou 4 tensions et fréquences différentes. L'enregistrement prend plus de temps, mais pendant le test, le point est aussi comparé dans ces différentes conditions. Vous entendez un petit tic à chaque étape, puis le son de mesure quand toutes sont terminées. Si vous levez la sonde avant ce son, l'application vous le signale. Touchez alors à nouveau le même point.
 
 #### Tester une carte
 

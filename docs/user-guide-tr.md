@@ -1,6 +1,6 @@
 # KMY MMD-100 Kullanım Kılavuzu
 
-Bu kılavuz KMY MMD-100 uygulamasının **1.4.0** sürümüne göre hazırlanmıştır (Aralık 2026).
+Bu kılavuz KMY MMD-100 uygulamasının **1.4.1** sürümüne göre hazırlanmıştır (Aralık 2026).
 
 KMY MMD-100, elektronik kartlarda arıza bulmak için kullanılan bir test cihazıdır. Karta enerji vermeden, probla dokunduğunuz noktaya küçük bir test sinyali uygular ve o noktanın akım-gerilim eğrisini çizer. Sağlam bir kartın eğrilerini kaydedip arızalı kartla karşılaştırabilir, iki probla iki kartı aynı anda ölçebilirsiniz. Ayrıca cihazda iki kanallı bir osiloskop ve bir multimetre bulunur.
 
@@ -199,7 +199,7 @@ Kart üzerinde ölçtüğünüzde, parçaya paralel bağlı başka yollar da son
 
 ![Gelişmiş panel](images/tr/advanced-panel.png)
 
-**Gelişmiş** görünümde gerilimi 0,1 V ile 15 V, frekansı 1 Hz ile 1000 Hz arasında istediğiniz değere getirebilirsiniz. 1 Hz'de çalışabilmek, benzer cihazların çoğunda bulunmayan bir özelliktir.
+**Gelişmiş** görünümde gerilimi 0,1 V ile 15 V, frekansı 1 Hz ile 1000 Hz arasında istediğiniz değere getirebilirsiniz. Kaydırıcıyı sürüklerken yeni değer hemen uygulanır. Tam bir değere gelmek için **−** ve **+** düğmelerini kullanın; gerilim 0,05 V, frekans 1 Hz adımla değişir. 1 Hz'de çalışabilmek, benzer cihazların çoğunda bulunmayan bir özelliktir.
 
 **Dalga Formu** olarak sinüs, üçgen, kare, testere dişi ve DC seçilebilir.
 
@@ -251,10 +251,16 @@ Kart kaydı, aynı modelden çok sayıda kartla uğraşırken işinizi hızland�
 
 1. Bir proje klasörü seçin. Kartın fotoğrafı ve test noktaları seçtiğiniz bu klasörde durur. Klasörü başka bir bilgisayara kopyalayıp orada da açabilirsiniz.
 2. Kartın fotoğrafını ekleyin. Tam üstten, net ve gölgesiz çekilmiş bir fotoğraf işinizi kolaylaştıracaktır.
-3. Çıkış açıkken probu karttaki noktaya değdirin, fotoğrafta o noktayı işaretleyin ve R14, C7 ya da U3-1 gibi bir ad verin. Sonra **NOKTAYI KAYDET**'e basın.
+3. Çıkışı açın ve noktaları aşağıdaki iki yoldan biriyle kaydedin.
 4. Test sırasını değiştirmek isterseniz noktaları sürükleyip bırakın.
 
-**Çok kademeli imza** açıksa her nokta 3 ya da 4 farklı gerilim ve frekansta kaydedilir. Kayıt daha uzun sürer, ama test sırasında nokta farklı koşullarda da karşılaştırılmış olur.
+Ölçüm için bilgisayara dokunmanız gerekmez, iki eliniz de problarda kalabilir. Prob noktaya değince uygulama eğrinin oturmasını bekler ve ölçümü kendisi alır. Ölçüm bitince bir ses duyarsınız, o zaman probu kaldırabilirsiniz.
+
+**Tek nokta:** Probu değdirin, sesi duyunca kaldırın. Ölçüm siz kaydedene kadar tutulur. Noktayı fotoğrafta işaretleyin, R14, C7 ya da U3-1 gibi bir ad verin ve **NOKTAYI KAYDET**'e basın. Dilerseniz önce işaretleyip sonra da ölçebilirsiniz.
+
+**Sırayla:** Çok sayıda nokta kaydedecekseniz bu yol daha hızlıdır. Önce bütün noktaları fotoğrafta sırayla işaretleyin, sonra **KAYDA BAŞLA**'ya basın. Uygulama sıradaki noktayı fotoğrafta gösterir. Probu değdirdiğinizde nokta kaydedilir, probu kaldırınca sıradakine geçilir. **Geri al** son kaydı siler ve o noktaya döner, **Atla** noktayı sonraya bırakır.
+
+**Çok kademeli imza** açıksa her nokta 3 ya da 4 farklı gerilim ve frekansta kaydedilir. Kayıt daha uzun sürer, ama test sırasında nokta farklı koşullarda da karşılaştırılmış olur. Her kademede kısa bir tık, hepsi bitince ölçüm sesini duyarsınız. Probu ölçüm sesinden önce kaldırırsanız uygulama bunu söyler. Bu durumda aynı noktaya yeniden değdirin.
 
 #### Kartı test etmek
 

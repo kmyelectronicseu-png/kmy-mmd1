@@ -1,6 +1,6 @@
 # KMY MMD-100 Benutzerhandbuch
 
-Dieses Handbuch beschreibt die Version **1.4.0** der KMY MMD-100 App (Dezember 2026).
+Dieses Handbuch beschreibt die Version **1.4.1** der KMY MMD-100 App (Dezember 2026).
 
 Das KMY MMD-100 ist ein Prüfgerät für die Fehlersuche auf elektronischen Platinen. Ohne die Platine mit Spannung zu versorgen, legt es an den Punkt, den Sie mit der Sonde berühren, ein kleines Testsignal an und zeichnet die Strom-Spannungs-Kennlinie dieses Punktes. Sie können die Kurven einer intakten Platine speichern und mit einer defekten Platine vergleichen oder mit zwei Sonden zwei Platinen gleichzeitig messen. Außerdem hat das Gerät ein Zweikanal-Oszilloskop und ein Multimeter.
 
@@ -199,7 +199,7 @@ Wenn Sie auf der Platine messen, fließen auch andere Pfade, die parallel zum Ba
 
 ![Bereich Erweitert](images/de/advanced-panel.png)
 
-In der Ansicht **Erweitert** können Sie die Spannung frei zwischen 0,1 V und 15 V und die Frequenz zwischen 1 Hz und 1000 Hz einstellen. Die Möglichkeit, mit 1 Hz zu arbeiten, bieten die meisten vergleichbaren Geräte nicht.
+In der Ansicht **Erweitert** können Sie die Spannung frei zwischen 0,1 V und 15 V und die Frequenz zwischen 1 Hz und 1000 Hz einstellen. Der neue Wert gilt sofort, schon während Sie den Schieberegler ziehen. Einen genauen Wert erreichen Sie mit den Schaltflächen **−** und **+**; die Spannung ändert sich in Schritten von 0,05 V, die Frequenz in Schritten von 1 Hz. Die Möglichkeit, mit 1 Hz zu arbeiten, bieten die meisten vergleichbaren Geräte nicht.
 
 Als **Wellenform** stehen Sinus, Dreieck, Rechteck, Sägezahn und DC zur Auswahl.
 
@@ -251,10 +251,16 @@ Die Platinenaufzeichnung beschleunigt Ihre Arbeit, wenn Sie mit vielen Platinen 
 
 1. Wählen Sie einen Projektordner. Das Foto der Platine und die Testpunkte werden in diesem Ordner gespeichert. Sie können den Ordner auf einen anderen Computer kopieren und dort ebenfalls öffnen.
 2. Fügen Sie ein Foto der Platine hinzu. Ein scharfes Foto ohne Schatten, genau von oben aufgenommen, erleichtert die Arbeit.
-3. Halten Sie bei eingeschaltetem Ausgang die Sonde an den Punkt auf der Platine, markieren Sie diesen Punkt auf dem Foto und geben Sie ihm einen Namen wie R14, C7 oder U3-1. Drücken Sie dann auf **PUNKT SPEICHERN**.
+3. Schalten Sie den Ausgang ein und speichern Sie die Punkte auf eine der beiden folgenden Arten.
 4. Wenn Sie die Testreihenfolge ändern möchten, ziehen Sie die Punkte an die gewünschte Stelle.
 
-Wenn **Mehrstufige Signatur** eingeschaltet ist, wird jeder Punkt bei 3 oder 4 verschiedenen Spannungen und Frequenzen gespeichert. Die Aufzeichnung dauert länger, dafür wird der Punkt beim Test auch unter verschiedenen Bedingungen verglichen.
+Zum Messen müssen Sie den Computer nicht berühren, beide Hände können an den Sonden bleiben. Sobald die Sonde einen Punkt berührt, wartet die App, bis sich die Kurve beruhigt hat, und misst dann von selbst. Ist die Messung fertig, hören Sie einen Ton und können die Sonde abheben.
+
+**Einzelpunkt:** Setzen Sie die Sonde auf und heben Sie sie ab, wenn der Ton kommt. Die Messung bleibt erhalten, bis Sie sie speichern. Markieren Sie den Punkt auf dem Foto, geben Sie ihm einen Namen wie R14, C7 oder U3-1 und drücken Sie auf **PUNKT SPEICHERN**. Sie können den Punkt auch zuerst markieren und danach messen.
+
+**Der Reihe nach:** Bei vielen Punkten ist dieser Weg schneller. Markieren Sie zuerst alle Punkte der Reihe nach auf dem Foto und drücken Sie dann auf **AUFNAHME STARTEN**. Die App zeigt den nächsten Punkt auf dem Foto. Beim Aufsetzen der Sonde wird der Punkt gespeichert, nach dem Abheben geht es zum nächsten. **Rückgängig** löscht die letzte Aufnahme und kehrt zu diesem Punkt zurück, **Überspringen** lässt den Punkt für später offen.
+
+Wenn **Mehrstufige Signatur** eingeschaltet ist, wird jeder Punkt bei 3 oder 4 verschiedenen Spannungen und Frequenzen gespeichert. Die Aufzeichnung dauert länger, dafür wird der Punkt beim Test auch unter verschiedenen Bedingungen verglichen. Bei jeder Stufe hören Sie ein kurzes Ticken und am Ende den Messton. Heben Sie die Sonde vor dem Messton ab, meldet die App das. Setzen Sie die Sonde dann erneut auf denselben Punkt auf.
 
 #### Eine Platine testen
 

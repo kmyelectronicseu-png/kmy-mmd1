@@ -1,6 +1,6 @@
 # Guía de usuario de KMY MMD-100
 
-Esta guía describe la versión **1.4.0** de la aplicación KMY MMD-100 (diciembre de 2026).
+Esta guía describe la versión **1.4.1** de la aplicación KMY MMD-100 (diciembre de 2026).
 
 KMY MMD-100 es un equipo de prueba para localizar averías en placas electrónicas. Sin alimentar la placa, aplica una pequeña señal de prueba al punto que usted toca con la sonda y dibuja la curva corriente-tensión de ese punto. Puede guardar las curvas de una placa en buen estado y compararlas con las de una placa averiada, o medir dos placas a la vez con dos sondas. El equipo incluye además un osciloscopio de dos canales y un multímetro.
 
@@ -199,7 +199,7 @@ Cuando mide sobre la placa, otros caminos conectados en paralelo con el componen
 
 ![Panel avanzado](images/es/advanced-panel.png)
 
-En la vista **Avanzado** puede poner la tensión en cualquier valor entre 0,1 V y 15 V, y la frecuencia entre 1 Hz y 1000 Hz. Poder trabajar a 1 Hz es algo que la mayoría de los equipos similares no ofrece.
+En la vista **Avanzado** puede poner la tensión en cualquier valor entre 0,1 V y 15 V, y la frecuencia entre 1 Hz y 1000 Hz. El nuevo valor se aplica al momento mientras arrastra el control deslizante. Para llegar a un valor exacto use los botones **−** y **+**; la tensión cambia en pasos de 0,05 V y la frecuencia en pasos de 1 Hz. Poder trabajar a 1 Hz es algo que la mayoría de los equipos similares no ofrece.
 
 En **Forma de Onda** puede elegir senoidal, triangular, cuadrada, diente de sierra y CC.
 
@@ -251,10 +251,16 @@ El registro de tarjeta agiliza el trabajo cuando trata con muchas placas del mis
 
 1. Elija una carpeta de proyecto. La foto de la placa y los puntos de prueba se guardan en esa carpeta. Puede copiar la carpeta a otro ordenador y abrirla también allí.
 2. Añada la foto de la placa. Una foto nítida, sin sombras y tomada justo desde arriba le facilitará el trabajo.
-3. Con la salida activada, toque el punto de la placa con la sonda, marque ese punto en la foto y póngale un nombre como R14, C7 o U3-1. Después pulse **GUARDAR PUNTO**.
+3. Active la salida y guarde los puntos de una de las dos formas siguientes.
 4. Si quiere cambiar el orden de prueba, arrastre y suelte los puntos.
 
-Si **Firma multietapa** está activada, cada punto se guarda con 3 o 4 tensiones y frecuencias distintas. El registro tarda más, pero durante la prueba el punto se compara también en condiciones distintas.
+Para medir no hace falta tocar el ordenador, así que puede tener las dos manos en las sondas. Cuando la sonda toca un punto, la aplicación espera a que la curva se estabilice y mide sola. Al terminar la medición oirá un sonido y ya podrá levantar la sonda.
+
+**Punto único:** Toque el punto y levante la sonda cuando oiga el sonido. La medición se conserva hasta que la guarde. Marque el punto en la foto, póngale un nombre como R14, C7 o U3-1 y pulse **GUARDAR PUNTO**. Si lo prefiere, puede marcar primero el punto y medir después.
+
+**En secuencia:** Esta forma es más rápida cuando hay muchos puntos. Marque primero todos los puntos en la foto, en orden, y pulse **INICIAR REGISTRO**. La aplicación muestra en la foto el punto que toca. Al tocarlo con la sonda el punto se guarda, y al levantarla se pasa al siguiente. **Deshacer** borra el último registro y vuelve a ese punto, **Omitir** deja el punto para más tarde.
+
+Si **Firma multietapa** está activada, cada punto se guarda con 3 o 4 tensiones y frecuencias distintas. El registro tarda más, pero durante la prueba el punto se compara también en condiciones distintas. En cada etapa oirá un clic corto y, al completarlas todas, el sonido de medición. Si levanta la sonda antes de ese sonido, la aplicación se lo indica. En ese caso vuelva a tocar el mismo punto.
 
 #### Probar una placa
 

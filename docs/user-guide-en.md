@@ -1,6 +1,6 @@
 # KMY MMD-100 User Guide
 
-This guide describes version **1.4.0** of the KMY MMD-100 app (December 2026).
+This guide describes version **1.4.1** of the KMY MMD-100 app (December 2026).
 
 KMY MMD-100 is a test instrument for finding faults on electronic boards. With the board unpowered, it applies a small test signal to the point you touch with the probe and draws the current-voltage curve of that point. You can save the curves of a good board and compare them with a faulty board, or measure two boards at the same time with two probes. The device also has a two-channel oscilloscope and a multimeter.
 
@@ -199,7 +199,7 @@ When you measure on a board, other paths connected in parallel with the part als
 
 ![Advanced panel](images/en/advanced-panel.png)
 
-In the **Advanced** view you can set the voltage to any value from 0.1 V to 15 V and the frequency to any value from 1 Hz to 1000 Hz. Working at 1 Hz is a feature that most similar devices do not have.
+In the **Advanced** view you can set the voltage to any value from 0.1 V to 15 V and the frequency to any value from 1 Hz to 1000 Hz. The new value is applied right away while you drag the slider. To reach an exact value use the **−** and **+** buttons; the voltage changes in steps of 0.05 V and the frequency in steps of 1 Hz. Working at 1 Hz is a feature that most similar devices do not have.
 
 For **Waveform** you can choose sine, triangle, square, sawtooth or DC.
 
@@ -251,10 +251,16 @@ Board recording speeds up your work when you deal with many boards of the same m
 
 1. Select a project folder. The board photo and the test points are kept in the folder you select. You can copy the folder to another computer and open it there too.
 2. Add a photo of the board. A sharp photo without shadows, taken straight from above, will make your work easier.
-3. With the output on, touch the probe to a point on the board, mark that point on the photo and give it a name such as R14, C7 or U3-1. Then press **RECORD POINT**.
+3. Turn the output on and record the points in one of the two ways below.
 4. To change the test order, drag and drop the points.
 
-When **Multi-stage signature** is on, each point is recorded at 3 or 4 different voltages and frequencies. Recording takes longer, but during the test the point is also compared under different conditions.
+You do not need to touch the computer to measure, so both hands can stay on the probes. When the probe touches a point, the app waits for the curve to settle and takes the measurement by itself. You hear a sound when the measurement is done, and then you can lift the probe.
+
+**Single point:** Touch the point and lift the probe when you hear the sound. The measurement is held until you save it. Mark the point on the photo, give it a name such as R14, C7 or U3-1 and press **RECORD POINT**. If you prefer, you can mark the point first and measure afterwards.
+
+**In sequence:** This way is faster when you have many points to record. First mark all the points on the photo in order, then press **START RECORDING**. The app shows the next point on the photo. The point is saved when you touch it, and the app moves on when you lift the probe. **Undo** deletes the last record and goes back to that point, **Skip** leaves the point for later.
+
+When **Multi-stage signature** is on, each point is recorded at 3 or 4 different voltages and frequencies. Recording takes longer, but during the test the point is also compared under different conditions. You hear a short tick at each stage and the measurement sound when all of them are done. If you lift the probe before the measurement sound, the app tells you. In that case touch the same point again.
 
 #### Testing a board
 
